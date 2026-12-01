@@ -1,30 +1,34 @@
 {
   "version": 1,
-  "lastRun": "2026-12-01T12:24:43Z",
+  "lastRun": "2026-12-01T13:24:39Z",
   "categories": {
     "kpop": {
       "musicbrainzOffset": 0,
       "itunesOffset": 0,
       "deezerBackfillIndex": 58,
-      "lastCheckedYear": 2025
+      "lastCheckedYear": 2025,
+      "yearBackfillIndex": 102
     },
     "indonesia": {
       "musicbrainzOffset": 0,
       "itunesOffset": 0,
       "deezerBackfillIndex": 0,
-      "lastCheckedYear": null
+      "lastCheckedYear": null,
+      "yearBackfillIndex": 35
     },
     "japanese": {
       "musicbrainzOffset": 0,
       "itunesOffset": 0,
       "deezerBackfillIndex": 0,
-      "lastCheckedYear": null
+      "lastCheckedYear": null,
+      "yearBackfillIndex": 35
     },
     "english": {
       "musicbrainzOffset": 0,
       "itunesOffset": 0,
       "deezerBackfillIndex": 0,
-      "lastCheckedYear": null
+      "lastCheckedYear": null,
+      "yearBackfillIndex": 52
     },
     "classical": {
       "musicbrainzOffset": 0,

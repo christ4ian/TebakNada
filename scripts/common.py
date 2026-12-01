@@ -183,6 +183,29 @@ def verify_deezer_audio(artist: str, title: str, category: str, sources_cfg: dic
     return None
 
 
+def lookup_itunes_release_year(artist: str, title: str, category: str, sources_cfg: dict[str, Any]) -> int | None:
+    # Use 'us' for kpop/english so Romanized artist names match iTunes metadata
+    country = "us" if category in ("kpop", "english") else (sources_cfg["categories"].get(category, {}).get("itunesCountries") or ["us"])[0]
+    q = urllib.parse.quote(f"{artist} {title}")
+    url = f"https://itunes.apple.com/search?term={q}&country={country}&media=music&entity=song&limit=5"
+    res = http_get_json(url, "itunes", sources_cfg)
+    if not isinstance(res, dict):
+        return None
+    target_artist = artist_key(artist)
+    feat_re = re.compile(r"\s*[\(\[]\s*(?:feat\.?|ft\.?|with)\s+[^\)\]]+[\)\]]", re.IGNORECASE)
+    target_title = norm_text(feat_re.sub("", REMASTER_RE.sub("", title)))
+    for item in res.get("results") or []:
+        r_artist = artist_key(str(item.get("artistName") or ""))
+        r_title = norm_text(feat_re.sub("", REMASTER_RE.sub("", str(item.get("trackName") or ""))))
+        artist_ok = (r_artist == target_artist) or (len(target_artist) >= 4 and target_artist in r_artist)
+        title_ok = (r_title == target_title) or (len(target_title) >= 5 and target_title in r_title)
+        if artist_ok and title_ok:
+            y = parse_year(item.get("releaseDate"))
+            if y is not None:
+                return y
+    return None
+
+
 def fetch_itunes_chart_and_search(
     category: str,
     year_from: int,
@@ -430,6 +453,24 @@ def update_category_database(
                     t["status"] = "verified"
                     stats["verifiedAudio"] += 1
         cat_cp["deezerBackfillIndex"] = idx
+
+    # Incremental backfill: fill missing release year via iTunes Search API
+    if tracks:
+        y_idx = int(cat_cp.get("yearBackfillIndex") or 0) % len(tracks)
+        y_checked = 0
+        y_budget = 35
+        while y_checked < len(tracks) and y_budget > 0:
+            t = tracks[y_idx]
+            y_idx = (y_idx + 1) % len(tracks)
+            y_checked += 1
+            if t.get("year") is None:
+                found_year = lookup_itunes_release_year(t["artist"], t["title"], category, sources_cfg)
+                y_budget -= 1
+                if found_year is not None:
+                    t["year"] = found_year
+                    if found_year < 2019 and category == "kpop" and t.get("iconic") is None:
+                        t["iconic"] = True
+        cat_cp["yearBackfillIndex"] = y_idx
 
     cat_cp["lastCheckedYear"] = year_to
     save_checkpoints(checkpoints)
