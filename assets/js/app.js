@@ -175,6 +175,7 @@ function renderPlayers() {
     btn.onclick = () => {
       state.players.splice(i, 1);
       renderPlayers();
+      renderCountChips();
       saveState();
     };
     chip.append(lbl, btn);
@@ -263,8 +264,13 @@ function renderCountChips() {
       ? 'bg-light-primary text-light-on-primary'
       : 'text-light-on-surface-variant hover:text-light-on-surface');
   });
-  const playCount = state.playlist.length || state.targetCount;
-  $('start-cta-label').textContent = `Mulai bermain · ${playCount} lagu`;
+  const rawCount = state.playlist.length || state.targetCount;
+  const pLen = state.players.length;
+  const fairCount = (pLen > 1 && rawCount > pLen && rawCount - (rawCount % pLen) >= 4)
+    ? rawCount - (rawCount % pLen)
+    : rawCount;
+  const perPlayer = pLen > 1 && fairCount >= pLen ? ` (${Math.floor(fairCount / pLen)}/pemain)` : '';
+  $('start-cta-label').textContent = `Mulai bermain · ${fairCount} lagu${perPlayer}`;
 }
 
 function renderSecretCapsule() {
@@ -549,6 +555,7 @@ $('add-player-form').onsubmit = e => {
   state.players.push({ name, score: 0, correct: 0, totalTime: 0 });
   inp.value = '';
   renderPlayers();
+  renderCountChips();
   saveState();
 };
 

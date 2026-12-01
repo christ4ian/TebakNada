@@ -76,6 +76,12 @@ async function startGame() {
     await Promise.all(langsInPlaylist.map(l => loadCategorySeeds(l).catch(() => null)));
 
     game.queue = shuffle(state.playlist.filter(t => !failedKeys.has(songKey(t)) && alternatives(t).length >= 3));
+    if (state.players.length > 1 && game.queue.length > state.players.length) {
+      const rem = game.queue.length % state.players.length;
+      if (rem !== 0 && game.queue.length - rem >= 4) {
+        game.queue = game.queue.slice(0, game.queue.length - rem);
+      }
+    }
     if (!game.queue.length) {
       showGameStartError('Playlist tidak memiliki cukup pilihan sejenis. Acak ulang.');
       return;
