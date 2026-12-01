@@ -16,6 +16,9 @@
 .preset-card.active .preset-icon { color: #B22300; }
 .grid-quick-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .mvp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.count-row { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; }
+.count-row .count-chip { flex: 1 1 0%; justify-content: center; height: 36px; padding: 0 8px; }
+.count-custom-input { width: 64px !important; max-width: 64px !important; min-height: 36px !important; height: 36px !important; flex-shrink: 0; }
 @media (max-width: 380px) { .grid-quick-opts { grid-template-columns: 1fr; } }
     .screen-enter { animation: fadeSlide 220ms cubic-bezier(0.2, 0, 0, 1); }
     @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

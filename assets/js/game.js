@@ -291,10 +291,12 @@ function prepareRound() {
   const opts = shuffle([game.song, ...picked]);
   const list = $('answer-list');
   list.replaceChildren();
+  game.correctBtn = null;
   opts.forEach((t, i) => {
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.dataset.correct = String(songKey(t) === songKey(game.song));
+    const isHit = songKey(t) === songKey(game.song);
+    if (isHit) game.correctBtn = btn;
     btn.className = 'answer-option w-full text-left rounded-md bg-light-surface-container-lowest border border-light-outline-variant border-b-2 p-gutter-md flex items-center gap-gutter-md hover:bg-light-surface-container-low active:translate-y-0.5 transition-transform';
     btn.innerHTML = `<span class="option-badge inline-flex items-center justify-center w-9 h-9 rounded-sm bg-light-surface-container text-light-primary font-headline text-title-md shrink-0">${'ABCD'[i]}</span><div class="min-w-0 flex-1"><p class="font-title text-title-md text-light-on-surface text-pretty">${esc(t.title)}</p><p class="font-body text-body-md text-light-on-surface-variant">${esc(t.artist)}</p></div>`;
     btn.onclick = () => selectAnswer(btn, false);
@@ -327,11 +329,11 @@ function selectAnswer(btn, isTimeout = false) {
         : state.duration
     )
   );
-  const isCorrect = Boolean(btn && btn.dataset.correct === 'true');
+  const isCorrect = Boolean(btn && btn === game.correctBtn);
 
   document.querySelectorAll('.answer-option').forEach(el => {
     el.disabled = true;
-    if (el.dataset.correct === 'true') {
+    if (el === game.correctBtn) {
       el.className = 'answer-option w-full text-left rounded-md bg-success-container border border-success text-on-success-container p-gutter-md flex items-center gap-gutter-md' + (isCorrect ? ' correct-pop' : '');
     }
   });
