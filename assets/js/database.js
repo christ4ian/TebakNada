@@ -131,10 +131,11 @@ async function loadCategorySeeds(lang) {
     }
   }
 
-  // Fallback for categories like English where popular/niche share pool if niche is empty
+  // Fallback for categories where popular or niche bucket is empty
+  const allMapped = [...popular, ...niche];
   const result = {
-    popular: popular.length ? popular : tracks,
-    niche: niche.length ? niche : popular,
+    popular: popular.length ? popular : allMapped,
+    niche: niche.length ? niche : allMapped,
     recent
   };
   dbCache.categories.set(lang, result);

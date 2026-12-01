@@ -57,8 +57,11 @@ async function startGame() {
   showStatus('Menyiapkan audio…');
 
   try {
-    // Refresh expired preview URLs for loaded saved playlists if needed
     const firstSlice = game.queue.slice(0, 5);
+    // Proactively refresh expired preview URLs when playing a saved playlist
+    if (state.playlistName) {
+      await Promise.all(firstSlice.map(t => refreshTrackPreview(t)));
+    }
     const first = firstSlice.map(preloadSong);
     await Promise.all(first.map(waitAudio));
   } finally {

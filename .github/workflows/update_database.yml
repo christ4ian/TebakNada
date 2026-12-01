@@ -111,6 +111,7 @@ jobs:
           if [ -n "$(git status --porcelain database/)" ]; then
             git add database/
             git commit -m "chore(db): auto update music database"
+            git pull --rebase origin main
             git push
             echo "updated=true" >> "$GITHUB_OUTPUT"
           else

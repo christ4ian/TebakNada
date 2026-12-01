@@ -261,6 +261,9 @@ def fetch_musicbrainz_releases(
     date_filter = f"firstreleasedate:[{year_from}-01-01 TO {year_to}-12-31]"
     next_offset = offset
 
+    max_next_offset = 0
+    any_results = False
+
     for base_q in queries:
         full_q = urllib.parse.quote(f"({base_q}) AND {date_filter}")
         url = (
@@ -295,12 +298,13 @@ def fetch_musicbrainz_releases(
                 "recordingId": mbid,
             })
         if recordings:
-            next_offset = offset + len(recordings)
-            if total_count and next_offset >= min(total_count, 1000):
-                next_offset = 0
-        else:
-            next_offset = 0
+            any_results = True
+            q_next = offset + len(recordings)
+            if total_count and q_next >= min(total_count, 1000):
+                q_next = 0
+            max_next_offset = max(max_next_offset, q_next)
 
+    next_offset = max_next_offset if any_results else 0
     return candidates, next_offset
 
 

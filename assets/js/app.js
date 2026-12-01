@@ -272,7 +272,15 @@ function renderSecretCapsule() {
     const defName = state.playlistName || ('Sesi ' + new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short' }));
     const name = await appDialog('Simpan playlist', 'Beri nama playlist.', 'input', defName);
     if (!name || !name.trim()) return;
-    const compactBank = state.bank.slice(0, 120).map(({ title, artist, lang, trackId }) => ({ title, artist, lang, trackId }));
+    const perCatCount = {};
+    const compactBank = [];
+    for (const t of state.bank) {
+      const c = perCatCount[t.lang] || 0;
+      if (c < 25) {
+        compactBank.push({ title: t.title, artist: t.artist, lang: t.lang, trackId: t.trackId });
+        perCatCount[t.lang] = c + 1;
+      }
+    }
     const item = {
       id: 'pl_' + Date.now(),
       name: name.trim(),
