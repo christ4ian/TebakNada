@@ -5,7 +5,7 @@ const state = {
   players: [],
   catConfig: {
     classical: { enabled: true, pop: 'popular' },
-    ko: { enabled: true, pop: 'mix' },
+    ko: { enabled: true, pop: 'popular' },
     ja: { enabled: true, pop: 'popular' },
     id: { enabled: true, pop: 'popular' },
     en: { enabled: true, pop: 'popular' }
@@ -16,7 +16,7 @@ const state = {
   bank: [],
   playlistName: '',
   savedPlaylists: [], // Auto-recorded play sessions: [{id, name, createdAt, tracks:[...]}]
-  excludedIds: []
+  excludePlayed: true
 };
 
 let busy = false;
@@ -49,7 +49,7 @@ function saveState() {
       bank: state.bank.slice(0, 150).map(({ title, artist, lang, trackId }) => ({ title, artist, lang, trackId })),
       playlistName: state.playlistName,
       savedPlaylists: state.savedPlaylists.slice(0, 30),
-      excludedIds: state.excludedIds
+      excludePlayed: state.excludePlayed
     }));
   } catch {
     // Ignore storage quota errors gracefully
@@ -73,7 +73,7 @@ function loadState() {
     if (Array.isArray(d.bank)) state.bank = d.bank.filter(t => t && t.title && t.artist);
     if (typeof d.playlistName === 'string') state.playlistName = d.playlistName;
     if (Array.isArray(d.savedPlaylists)) state.savedPlaylists = d.savedPlaylists;
-    if (Array.isArray(d.excludedIds)) state.excludedIds = d.excludedIds;
+    if (typeof d.excludePlayed === 'boolean') state.excludePlayed = d.excludePlayed;
   } catch {
     // Ignore corrupted storage
   }
@@ -109,12 +109,11 @@ function recordPlaySession(tracks) {
 
 function getExcludedKeySet() {
   const s = new Set();
+  if (!state.excludePlayed) return s;
   for (const sp of state.savedPlaylists) {
-    if (state.excludedIds.includes(sp.id)) {
-      for (const t of (sp.tracks || [])) {
-        s.add(songKey(t));
-        if (t.trackId) s.add('id:' + t.trackId);
-      }
+    for (const t of (sp.tracks || [])) {
+      s.add(songKey(t));
+      if (t.trackId) s.add('id:' + t.trackId);
     }
   }
   return s;
@@ -311,58 +310,58 @@ function renderSecretCapsule() {
 function renderSavedPlaylists() {
   const box = $('saved-playlists-box');
   box.replaceChildren();
-  const exCount = state.excludedIds.filter(id => state.savedPlaylists.some(p => p.id === id)).length;
+  const uniquePlayed = new Set();
+  for (const sp of state.savedPlaylists) {
+    for (const t of (sp.tracks || [])) uniquePlayed.add(songKey(t));
+  }
+  const exCount = state.excludePlayed ? uniquePlayed.size : 0;
   $('exclude-badge').classList.toggle('hidden', exCount === 0);
-  $('exclude-badge').textContent = exCount + ' dikecualikan';
+  $('exclude-badge').textContent = exCount + ' lagu dikecualikan';
 
   if (!state.savedPlaylists.length) {
     box.innerHTML = '<p class="px-gutter-lg py-gutter-md font-body text-label-md text-light-on-surface-variant">Belum ada riwayat sesi bermain. Sesi akan tercatat otomatis setiap kali kamu mulai main.</p>';
     return;
   }
 
-  state.savedPlaylists.forEach((sp, idx) => {
-    const isEx = state.excludedIds.includes(sp.id);
-    const row = document.createElement('div');
-    row.className = 'px-gutter-lg py-gutter-md flex flex-col gap-gutter-sm';
-    row.innerHTML = `
-      <div class="flex items-start justify-between gap-gutter-sm">
-        <div class="min-w-0">
-          <p class="font-title text-title-md text-light-on-surface truncate">${esc(sp.name)}</p>
-          <p class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">${(sp.tracks || []).length} lagu • ${esc(sp.createdAt || '')}</p>
-        </div>
-        <button type="button" class="del-saved inline-flex items-center justify-center w-8 h-8 rounded-full text-light-outline hover:text-light-error hover:bg-light-error-container/40" aria-label="Hapus sesi">
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
-        </button>
-      </div>
-      <div class="flex items-center gap-gutter-sm">
-        <button type="button" class="load-saved flex-1 inline-flex items-center justify-center gap-1 px-gutter-md py-1.5 rounded-md bg-light-surface-container text-light-on-surface hover:bg-light-surface-container-high font-label text-label-sm">
-          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">play_circle</span>
-          <span>Mainkan Lagi</span>
-        </button>
-        <button type="button" class="toggle-ex flex-1 inline-flex items-center justify-center gap-1 px-gutter-md py-1.5 rounded-md border font-label text-label-sm ${isEx ? 'bg-warning-container border-warning text-on-warning-container' : 'bg-light-surface-container-lowest border-light-outline-variant text-light-on-surface-variant'}">
-          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">${isEx ? 'block' : 'check_box_outline_blank'}</span>
-          <span>${isEx ? 'Dikecualikan' : 'Kecualikan'}</span>
-        </button>
-      </div>`;
+  const headerRow = document.createElement('div');
+  headerRow.className = 'px-gutter-lg py-gutter-md bg-light-surface-container-low flex flex-wrap items-center justify-between gap-gutter-sm';
+  headerRow.innerHTML = `
+    <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
+      <input id="global-exclude-toggle" type="checkbox" ${state.excludePlayed ? 'checked' : ''} class="w-4 h-4 accent-[#B22300]">
+      <span class="font-label text-label-md text-light-on-surface">Kecualikan semua lagu yang sudah dimainkan</span>
+    </label>
+    <button id="clear-all-sessions" type="button" class="font-label text-label-sm text-light-error hover:underline">Hapus Semua</button>
+  `;
+  box.append(headerRow);
 
-    row.querySelector('.load-saved').onclick = () => {
-      state.playlist = [...(sp.tracks || [])];
-      state.bank = [...(sp.bank || sp.tracks || [])];
-      state.playlistName = sp.name;
-      saveState();
-      renderSecretCapsule();
-      showStatus('Sesi "' + sp.name + '" dimuat! Audio akan otomatis disegarkan saat mulai.');
-    };
-    row.querySelector('.toggle-ex').onclick = () => {
-      if (isEx) state.excludedIds = state.excludedIds.filter(x => x !== sp.id);
-      else state.excludedIds.push(sp.id);
-      saveState();
-      renderSavedPlaylists();
-    };
+  headerRow.querySelector('#global-exclude-toggle').onchange = e => {
+    state.excludePlayed = e.target.checked;
+    saveState();
+    renderSavedPlaylists();
+  };
+  headerRow.querySelector('#clear-all-sessions').onclick = async () => {
+    if (!await appDialog('Hapus semua riwayat?', 'Semua catatan lagu yang sudah dimainkan akan dihapus.')) return;
+    state.savedPlaylists = [];
+    saveState();
+    renderSavedPlaylists();
+  };
+
+  state.savedPlaylists.forEach((sp, idx) => {
+    const row = document.createElement('div');
+    row.className = 'px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm';
+    row.innerHTML = `
+      <div class="min-w-0">
+        <p class="font-title text-title-md text-light-on-surface truncate">${esc(sp.name)}</p>
+        <p class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">${(sp.tracks || []).length} lagu • ${esc(sp.createdAt || '')}</p>
+      </div>
+      <button type="button" class="del-saved inline-flex items-center justify-center w-8 h-8 rounded-full text-light-outline hover:text-light-error hover:bg-light-error-container/40 shrink-0" aria-label="Hapus sesi">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+      </button>
+    `;
+
     row.querySelector('.del-saved').onclick = async () => {
       if (!await appDialog('Hapus riwayat sesi?', sp.name)) return;
       state.savedPlaylists.splice(idx, 1);
-      state.excludedIds = state.excludedIds.filter(x => x !== sp.id);
       saveState();
       renderSavedPlaylists();
     };
@@ -656,7 +655,26 @@ $('next-turn-btn').onclick = () => {
   showHandoff();
 };
 
-$('play-again-btn').onclick = startGame;
+$('play-again-btn').onclick = async () => {
+  if (busy) return;
+  const btn = $('play-again-btn');
+  const prevHtml = btn.innerHTML;
+  btn.disabled = true;
+  btn.innerHTML = '<span class="font-label text-label-lg">Menyiapkan lagu baru…</span>';
+  try {
+    state.playlist = [];
+    state.playlistName = '';
+    await generateFromCategories();
+    if (state.playlist.length >= 4) {
+      await startGame();
+    } else {
+      await appDialog('Gagal menyiapkan lagu baru', $('random-status').textContent || 'Coba lagi dari menu setup.', 'info');
+    }
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = prevHtml;
+  }
+};
 $('back-setup-btn').onclick = () => {
   stopAudio();
   clearPool();

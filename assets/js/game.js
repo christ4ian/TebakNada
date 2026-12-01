@@ -304,5 +304,10 @@ function showFinish() {
     row.innerHTML = `<div class="flex items-center gap-gutter-md"><span class="w-8 h-8 rounded-full font-mono text-mono-md flex items-center justify-center tabular-nums ${rank === 1 ? 'bg-light-primary text-light-on-primary' : 'bg-light-surface-container text-light-on-surface'}">${rank}</span><div><p class="font-title text-title-md text-light-on-surface">${esc(p.name)}</p><p class="font-body text-body-md text-light-on-surface-variant tabular-nums">${p.correct} benar • ${avg}</p></div></div><span class="font-mono text-mono-md tabular-nums ${rank === 1 ? 'text-light-primary' : 'text-light-on-surface'}">${p.score} pts</span>`;
     lb.append(row);
   });
+  // Clear finished playlist so next game gets fresh songs
+  state.playlist = [];
+  state.playlistName = '';
+  if (typeof saveState === 'function') saveState();
+  if (typeof renderSecretCapsule === 'function') renderSecretCapsule();
   showScreen('screen-finish');
 }
