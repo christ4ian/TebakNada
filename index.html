@@ -9,6 +9,11 @@
   <meta property="og:description" content="Satu HP untuk semua! Tebak lagu dari berbagai kategori dengan Popularity Meter & Playlist Rahasia.">
   <meta property="og:type" content="website">
   <meta name="theme-color" content="#FFF8F6">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg">
+  <link rel="apple-touch-icon" href="./assets/icon.svg">
 
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Rubik:wght@600;700&family=Source+Code+Pro:wght@600;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
@@ -64,62 +69,103 @@
         </div>
       </section>
 
-      <!-- Section 2: 5 Kategori Musik & Popularity Meter per Kategori -->
-      <section aria-labelledby="heading-genre" class="flex flex-col gap-gutter-md">
+      <!-- Section 2: Mode Cepat (Home Lobby) -->
+      <section aria-labelledby="heading-preset" class="flex flex-col gap-gutter-md">
         <div class="flex items-baseline justify-between gap-gutter-sm">
-          <h2 id="heading-genre" class="font-title text-title-lg text-light-on-surface">Kategori musik</h2>
-          <div class="flex gap-gutter-xs">
-            <button id="btn-all-cat" type="button" class="font-label text-label-sm text-light-primary hover:underline">Semua</button>
-            <span class="text-light-outline-variant">•</span>
-            <button id="btn-none-cat" type="button" class="font-label text-label-sm text-light-on-surface-variant hover:underline">Reset</button>
-          </div>
-        </div>
-
-        <div id="category-list" class="flex flex-col gap-gutter-md"></div>
-      </section>
-
-      <!-- Section 3: Patokan Jumlah Lagu & Durasi Cuplikan -->
-      <section aria-labelledby="heading-jumlah" class="flex flex-col gap-gutter-md">
-        <div class="flex items-baseline justify-between gap-gutter-sm">
-          <h2 id="heading-jumlah" class="font-title text-title-lg text-light-on-surface">Jumlah Lagu</h2>
+          <h2 id="heading-preset" class="font-title text-title-lg text-light-on-surface">Pilih Mode Main</h2>
           <span id="db-version-label" class="font-mono text-label-sm text-light-on-surface-variant"></span>
         </div>
 
-        <div class="flex flex-wrap items-center gap-gutter-sm">
-          <button type="button" class="count-chip" data-count="10">10</button>
-          <button type="button" class="count-chip" data-count="20">20</button>
-          <button type="button" class="count-chip" data-count="30">30</button>
-          <button type="button" class="count-chip" data-count="50">50</button>
-          <input id="custom-count" type="number" min="4" max="150" value="20" aria-label="Jumlah lagu kustom" class="w-20 rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-xs font-mono text-mono-md text-center text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+        <div id="preset-grid" class="preset-grid">
+          <button type="button" class="preset-card" data-preset="kpop">
+            <span class="material-symbols-outlined preset-icon" aria-hidden="true">stars</span>
+            <span class="font-title text-title-md">K-Pop Trending</span>
+            <span class="font-body text-label-sm text-light-on-surface-variant">Hits 2019–sekarang</span>
+          </button>
+          <button type="button" class="preset-card" data-preset="indo">
+            <span class="material-symbols-outlined preset-icon" aria-hidden="true">queue_music</span>
+            <span class="font-title text-title-md">Indo Hits</span>
+            <span class="font-body text-label-sm text-light-on-surface-variant">Lagu Indonesia populer</span>
+          </button>
+          <button type="button" class="preset-card" data-preset="anime">
+            <span class="material-symbols-outlined preset-icon" aria-hidden="true">sports_esports</span>
+            <span class="font-title text-title-md">Anime &amp; Game</span>
+            <span class="font-body text-label-sm text-light-on-surface-variant">OST Jepang ikonik</span>
+          </button>
+          <button type="button" class="preset-card" data-preset="campur">
+            <span class="material-symbols-outlined preset-icon" aria-hidden="true">explore</span>
+            <span class="font-title text-title-md">Campur Seru</span>
+            <span class="font-body text-label-sm text-light-on-surface-variant">Semua genre populer</span>
+          </button>
+          <button type="button" class="preset-card" data-preset="chaotic">
+            <span class="material-symbols-outlined preset-icon" aria-hidden="true">shuffle</span>
+            <span class="font-title text-title-md">Chaotic Random</span>
+            <span class="font-body text-label-sm text-light-on-surface-variant">Acak total tanpa filter</span>
+          </button>
+          <button type="button" class="preset-card" data-preset="custom">
+            <span class="material-symbols-outlined preset-icon" aria-hidden="true">tune</span>
+            <span class="font-title text-title-md">Kustom</span>
+            <span class="font-body text-label-sm text-light-on-surface-variant">Atur genre &amp; jumlah</span>
+          </button>
         </div>
 
-        <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
-          <div class="flex items-center gap-gutter-sm">
-            <span class="material-symbols-outlined text-light-tertiary text-title-lg" aria-hidden="true">timer</span>
-            <span class="font-title text-title-md text-light-on-surface">Durasi cuplikan</span>
+        <!-- Pengaturan Cepat (Durasi & Friendly/Hard) -->
+        <div class="grid-quick-opts">
+          <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-light-tertiary text-title-md" aria-hidden="true">timer</span>
+              <span class="font-label text-label-md text-light-on-surface">Durasi</span>
+            </div>
+            <select id="duration-select" aria-label="Durasi cuplikan" class="rounded-md bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-xs font-mono text-label-md text-light-on-surface focus:border-light-primary focus:outline-none">
+              <option value="5">5 dtk</option>
+              <option value="10">10 dtk</option>
+              <option value="15" selected>15 dtk</option>
+              <option value="20">20 dtk</option>
+              <option value="30">30 dtk</option>
+            </select>
           </div>
-          <select id="duration-select" class="rounded-md bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-xs font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:outline-none">
-            <option value="5">5 dtk</option>
-            <option value="10">10 dtk</option>
-            <option value="15" selected>15 dtk</option>
-            <option value="20">20 dtk</option>
-            <option value="30">30 dtk</option>
-          </select>
-        </div>
 
-        <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
-          <div class="flex items-center gap-gutter-sm">
-            <span class="material-symbols-outlined text-light-tertiary text-title-lg" aria-hidden="true">psychology</span>
-            <span class="font-title text-title-md text-light-on-surface">Mode pilihan</span>
-          </div>
-          <div id="difficulty-toggle" class="inline-flex rounded-full bg-light-surface-container p-0.5 border border-light-outline-variant">
-            <button type="button" class="diff-chip px-gutter-md py-1 rounded-full font-label text-label-sm transition-colors" data-diff="friendly">Friendly</button>
-            <button type="button" class="diff-chip px-gutter-md py-1 rounded-full font-label text-label-sm transition-colors" data-diff="hard">Hard</button>
+          <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-md text-light-on-surface">PG</span>
+            <div id="difficulty-toggle" class="inline-flex rounded-full bg-light-surface-container p-0.5 border border-light-outline-variant">
+              <button type="button" class="diff-chip px-gutter-sm py-1 rounded-full font-label text-label-sm transition-colors" data-diff="friendly">Friendly</button>
+              <button type="button" class="diff-chip px-gutter-sm py-1 rounded-full font-label text-label-sm transition-colors" data-diff="hard">Hard</button>
+            </div>
           </div>
         </div>
-
-        <p id="random-status" class="hidden rounded-md bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-label-md text-light-on-surface-variant" role="status"></p>
       </section>
+
+      <!-- Panel Kustom (Muncul saat Mode Kustom dipilih) -->
+      <div id="custom-panel" class="hidden flex flex-col gap-gutter-xl">
+        <section aria-labelledby="heading-genre" class="flex flex-col gap-gutter-md">
+          <div class="flex items-baseline justify-between gap-gutter-sm">
+            <h2 id="heading-genre" class="font-title text-title-lg text-light-on-surface">Kategori musik</h2>
+            <div class="flex gap-gutter-xs">
+              <button id="btn-all-cat" type="button" class="font-label text-label-sm text-light-primary hover:underline">Semua</button>
+              <span class="text-light-outline-variant">•</span>
+              <button id="btn-none-cat" type="button" class="font-label text-label-sm text-light-on-surface-variant hover:underline">Reset</button>
+            </div>
+          </div>
+
+          <div id="category-list" class="flex flex-col gap-gutter-md"></div>
+        </section>
+
+        <section aria-labelledby="heading-jumlah" class="flex flex-col gap-gutter-md">
+          <div class="flex items-baseline justify-between gap-gutter-sm">
+            <h2 id="heading-jumlah" class="font-title text-title-lg text-light-on-surface">Jumlah Lagu</h2>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button type="button" class="count-chip" data-count="10">10</button>
+            <button type="button" class="count-chip" data-count="20">20</button>
+            <button type="button" class="count-chip" data-count="30">30</button>
+            <button type="button" class="count-chip" data-count="50">50</button>
+            <input id="custom-count" type="number" min="4" max="150" value="20" aria-label="Jumlah lagu kustom" class="w-20 rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-xs font-mono text-mono-md text-center text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+          </div>
+        </section>
+      </div>
+
+      <p id="random-status" class="hidden rounded-md bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-label-md text-light-on-surface-variant" role="status"></p>
 
       <!-- Section 4: Playlist Rahasia -->
       <section aria-labelledby="heading-rahasia" class="flex flex-col gap-gutter-sm">
@@ -307,6 +353,19 @@
           </div>
         </div>
       </article>
+
+      <div id="mvp-grid" class="mvp-grid">
+        <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-tertiary uppercase">Tebakan Tercepat</span>
+          <p id="mvp-fastest-name" class="font-title text-title-md text-light-on-surface truncate">-</p>
+          <span id="mvp-fastest-val" class="font-mono text-label-md text-light-primary tabular-nums">-</span>
+        </div>
+        <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-tertiary uppercase">Streak Tertinggi</span>
+          <p id="mvp-streak-name" class="font-title text-title-md text-light-on-surface truncate">-</p>
+          <span id="mvp-streak-val" class="font-mono text-label-md text-light-primary tabular-nums">-</span>
+        </div>
+      </div>
 
       <section aria-labelledby="heading-klasemen" class="flex flex-col gap-gutter-md">
         <div class="flex items-center justify-between">

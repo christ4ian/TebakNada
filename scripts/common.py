@@ -316,7 +316,7 @@ def update_category_database(
     year_from: int | None = None,
     year_to: int | None = None,
     max_new: int = 50,
-    verify_audio_limit: int = 25,
+    verify_audio_limit: int = 60,
 ) -> dict[str, Any]:
     sources_cfg = load_sources()
     cat_cfg = sources_cfg["categories"][category]
@@ -416,7 +416,7 @@ def update_category_database(
     if verify_audio_limit > stats["verifiedAudio"] and tracks:
         idx = int(cat_cp.get("deezerBackfillIndex") or 0) % len(tracks)
         checked_backfill = 0
-        budget = min(15, verify_audio_limit - stats["verifiedAudio"])
+        budget = min(40, verify_audio_limit - stats["verifiedAudio"])
         while checked_backfill < len(tracks) and budget > 0:
             t = tracks[idx]
             idx = (idx + 1) % len(tracks)

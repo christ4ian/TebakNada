@@ -1,0 +1,19 @@
+{
+  "name": "TebakNada — Tebak Lagu Pass & Play",
+  "short_name": "TebakNada",
+  "description": "Game tebak lagu Pass & Play & Mode Solo seru dengan katalog Deezer.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFF8F6",
+  "theme_color": "#FFF8F6",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

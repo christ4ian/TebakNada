@@ -1,8 +1,32 @@
 /* ==================== APP STATE, UI & PLAYLIST GENERATOR ==================== */
 const STORE_KEY = 'tebakNada_portable_stage1';
 
+const PRESETS = {
+  kpop: {
+    cats: { classical: { enabled: false, pop: 'popular' }, ko: { enabled: true, pop: 'popular' }, ja: { enabled: false, pop: 'popular' }, id: { enabled: false, pop: 'popular' }, en: { enabled: false, pop: 'popular' } },
+    count: 20
+  },
+  indo: {
+    cats: { classical: { enabled: false, pop: 'popular' }, ko: { enabled: false, pop: 'popular' }, ja: { enabled: false, pop: 'popular' }, id: { enabled: true, pop: 'popular' }, en: { enabled: false, pop: 'popular' } },
+    count: 20
+  },
+  anime: {
+    cats: { classical: { enabled: false, pop: 'popular' }, ko: { enabled: false, pop: 'popular' }, ja: { enabled: true, pop: 'popular' }, id: { enabled: false, pop: 'popular' }, en: { enabled: false, pop: 'popular' } },
+    count: 20
+  },
+  campur: {
+    cats: { classical: { enabled: true, pop: 'popular' }, ko: { enabled: true, pop: 'popular' }, ja: { enabled: true, pop: 'popular' }, id: { enabled: true, pop: 'popular' }, en: { enabled: true, pop: 'popular' } },
+    count: 20
+  },
+  chaotic: {
+    cats: { classical: { enabled: true, pop: 'mix' }, ko: { enabled: true, pop: 'mix' }, ja: { enabled: true, pop: 'mix' }, id: { enabled: true, pop: 'mix' }, en: { enabled: true, pop: 'mix' } },
+    count: 25
+  }
+};
+
 const state = {
   players: [],
+  preset: 'campur',
   catConfig: {
     classical: { enabled: true, pop: 'popular' },
     ko: { enabled: true, pop: 'popular' },
@@ -39,10 +63,10 @@ function appDialog(title, text, mode = 'confirm', initial = '') {
 
 function saveState() {
   try {
-    // Strip expiring preview URLs from saved sessions; keep trackId + metadata
     const compactPlaylist = state.playlist.map(({ preview, ...rest }) => rest);
     localStorage.setItem(STORE_KEY, JSON.stringify({
       players: state.players.map(p => p.name),
+      preset: state.preset,
       catConfig: state.catConfig,
       targetCount: state.targetCount,
       duration: state.duration,
@@ -64,6 +88,7 @@ function loadState() {
     if (Array.isArray(d.players)) {
       state.players = d.players.map(n => ({ name: n, score: 0, correct: 0, totalTime: 0 }));
     }
+    if (typeof d.preset === 'string') state.preset = d.preset;
     if (d.catConfig) {
       for (const k of Object.keys(state.catConfig)) {
         if (d.catConfig[k]) state.catConfig[k] = { ...state.catConfig[k], ...d.catConfig[k] };
@@ -91,7 +116,6 @@ function recordPlaySession(tracks) {
     title, artist, lang, trackId, cover: cover || ''
   }));
 
-  // Avoid duplicate consecutive session entry if replaying exact same session
   const sig = compactTracks.map(t => songKey(t)).sort().join(',');
   const existing = state.savedPlaylists.find(sp =>
     (sp.tracks || []).map(t => songKey(t)).sort().join(',') === sig
@@ -143,7 +167,7 @@ function lockSetup() {
   for (const id of ['start-btn', 'custom-count', 'btn-all-cat', 'btn-none-cat', 'duration-select']) {
     $(id).disabled = busy;
   }
-  document.querySelectorAll('#category-list button, .count-chip, .diff-chip, #secret-capsule button, #saved-playlists-box button')
+  document.querySelectorAll('#category-list button, .preset-card, .count-chip, .diff-chip, #secret-capsule button, #saved-playlists-box button')
     .forEach(b => { b.disabled = busy; });
 }
 
@@ -153,6 +177,29 @@ function invalidatePlaylist() {
   state.playlistName = '';
   renderSecretCapsule();
   showStatus('');
+}
+
+function renderPresets() {
+  document.querySelectorAll('.preset-card').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.preset === state.preset);
+  });
+  $('custom-panel').classList.toggle('hidden', state.preset !== 'custom');
+}
+
+function applyPreset(presetKey) {
+  state.preset = presetKey;
+  if (PRESETS[presetKey]) {
+    const p = PRESETS[presetKey];
+    for (const k of Object.keys(state.catConfig)) {
+      state.catConfig[k] = { ...p.cats[k] };
+    }
+    state.targetCount = p.count;
+  }
+  invalidatePlaylist();
+  renderPresets();
+  renderCategories();
+  renderCountChips();
+  saveState();
 }
 
 function renderPlayers() {
@@ -247,6 +294,14 @@ function renderCategories() {
   }
 }
 
+function getFairTargetCount(rawCount) {
+  const pLen = state.players.length;
+  if (pLen > 1 && rawCount > pLen && rawCount - (rawCount % pLen) >= 4) {
+    return rawCount - (rawCount % pLen);
+  }
+  return rawCount;
+}
+
 function renderCountChips() {
   document.querySelectorAll('.count-chip').forEach(btn => {
     const active = Number(btn.dataset.count) === state.targetCount;
@@ -260,15 +315,14 @@ function renderCountChips() {
   $('duration-select').value = String(state.duration);
   document.querySelectorAll('.diff-chip').forEach(btn => {
     const active = btn.dataset.diff === state.difficulty;
-    btn.className = 'diff-chip px-gutter-md py-1 rounded-full font-label text-label-sm transition-colors ' + (active
+    btn.className = 'diff-chip px-gutter-sm py-1 rounded-full font-label text-label-sm transition-colors ' + (active
       ? 'bg-light-primary text-light-on-primary'
       : 'text-light-on-surface-variant hover:text-light-on-surface');
   });
+
   const rawCount = state.playlist.length || state.targetCount;
+  const fairCount = getFairTargetCount(rawCount);
   const pLen = state.players.length;
-  const fairCount = (pLen > 1 && rawCount > pLen && rawCount - (rawCount % pLen) >= 4)
-    ? rawCount - (rawCount % pLen)
-    : rawCount;
   const perPlayer = pLen > 1 && fairCount >= pLen ? ` (${Math.floor(fairCount / pLen)}/pemain)` : '';
   $('start-cta-label').textContent = `Mulai bermain · ${fairCount} lagu${perPlayer}`;
 }
@@ -297,27 +351,11 @@ function renderSecretCapsule() {
       <div class="min-w-0 flex-1">
         <div class="flex items-center gap-gutter-xs">
           <span class="font-label text-label-sm px-2 py-0.5 rounded-full bg-success-container text-on-success-container">RAHASIA</span>
-          ${state.playlistName ? `<span class="font-label text-label-sm text-light-tertiary truncate">${esc(state.playlistName)}</span>` : ''}
         </div>
         <p class="font-headline text-title-lg text-light-on-surface mt-0.5 tabular-nums">${state.playlist.length} lagu siap dimainkan</p>
       </div>
     </div>
-    <div class="flex flex-wrap gap-1.5">${pills}</div>
-    <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant/60">
-      <span class="font-body text-label-sm text-light-on-surface-variant">Sesi otomatis tercatat saat bermain</span>
-      <button id="clear-pl-btn" type="button" class="inline-flex items-center justify-center gap-1 px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest text-light-error border border-light-outline-variant hover:bg-light-error-container/40 font-label text-label-md">
-        <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete_outline</span>
-        <span>Reset</span>
-      </button>
-    </div>`;
-
-  $('clear-pl-btn').onclick = () => {
-    state.playlist = [];
-    state.bank = [];
-    state.playlistName = '';
-    saveState();
-    renderSecretCapsule();
-  };
+    <div class="flex flex-wrap gap-1.5">${pills}</div>`;
 
   renderCountChips();
 }
@@ -384,165 +422,151 @@ function renderSavedPlaylists() {
   });
 }
 
-async function generateFromCategories() {
+async function generateAndStartInstant() {
   if (busy) return;
+  if (!state.players.length) {
+    startGame();
+    return;
+  }
+
   const enabledCats = Object.entries(state.catConfig).filter(([, v]) => v.enabled).map(([k]) => k);
   if (!enabledCats.length) {
     showStatus('Pilih minimal satu kategori musik terlebih dahulu.');
     return;
   }
 
-  const n = Math.max(4, Math.min(150, Number($('custom-count').value) || state.targetCount || 20));
-  state.targetCount = n;
+  const rawDesired = state.preset === 'custom'
+    ? Math.max(4, Math.min(150, Number($('custom-count').value) || state.targetCount || 20))
+    : state.targetCount;
+  state.targetCount = rawDesired;
+  const fairTarget = getFairTargetCount(rawDesired);
+  const isChaotic = state.preset === 'chaotic';
+
   busy = true;
   lockSetup();
-  $('start-btn').disabled = true;
-  showStatus('Memuat database & mengambil ' + n + ' lagu rahasia dari Deezer…');
+  showStatus('Menyiapkan 5 lagu pertama…');
 
   try {
     const exSet = getExcludedKeySet();
-    const pool = new Map();
-    const order = shuffle(enabledCats);
-    const targets = Object.fromEntries(order.map((l, i) => [l, Math.floor(n / order.length) + (i < n % order.length ? 1 : 0)]));
-
     const loadedSeeds = await Promise.all(enabledCats.map(async lang => [lang, await loadCategorySeeds(lang)]));
     const seedMap = Object.fromEntries(loadedSeeds);
 
-    const groups = enabledCats.map(lang => {
-      const pop = state.catConfig[lang].pop;
-      const src = seedMap[lang];
-      let list = pop === 'popular'
-        ? shuffle(src.popular)
-        : (pop === 'niche' ? shuffle(src.niche) : shuffle([...src.popular, ...src.niche]));
-
-      const seenSeed = new Set();
-      list = list.filter(e => {
-        const k = artistKey(e.artist) + '|' + String(e.track || '').toLowerCase();
-        if (seenSeed.has(k)) return false;
-        seenSeed.add(k);
-        return true;
-      });
-
-      const buckets = new Map();
-      for (const e of list) {
-        const k = artistKey(e.artist);
-        if (!buckets.has(k)) buckets.set(k, []);
-        buckets.get(k).push(e);
-      }
-      list = [];
-      const artists = shuffle([...buckets.keys()]);
-      while (artists.some(k => buckets.get(k).length)) {
-        for (const k of artists) {
-          const e = buckets.get(k).shift();
-          if (e) list.push(e);
+    let seedQueue = [];
+    if (isChaotic) {
+      // Chaotic pure random: throw all categories together and shuffle completely
+      for (const lang of enabledCats) {
+        const src = seedMap[lang];
+        for (const e of [...src.popular, ...src.niche]) {
+          seedQueue.push({ entry: e, lang, pop: 'mix' });
         }
       }
+      seedQueue = shuffle(seedQueue);
+    } else {
+      const groups = enabledCats.map(lang => {
+        const pop = state.catConfig[lang].pop;
+        const src = seedMap[lang];
+        let list = pop === 'popular'
+          ? shuffle(src.popular)
+          : (pop === 'niche' ? shuffle(src.niche) : shuffle([...src.popular, ...src.niche]));
 
-      const freshRaw = shuffle((src.recent || []).filter(e => pop === 'mix' || (pop === 'niche' ? e.mode === 'niche' : e.mode !== 'niche')));
-      const fresh = [];
-      const freshArtists = new Set();
-      for (const e of freshRaw) {
-        const a = artistKey(e.artist);
-        if (!freshArtists.has(a)) {
-          freshArtists.add(a);
-          fresh.push(e);
+        const seenSeed = new Set();
+        list = list.filter(e => {
+          const k = artistKey(e.artist) + '|' + String(e.track || '').toLowerCase();
+          if (seenSeed.has(k)) return false;
+          seenSeed.add(k);
+          return true;
+        });
+
+        const buckets = new Map();
+        for (const e of list) {
+          const k = artistKey(e.artist);
+          if (!buckets.has(k)) buckets.set(k, []);
+          buckets.get(k).push(e);
         }
-      }
-      for (const e of freshRaw) if (!fresh.includes(e)) fresh.push(e);
-
-      if (fresh.length) {
-        const first = fresh.slice(0, Math.min(fresh.length, Math.max(4, Math.ceil(targets[lang] * (lang === 'ko' ? 1.5 : 0.65)))));
-        const keys = new Set(first.map(x => artistKey(x.artist) + '|' + x.track.toLowerCase()));
-        list = [...first.map(x => ({ ...x, recent: true })), ...list.filter(x => !keys.has(artistKey(x.artist) + '|' + x.track.toLowerCase()))];
-      }
-      return { lang, pop, list };
-    });
-
-    const countLang = l => [...pool.values()].filter(t => t.lang === l).length;
-    let failures = 0;
-
-    for (let round = 0; round < Math.min(240, Math.max(60, n * 3)); round++) {
-      const qs = groups.flatMap(({ lang, pop, list }) => {
-        const wanted = Math.max(14, targets[lang] * 2 + 5);
-        if (countLang(lang) >= wanted && round >= 5) return [];
-        return list.slice(round, round + 1).map(entry => ({ entry, lang, pop }));
-      });
-      if (!qs.length) break;
-
-      for (let i = 0; i < qs.length; i += 3) {
-        const batch = qs.slice(i, i + 3);
-        const res = await Promise.allSettled(batch.map(({ entry, lang, pop }) => fetchSeedTracks(entry, lang, pop)));
-        for (const r of res) {
-          if (r.status === 'fulfilled') {
-            for (const t of r.value) {
-              if (!isExcluded(t, exSet) && !failedKeys.has(songKey(t)) && !pool.has(songKey(t))) {
-                pool.set(songKey(t), t);
-              }
-            }
-          } else {
-            failures++;
+        list = [];
+        const artists = shuffle([...buckets.keys()]);
+        while (artists.some(k => buckets.get(k).length)) {
+          for (const k of artists) {
+            const e = buckets.get(k).shift();
+            if (e) list.push(e);
           }
         }
-        showStatus('Mengumpulkan lagu rahasia: ' + Math.min(pool.size, n) + ' / ' + n + ' lagu…');
-        if (failures >= 12 && pool.size === 0) throw Error('network');
-        await new Promise(r => setTimeout(r, 280));
+
+        const freshRaw = shuffle((src.recent || []).filter(e => pop === 'mix' || (pop === 'niche' ? e.mode === 'niche' : e.mode !== 'niche')));
+        const fresh = [];
+        const freshArtists = new Set();
+        for (const e of freshRaw) {
+          const a = artistKey(e.artist);
+          if (!freshArtists.has(a)) {
+            freshArtists.add(a);
+            fresh.push(e);
+          }
+        }
+        if (fresh.length) {
+          const keys = new Set(fresh.map(x => artistKey(x.artist) + '|' + x.track.toLowerCase()));
+          list = [...fresh.map(x => ({ ...x, recent: true })), ...list.filter(x => !keys.has(artistKey(x.artist) + '|' + x.track.toLowerCase()))];
+        }
+        return { lang, pop, list };
+      });
+
+      const maxLen = Math.max(...groups.map(g => g.list.length));
+      for (let r = 0; r < maxLen; r++) {
+        for (const g of shuffle(groups)) {
+          if (r < g.list.length) {
+            seedQueue.push({ entry: g.list[r], lang: g.lang, pop: g.pop });
+          }
+        }
       }
     }
 
-    const all = [...pool.values()];
-    const candidates = shuffle(all);
-    const chosen = [];
-    const counts = new Map();
-    const used = new Set();
-    const langCounts = {};
+    // Fast-resolve first 5 songs only so game starts in ~1s
+    const initialNeeded = Math.min(fairTarget, 5);
+    const pool = new Map();
+    const artistCounts = new Map();
+    let cursor = 0;
+    let failures = 0;
 
-    function pick(cap, quota) {
-      for (const t of candidates) {
-        const a = artistKey(t.artist);
-        const k = songKey(t);
-        if (used.has(k) || (counts.get(a) || 0) >= cap || (quota && (langCounts[t.lang] || 0) >= targets[t.lang])) continue;
-        chosen.push(t);
-        used.add(k);
-        counts.set(a, (counts.get(a) || 0) + 1);
-        langCounts[t.lang] = (langCounts[t.lang] || 0) + 1;
-        if (chosen.length >= n) return;
+    while (pool.size < initialNeeded && cursor < seedQueue.length && cursor < 60) {
+      const batch = seedQueue.slice(cursor, cursor + 3);
+      cursor += 3;
+      const res = await Promise.allSettled(batch.map(({ entry, lang, pop }) => fetchSeedTracks(entry, lang, pop)));
+      for (const r of res) {
+        if (r.status === 'fulfilled') {
+          for (const t of r.value) {
+            const k = songKey(t);
+            if (isExcluded(t, exSet) || failedKeys.has(k) || pool.has(k)) continue;
+            const a = artistKey(t.artist);
+            if (!isChaotic && (artistCounts.get(a) || 0) >= 1 && pool.size < initialNeeded) continue;
+            pool.set(k, t);
+            artistCounts.set(a, (artistCounts.get(a) || 0) + 1);
+            if (pool.size >= initialNeeded) break;
+          }
+        } else {
+          failures++;
+        }
       }
+      if (failures >= 9 && pool.size === 0) throw Error('network');
     }
 
-    for (const lang of enabledCats) {
-      const recentQuota = Math.min(targets[lang] || 0, Math.max(1, Math.round((targets[lang] || 0) * (lang === 'ko' ? 0.50 : 0.25))));
-      for (const t of candidates.filter(t => t.lang === lang && t.recent)) {
-        if ((langCounts[lang] || 0) >= recentQuota || chosen.length >= n) break;
-        const a = artistKey(t.artist);
-        const k = songKey(t);
-        if (used.has(k) || counts.has(a)) continue;
-        chosen.push(t);
-        used.add(k);
-        counts.set(a, 1);
-        langCounts[lang] = (langCounts[lang] || 0) + 1;
-      }
-    }
-
-    for (const cap of [1, 2, 3, 5, Infinity]) if (chosen.length < n) pick(cap, true);
-    for (const cap of [1, 2, 3, 5, Infinity]) if (chosen.length < n) pick(cap, false);
-
-    if (chosen.length < 4) {
-      showStatus('Lagu yang memenuhi kriteria belum cukup (' + chosen.length + ' lagu). Coba kurangi pengecualian atau tambah kategori.');
+    const initialTracks = [...pool.values()];
+    if (initialTracks.length < 4) {
+      showStatus('Lagu yang memenuhi kriteria belum cukup. Coba hapus sebagian riwayat pengecualian atau ganti mode.');
       return;
     }
 
-    state.bank = all;
-    state.playlist = shuffle(chosen);
+    state.bank = [...initialTracks];
+    state.playlist = initialTracks;
     state.playlistName = '';
     saveState();
-    renderSecretCapsule();
-    showStatus('Berhasil! ' + state.playlist.length + ' lagu rahasia siap dimainkan.');
+
+    busy = false;
+    lockSetup();
+    await startGame({ queue: seedQueue, cursor, chaotic: isChaotic }, fairTarget);
   } catch {
     showStatus('Gagal memuat database atau menghubungi Deezer. Periksa koneksi lalu coba lagi.');
   } finally {
     busy = false;
     lockSetup();
-    $('start-btn').disabled = false;
   }
 }
 
@@ -558,6 +582,13 @@ $('add-player-form').onsubmit = e => {
   renderCountChips();
   saveState();
 };
+
+document.querySelectorAll('.preset-card').forEach(btn => {
+  btn.onclick = () => {
+    if (busy) return;
+    applyPreset(btn.dataset.preset);
+  };
+});
 
 $('btn-all-cat').onclick = () => {
   if (busy) return;
@@ -618,31 +649,17 @@ document.querySelectorAll('.diff-chip').forEach(btn => {
   };
 });
 
-$('start-btn').onclick = async () => {
-  if (busy) return;
-  if (!state.players.length) {
-    startGame();
-    return;
-  }
-  const desired = Math.max(4, Math.min(150, Number($('custom-count').value) || state.targetCount || 20));
-  state.targetCount = desired;
-  if (state.playlist.length < 4 || (!state.playlistName && state.playlist.length !== desired)) {
-    await generateFromCategories();
-  }
-  if (state.playlist.length >= 4) startGame();
-};
+$('start-btn').onclick = generateAndStartInstant;
 
 $('help-btn').onclick = () => {
   appDialog(
     'Cara Bermain TebakNada',
     [
       '1. Atur Pemain: Tambahkan 1 pemain (Mode Solo) atau beberapa pemain (Pass & Play).',
-      '2. Pilih Kategori & Variasi: Centang genre musik dan pilih Populer, Campur, atau Niche.',
-      '3. Mode Pilihan:',
-      '   • Friendly: Pilihan jawaban berasal dari artis berbeda (lebih santai).',
-      '   • Hard: Pilihan jawaban memprioritaskan lagu dari artis yang sama (lebih menantang).',
-      '4. Skor & Timer: Jawab sebelum waktu habis! Jawaban benar bernilai 100 pts + bonus kecepatan hingga +50 pts.',
-      '5. Riwayat Otomatis: Lagu yang sudah dimainkan tercatat otomatis dan dikecualikan agar sesi berikutnya tetap segar.'
+      '2. Pilih Mode Main: Pilih preset cepat (K-Pop Trending, Indo Hits, Anime & Game, Campur Seru, Chaotic Random) atau Kustom untuk atur sendiri.',
+      '3. Mode Pilihan (PG): Friendly = pengecoh beda artis; Hard = pengecoh dari artis yang sama.',
+      '4. Skor & Combo: 100 pts + bonus kecepatan (hingga +50 pts) + Combo 🔥 (+10 / +20 pts jika benar berturut-turut).',
+      '5. Riwayat Otomatis: Lagu yang sudah dimainkan otomatis dikecualikan agar sesi berikutnya tetap segar.'
     ].join('\n\n'),
     'info'
   );
@@ -654,6 +671,8 @@ $('sfx-toggle').onclick = () => {
 };
 
 $('handoff-back').onclick = () => {
+  game.runId += 1;
+  game.bgRunning = false;
   stopAudio();
   clearPool();
   showScreen('screen-setup');
@@ -697,6 +716,8 @@ $('next-turn-btn').onclick = () => {
 };
 
 $('play-again-btn').onclick = () => {
+  game.runId += 1;
+  game.bgRunning = false;
   stopAudio();
   clearPool();
   showScreen('screen-setup');
@@ -704,7 +725,7 @@ $('play-again-btn').onclick = () => {
 
 $('share-btn').onclick = async () => {
   const sorted = [...state.players].sort((a, b) => b.score - a.score);
-  const lines = ['🎵 Hasil TebakNada (' + game.queue.length + ' Lagu)', ''];
+  const lines = ['🎵 Hasil TebakNada', ''];
   sorted.forEach((p, i) => lines.push(`${i + 1}. ${p.name} — ${p.score} pts (${p.correct} benar)`));
   try {
     await navigator.clipboard.writeText(lines.join('\n'));
@@ -719,6 +740,7 @@ $('share-btn').onclick = async () => {
 async function initApp() {
   loadState();
   renderPlayers();
+  renderPresets();
   renderCategories();
   renderCountChips();
   renderSecretCapsule();
