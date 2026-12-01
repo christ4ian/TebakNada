@@ -37,7 +37,7 @@ const CAT_META = {
     name: 'K-Pop',
     icon: 'stars',
     dbKey: 'kpop',
-    desc: '2019–sekarang + hits ikonik'
+    desc: 'Hits K-Pop populer & rilisan terbaru'
   },
   ja: {
     name: 'Jepang Populer',

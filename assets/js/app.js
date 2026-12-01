@@ -201,7 +201,6 @@ function applyPreset(presetKey) {
     for (const k of Object.keys(state.catConfig)) {
       state.catConfig[k] = { ...p.cats[k] };
     }
-    state.targetCount = p.count;
   }
   invalidatePlaylist();
   renderPresets();
@@ -443,9 +442,7 @@ async function generateAndStartInstant() {
     return;
   }
 
-  const rawDesired = state.preset === 'custom'
-    ? Math.max(4, Math.min(150, Number($('custom-count').value) || state.targetCount || 20))
-    : state.targetCount;
+  const rawDesired = Math.max(4, Math.min(150, Number($('custom-count').value) || state.targetCount || 20));
   state.targetCount = rawDesired;
   const fairTarget = getFairTargetCount(rawDesired);
   const isChaotic = state.preset === 'chaotic';

@@ -80,7 +80,7 @@
           <button type="button" class="preset-card" data-preset="kpop">
             <span class="material-symbols-outlined preset-icon" aria-hidden="true">stars</span>
             <span class="font-title text-title-md">K-Pop Trending</span>
-            <span class="font-body text-label-sm text-light-on-surface-variant">Hits 2019–sekarang</span>
+            <span class="font-body text-label-sm text-light-on-surface-variant">Hits K-Pop populer</span>
           </button>
           <button type="button" class="preset-card" data-preset="indo">
             <span class="material-symbols-outlined preset-icon" aria-hidden="true">queue_music</span>
@@ -143,6 +143,17 @@
             </div>
           </div>
         </div>
+        <!-- Jumlah Lagu (Selalu Tersedia untuk Semua Mode) -->
+        <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+          <span class="font-label text-label-md text-light-on-surface">Jumlah lagu</span>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" class="count-chip" data-count="10">10</button>
+            <button type="button" class="count-chip" data-count="20">20</button>
+            <button type="button" class="count-chip" data-count="30">30</button>
+            <button type="button" class="count-chip" data-count="50">50</button>
+            <input id="custom-count" type="number" min="4" max="150" value="20" aria-label="Jumlah lagu kustom" class="w-16 rounded-full bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-xs font-mono text-label-md text-center text-light-on-surface focus:border-light-primary focus:outline-none">
+          </div>
+        </div>
       </section>
 
       <!-- Panel Kustom (Muncul saat Mode Kustom dipilih) -->
@@ -158,20 +169,6 @@
           </div>
 
           <div id="category-list" class="flex flex-col gap-gutter-md"></div>
-        </section>
-
-        <section aria-labelledby="heading-jumlah" class="flex flex-col gap-gutter-md">
-          <div class="flex items-baseline justify-between gap-gutter-sm">
-            <h2 id="heading-jumlah" class="font-title text-title-lg text-light-on-surface">Jumlah Lagu</h2>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-gutter-sm">
-            <button type="button" class="count-chip" data-count="10">10</button>
-            <button type="button" class="count-chip" data-count="20">20</button>
-            <button type="button" class="count-chip" data-count="30">30</button>
-            <button type="button" class="count-chip" data-count="50">50</button>
-            <input id="custom-count" type="number" min="4" max="150" value="20" aria-label="Jumlah lagu kustom" class="w-20 rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-xs font-mono text-mono-md text-center text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
-          </div>
         </section>
       </div>
 
