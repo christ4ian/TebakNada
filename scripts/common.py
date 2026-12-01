@@ -20,7 +20,9 @@ MANIFEST_PATH = ROOT_DIR / "database" / "manifest.json"
 CHECKPOINTS_PATH = ROOT_DIR / "database" / "checkpoints.json"
 
 BAD_VARIANT_RE = re.compile(
-    r"\((?:live|karaoke|acoustic|remix|sped up|slowed|demo|commentary|8-bit|lullaby|tribute)\)",
+    r"\((?:[^)]*\b(?:live|karaoke|acoustic|remix|rem/x|sped up|slowed|demo|commentary|8-bit|lullaby|tribute|"
+    r"inst\.?|instrumental|japanese ver\.?|japanese version|jp ver\.?|english ver\.?|english version|"
+    r"chinese ver\.?|chinese version|korean ver\.?|korean version|version|mix)\b[^)]*)\)",
     re.IGNORECASE,
 )
 REMASTER_RE = re.compile(

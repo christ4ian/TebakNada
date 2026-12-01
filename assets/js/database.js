@@ -231,8 +231,8 @@ async function refreshTrackPreview(t) {
 }
 
 const isBadVariant = (title, lang) =>
-  /\((?:live|karaoke|acoustic|remix|sped up|slowed|demo|commentary|8-bit|lullaby|tribute)\)/i.test(title) ||
-  (lang !== 'classical' && lang !== 'ja' && /\(instrumental\)/i.test(title));
+  /\((?:[^)]*\b(?:live|karaoke|acoustic|remix|rem\/x|sped up|slowed|demo|commentary|8-bit|lullaby|tribute|japanese ver\.?|japanese version|jp ver\.?|english ver\.?|english version|chinese ver\.?|chinese version)\b[^)]*)\)/i.test(title) ||
+  (lang !== 'classical' && lang !== 'ja' && /\((?:inst\.?|instrumental)\)/i.test(title));
 
 function matchArtist(found, target) {
   const a = artistKey(found);
