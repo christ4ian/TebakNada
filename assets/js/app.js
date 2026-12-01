@@ -531,7 +531,7 @@ async function generateAndStartInstant() {
     let cursor = 0;
     let failures = 0;
 
-    while (pool.size < initialNeeded && cursor < seedQueue.length && cursor < 60) {
+    while (pool.size < initialNeeded && cursor < seedQueue.length && cursor < 120) {
       const batch = seedQueue.slice(cursor, cursor + 3);
       cursor += 3;
       const res = await Promise.allSettled(batch.map(({ entry, lang, pop }) => fetchSeedTracks(entry, lang, pop)));

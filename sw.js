@@ -30,29 +30,14 @@ self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
   if (event.request.method !== 'GET' || url.origin !== self.location.origin) return;
 
-  // Network-first for HTML & database JSONs so updates always show immediately
-  if (url.pathname.includes('/database/') || event.request.mode === 'navigate') {
-    event.respondWith(
-      fetch(event.request)
-        .then(res => {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then(c => c.put(event.request, copy));
-          return res;
-        })
-        .catch(() => caches.match(event.request))
-    );
-    return;
-  }
-
-  // Stale-while-revalidate for static assets
+  // Network-first for all same-origin files so code & database updates apply immediately
   event.respondWith(
-    caches.match(event.request).then(cached => {
-      const fetchPromise = fetch(event.request).then(res => {
+    fetch(event.request)
+      .then(res => {
         const copy = res.clone();
         caches.open(CACHE_NAME).then(c => c.put(event.request, copy));
         return res;
-      }).catch(() => cached);
-      return cached || fetchPromise;
-    })
+      })
+      .catch(() => caches.match(event.request))
   );
 });
