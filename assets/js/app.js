@@ -625,6 +625,22 @@ $('start-btn').onclick = async () => {
   if (state.playlist.length >= 4) startGame();
 };
 
+$('help-btn').onclick = () => {
+  appDialog(
+    'Cara Bermain TebakNada',
+    [
+      '1. Atur Pemain: Tambahkan 1 pemain (Mode Solo) atau beberapa pemain (Pass & Play).',
+      '2. Pilih Kategori & Variasi: Centang genre musik dan pilih Populer, Campur, atau Niche.',
+      '3. Mode Pilihan:',
+      '   • Friendly: Pilihan jawaban berasal dari artis berbeda (lebih santai).',
+      '   • Hard: Pilihan jawaban memprioritaskan lagu dari artis yang sama (lebih menantang).',
+      '4. Skor & Timer: Jawab sebelum waktu habis! Jawaban benar bernilai 100 pts + bonus kecepatan hingga +50 pts.',
+      '5. Riwayat Otomatis: Lagu yang sudah dimainkan tercatat otomatis dan dikecualikan agar sesi berikutnya tetap segar.'
+    ].join('\n\n'),
+    'info'
+  );
+};
+
 $('sfx-toggle').onclick = () => {
   sfxEnabled = !sfxEnabled;
   $('sfx-icon').textContent = sfxEnabled ? 'volume_up' : 'volume_off';
