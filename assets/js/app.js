@@ -758,6 +758,10 @@ async function initApp() {
   if (manifest && $('db-version-label')) {
     $('db-version-label').textContent = `${manifest.totalTracks?.toLocaleString('id-ID') || ''} lagu`;
   }
+
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
 }
 
 initApp();
