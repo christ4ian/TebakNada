@@ -2,6 +2,12 @@
     @keyframes spinSlow { to { transform: rotate(360deg); } }
     .disc-spin { animation: spinSlow 6s linear infinite; }
     @keyframes fadeSlide { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes correctPop { 0% { transform: scale(1); } 35% { transform: scale(1.03); box-shadow: 0 0 0 6px #15803d33; } 70% { transform: scale(0.99); } 100% { transform: scale(1); box-shadow: 0 0 0 0 #15803d00; } }
+@keyframes bannerBounce { 0% { opacity: 0; transform: translateY(6px) scale(0.96); } 60% { opacity: 1; transform: translateY(-2px) scale(1.01); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes timerPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+.correct-pop { animation: correctPop 520ms cubic-bezier(0.2, 0.9, 0.3, 1); }
+.banner-bounce { animation: bannerBounce 360ms cubic-bezier(0.2, 0.9, 0.3, 1); }
+.timer-urgent { background-color: #FFDAD6 !important; color: #93000A !important; animation: timerPulse 700ms ease-in-out infinite; }
     .screen-enter { animation: fadeSlide 220ms cubic-bezier(0.2, 0, 0, 1); }
     @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
   *{box-sizing:border-box}body{margin:0}h1,h2,p{margin:0}button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}button:disabled{cursor:default}input,select{min-width:0}img{display:block;max-width:100%}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d53d1b66;outline-offset:2px}.divide-y>*+*{border-top:1px solid var(--divide-color,#e3beb6)}

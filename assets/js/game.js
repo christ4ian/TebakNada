@@ -6,32 +6,58 @@ const game = {
   answered: false,
   startTime: 0,
   timerId: null,
-  remain: 15
+  remainMs: 15000
 };
 const failedKeys = new Set();
 
 function alternatives(t) {
   const m = new Map();
-  const norm = x => String(x.title).normalize('NFKC').toLowerCase().trim();
-  for (const x of [...state.playlist, ...state.bank]) {
-    if (x.lang === t.lang && songKey(x) !== songKey(t) && norm(x) !== norm(t)) {
-      m.set(norm(x), x);
+  const norm = x => String(x.title || '').normalize('NFKC').toLowerCase().trim();
+  const targetNorm = norm(t);
+  const targetSongKey = songKey(t);
+
+  const addCandidate = item => {
+    if (!item || !item.artist) return;
+    const title = item.title || item.track;
+    if (!title) return;
+    const normalized = { title, artist: item.artist, lang: item.lang || t.lang };
+    const n = norm(normalized);
+    if (songKey(normalized) !== targetSongKey && n !== targetNorm && !m.has(n)) {
+      m.set(n, normalized);
     }
+  };
+
+  for (const x of [...state.playlist, ...state.bank]) {
+    if (x.lang === t.lang) addCandidate(x);
   }
+
+  const cachedCat = dbCache.categories.get(t.lang);
+  if (cachedCat) {
+    for (const x of cachedCat.popular) addCandidate(x);
+    for (const x of cachedCat.niche) addCandidate(x);
+  }
+
   return [...m.values()];
+}
+
+function showGameStartError(msg) {
+  if ($('screen-setup').classList.contains('hidden')) {
+    appDialog('Tidak bisa mulai', msg, 'info');
+    return;
+  }
+  $('setup-error').textContent = msg;
+  $('setup-error').classList.remove('hidden');
 }
 
 async function startGame() {
   if (busy) return;
   $('setup-error').classList.add('hidden');
   if (!state.players.length) {
-    $('setup-error').textContent = 'Tambahkan minimal 1 pemain dulu.';
-    $('setup-error').classList.remove('hidden');
+    showGameStartError('Tambahkan minimal 1 pemain dulu.');
     return;
   }
   if (state.playlist.length < 4) {
-    $('setup-error').textContent = 'Playlist butuh minimal 4 lagu. Siapkan playlist terlebih dahulu.';
-    $('setup-error').classList.remove('hidden');
+    showGameStartError('Playlist butuh minimal 4 lagu. Siapkan playlist terlebih dahulu.');
     return;
   }
 
@@ -41,35 +67,41 @@ async function startGame() {
     p.totalTime = 0;
   });
 
-  game.queue = shuffle(state.playlist.filter(t => alternatives(t).length >= 3));
-  if (!game.queue.length) {
-    $('setup-error').textContent = 'Playlist tidak memiliki cukup pilihan sejenis. Acak ulang.';
-    $('setup-error').classList.remove('hidden');
-    return;
-  }
-
-  game.idx = 0;
-  failedKeys.clear();
-  clearPool();
-  game.song = null;
   busy = true;
   lockSetup();
-  showStatus('Menyiapkan audio…');
+  showStatus('Menyiapkan database & audio…');
 
   try {
+    const langsInPlaylist = [...new Set(state.playlist.map(t => t.lang).filter(Boolean))];
+    await Promise.all(langsInPlaylist.map(l => loadCategorySeeds(l).catch(() => null)));
+
+    game.queue = shuffle(state.playlist.filter(t => !failedKeys.has(songKey(t)) && alternatives(t).length >= 3));
+    if (!game.queue.length) {
+      showGameStartError('Playlist tidak memiliki cukup pilihan sejenis. Acak ulang.');
+      return;
+    }
+
+    game.idx = 0;
+    clearPool();
+    game.song = null;
+
     const firstSlice = game.queue.slice(0, 5);
-    // Proactively refresh expired preview URLs when playing a saved playlist
-    if (state.playlistName) {
+    if (state.playlistName || firstSlice.some(t => !t.preview)) {
       await Promise.all(firstSlice.map(t => refreshTrackPreview(t)));
     }
     const first = firstSlice.map(preloadSong);
     await Promise.all(first.map(waitAudio));
+
+    if (typeof recordPlaySession === 'function') {
+      recordPlaySession(game.queue);
+    }
   } finally {
     busy = false;
     lockSetup();
     showStatus('');
   }
-  showHandoff();
+
+  if (game.queue.length) showHandoff();
 }
 
 function showHandoff() {
@@ -111,6 +143,7 @@ function prepareRound() {
   game.song = game.queue[game.idx];
   game.answered = false;
   game.startTime = 0;
+  game.remainMs = state.duration * 1000;
   retryCount = 0;
   stopAudio();
 
@@ -121,6 +154,7 @@ function prepareRound() {
   $('game-turn-name').textContent = 'Giliran ' + p.name;
   $('game-song-progress').textContent = `Lagu ${game.idx + 1} / ${game.queue.length}`;
   $('timer-value').textContent = state.duration + ' dtk';
+  $('timer-pill').classList.remove('timer-urgent');
   $('audio-elapsed').textContent = '0:00';
   $('audio-total').textContent = '0:' + String(state.duration).padStart(2, '0');
   $('audio-progress-bar').style.width = '0%';
@@ -134,20 +168,27 @@ function prepareRound() {
   nextBtn.className = 'w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low transition-colors';
   $('next-turn-label').textContent = 'Lewati Lagu Ini';
 
-  const others = shuffle(alternatives(game.song));
-  const picked = [];
-  const seenArtists = new Set([artistKey(game.song.artist)]);
-  for (const t of others) {
-    const a = artistKey(t.artist);
-    if (!seenArtists.has(a)) {
-      picked.push(t);
-      seenArtists.add(a);
+  // Prefer same-artist distractors from full database, then fill from same category
+  const allAlts = alternatives(game.song);
+  const targetArtist = artistKey(game.song.artist);
+  const sameArtist = shuffle(allAlts.filter(t => artistKey(t.artist) === targetArtist));
+  const diffArtist = shuffle(allAlts.filter(t => artistKey(t.artist) !== targetArtist));
+
+  const picked = [...sameArtist.slice(0, 3)];
+  if (picked.length < 3) {
+    const seenArtists = new Set(picked.map(x => artistKey(x.artist)));
+    for (const t of diffArtist) {
+      const a = artistKey(t.artist);
+      if (!seenArtists.has(a)) {
+        picked.push(t);
+        seenArtists.add(a);
+      }
+      if (picked.length === 3) break;
     }
-    if (picked.length === 3) break;
-  }
-  for (const t of others) {
-    if (picked.length === 3) break;
-    if (!picked.includes(t)) picked.push(t);
+    for (const t of diffArtist) {
+      if (picked.length === 3) break;
+      if (!picked.includes(t)) picked.push(t);
+    }
   }
 
   const opts = shuffle([game.song, ...picked]);
@@ -159,7 +200,7 @@ function prepareRound() {
     btn.dataset.correct = String(songKey(t) === songKey(game.song));
     btn.className = 'answer-option w-full text-left rounded-md bg-light-surface-container-lowest border border-light-outline-variant border-b-2 p-gutter-md flex items-center gap-gutter-md hover:bg-light-surface-container-low active:translate-y-0.5 transition-transform';
     btn.innerHTML = `<span class="option-badge inline-flex items-center justify-center w-9 h-9 rounded-sm bg-light-surface-container text-light-primary font-headline text-title-md shrink-0">${'ABCD'[i]}</span><div class="min-w-0 flex-1"><p class="font-title text-title-md text-light-on-surface text-pretty">${esc(t.title)}</p><p class="font-body text-body-md text-light-on-surface-variant">${esc(t.artist)}</p></div>`;
-    btn.onclick = () => selectAnswer(btn);
+    btn.onclick = () => selectAnswer(btn, false);
     list.append(btn);
   });
 
@@ -174,19 +215,27 @@ function prepareRound() {
   startPlayback();
 }
 
-function selectAnswer(btn) {
+function selectAnswer(btn, isTimeout = false) {
   if (game.answered) return;
   game.answered = true;
   stopAudio();
 
   const p = state.players[game.idx % state.players.length];
-  const elapsedSec = Math.max(0.5, Math.min(state.duration, game.startTime ? (Date.now() - game.startTime) / 1000 : state.duration));
-  const isCorrect = btn && btn.dataset.correct === 'true';
+  const elapsedSec = Math.max(
+    0.3,
+    Math.min(
+      state.duration,
+      game.startTime
+        ? Math.max(0.3, state.duration - game.remainMs / 1000)
+        : state.duration
+    )
+  );
+  const isCorrect = Boolean(btn && btn.dataset.correct === 'true');
 
   document.querySelectorAll('.answer-option').forEach(el => {
     el.disabled = true;
     if (el.dataset.correct === 'true') {
-      el.className = 'answer-option w-full text-left rounded-md bg-success-container border border-success text-on-success-container p-gutter-md flex items-center gap-gutter-md';
+      el.className = 'answer-option w-full text-left rounded-md bg-success-container border border-success text-on-success-container p-gutter-md flex items-center gap-gutter-md' + (isCorrect ? ' correct-pop' : '');
     }
   });
 
@@ -200,17 +249,18 @@ function selectAnswer(btn) {
     p.correct += 1;
     p.totalTime += elapsedSec;
     playSfx('ok');
-    banner.className = 'rounded-lg bg-success-container text-on-success-container p-gutter-md flex items-center gap-gutter-sm';
+    banner.className = 'rounded-lg bg-success-container text-on-success-container p-gutter-md flex items-center gap-gutter-sm banner-bounce';
     $('feedback-icon').textContent = 'check_circle';
-    $('feedback-text').textContent = `Tepat! +${pts} pts untuk ${p.name} (${elapsedSec.toFixed(1)} dtk)`;
+    $('feedback-text').textContent = `Tepat! +${pts} pts (100 + ${speedBonus} bonus cepat • ${elapsedSec.toFixed(1)} dtk)`;
   } else {
     if (btn) {
       btn.className = 'answer-option w-full text-left rounded-md bg-light-error-container border border-light-error text-light-on-error-container p-gutter-md flex items-center gap-gutter-md';
     }
     playSfx('bad');
     banner.className = 'rounded-lg bg-light-error-container text-light-on-error-container p-gutter-md flex items-center gap-gutter-sm';
-    $('feedback-icon').textContent = 'cancel';
-    $('feedback-text').textContent = `${btn ? 'Kurang tepat!' : 'Dilewati!'} Lagu aslinya: ${game.song.title} — ${game.song.artist}`;
+    $('feedback-icon').textContent = isTimeout ? 'timer_off' : 'cancel';
+    const prefix = isTimeout ? 'Waktu habis!' : (btn ? 'Kurang tepat!' : 'Dilewati!');
+    $('feedback-text').textContent = `${prefix} Lagu aslinya: ${game.song.title} — ${game.song.artist}`;
   }
 
   if (game.song.cover) {

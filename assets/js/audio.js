@@ -50,24 +50,56 @@ function playSfx(type) {
   }
 }
 
-/* ==================== AUDIO PRELOADER & WATCHDOG ==================== */
+/* ==================== AUDIO PRELOADER, COUNTDOWN & WATCHDOG ==================== */
 let audio = new Audio();
 const audioPool = new Map();
 let audioVersion = 0;
 let watchTimer = null;
+let cutoffTimer = null;
 let retryCount = 0;
 let attempting = false;
 let lastAudioTime = 0;
 let lastAdvance = 0;
 
-function stopAudio() {
-  attempting = false;
-  clearTimeout(watchTimer);
-  watchTimer = null;
+function stopAnswerTimer() {
   if (typeof game !== 'undefined' && game.timerId) {
     clearInterval(game.timerId);
     game.timerId = null;
   }
+  const pill = $('timer-pill');
+  if (pill) pill.classList.remove('timer-urgent');
+}
+
+function startAnswerTimer() {
+  if (typeof game === 'undefined' || game.answered || game.timerId) return;
+  game.remainMs = state.duration * 1000;
+  let lastTick = Date.now();
+  game.timerId = setInterval(() => {
+    if (game.answered) {
+      stopAnswerTimer();
+      return;
+    }
+    const now = Date.now();
+    game.remainMs = Math.max(0, game.remainMs - (now - lastTick));
+    lastTick = now;
+    const secLeft = Math.ceil(game.remainMs / 1000);
+    $('timer-value').textContent = secLeft + ' dtk';
+    $('timer-pill').classList.toggle('timer-urgent', secLeft <= 5 && secLeft > 0);
+
+    if (game.remainMs <= 0) {
+      stopAnswerTimer();
+      if (typeof selectAnswer === 'function') selectAnswer(null, true);
+    }
+  }, 100);
+}
+
+function stopAudio(keepAnswerTimer = false) {
+  attempting = false;
+  clearTimeout(watchTimer);
+  watchTimer = null;
+  clearTimeout(cutoffTimer);
+  cutoffTimer = null;
+  if (!keepAnswerTimer) stopAnswerTimer();
   audioVersion++;
   audio.pause();
   $('replace-song-btn').classList.add('hidden');
@@ -163,6 +195,7 @@ async function startPlayback() {
     attempting = false;
     audioVersion++;
     clearTimeout(watchTimer);
+    clearTimeout(cutoffTimer);
     audio.pause();
     $('replace-song-btn').classList.add('hidden');
     $('disc-box').classList.remove('disc-spin');
@@ -177,33 +210,45 @@ async function startPlayback() {
   try {
     await audio.play();
   } catch {
-    if (v === audioVersion) $('game-status-title').textContent = 'Memuat audio…';
+    if (v === audioVersion) {
+      $('game-status-title').textContent = 'Ketuk tombol putar';
+      $('play-icon').textContent = 'play_arrow';
+      attempting = false;
+    }
   }
 }
 
 function bindAudio() {
-  audio.onplaying = () => {
-    if (!attempting || game.answered) return;
-    if (!game.startTime) game.startTime = Date.now();
-    lastAdvance = Date.now();
-    $('replace-song-btn').classList.add('hidden');
-    $('disc-box').classList.add('disc-spin');
-    $('play-icon').textContent = 'pause';
-    $('game-status-title').textContent = 'Tebak judul lagu ini';
-  };
-
   const audioDone = () => {
     attempting = false;
     clearTimeout(watchTimer);
+    clearTimeout(cutoffTimer);
     $('replace-song-btn').classList.add('hidden');
     audio.pause();
     $('disc-box').classList.remove('disc-spin');
     $('play-icon').textContent = 'replay';
   };
 
+  audio.onplaying = () => {
+    if (!attempting || game.answered) return;
+    if (!game.startTime) game.startTime = Date.now();
+    startAnswerTimer();
+    lastAdvance = Date.now();
+    $('replace-song-btn').classList.add('hidden');
+    $('disc-box').classList.add('disc-spin');
+    $('play-icon').textContent = 'pause';
+    $('game-status-title').textContent = 'Tebak judul lagu ini';
+
+    clearTimeout(cutoffTimer);
+    const remainingSnippetMs = Math.max(0, (state.duration - (audio.currentTime || 0)) * 1000);
+    cutoffTimer = setTimeout(() => {
+      if (attempting && !game.answered) audioDone();
+    }, remainingSnippetMs + 30);
+  };
+
   audio.ontimeupdate = () => {
     if (game.answered) return;
-    const cur = audio.currentTime;
+    const cur = Math.min(state.duration, audio.currentTime);
     if (cur > lastAudioTime + 0.025) {
       lastAudioTime = cur;
       lastAdvance = Date.now();
@@ -211,8 +256,7 @@ function bindAudio() {
     }
     $('audio-progress-bar').style.width = Math.min(100, cur / state.duration * 100) + '%';
     $('audio-elapsed').textContent = '0:' + String(Math.floor(cur)).padStart(2, '0');
-    $('timer-value').textContent = Math.max(0, Math.ceil(state.duration - cur)) + ' dtk';
-    if (cur >= state.duration) audioDone();
+    if (audio.currentTime >= state.duration) audioDone();
   };
 
   audio.onerror = async () => {
@@ -224,7 +268,12 @@ function bindAudio() {
       if (freshUrl && game.song === currentSong && !game.answered) {
         audio.src = freshUrl;
         audio.load();
-        try { await audio.play(); return; } catch { /* fall through */ }
+        try {
+          await audio.play();
+          return;
+        } catch {
+          $('play-icon').textContent = 'play_arrow';
+        }
       }
     }
     $('replace-song-btn').classList.remove('hidden');

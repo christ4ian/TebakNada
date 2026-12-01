@@ -15,7 +15,7 @@ const state = {
   playlist: [],
   bank: [],
   playlistName: '',
-  savedPlaylists: [],
+  savedPlaylists: [], // Auto-recorded play sessions: [{id, name, createdAt, tracks:[...]}]
   excludedIds: []
 };
 
@@ -38,15 +38,17 @@ function appDialog(title, text, mode = 'confirm', initial = '') {
 
 function saveState() {
   try {
+    // Strip expiring preview URLs from saved sessions; keep trackId + metadata
+    const compactPlaylist = state.playlist.map(({ preview, ...rest }) => rest);
     localStorage.setItem(STORE_KEY, JSON.stringify({
       players: state.players.map(p => p.name),
       catConfig: state.catConfig,
       targetCount: state.targetCount,
       duration: state.duration,
-      playlist: state.playlist,
-      bank: state.bank,
+      playlist: compactPlaylist,
+      bank: state.bank.slice(0, 150).map(({ title, artist, lang, trackId }) => ({ title, artist, lang, trackId })),
       playlistName: state.playlistName,
-      savedPlaylists: state.savedPlaylists,
+      savedPlaylists: state.savedPlaylists.slice(0, 30),
       excludedIds: state.excludedIds
     }));
   } catch {
@@ -67,7 +69,7 @@ function loadState() {
     }
     if (Number.isInteger(d.targetCount)) state.targetCount = d.targetCount;
     if (Number.isInteger(d.duration)) state.duration = d.duration;
-    if (Array.isArray(d.playlist)) state.playlist = d.playlist.filter(t => t && t.title && t.artist && t.preview);
+    if (Array.isArray(d.playlist)) state.playlist = d.playlist.filter(t => t && t.title && t.artist && (t.preview || t.trackId));
     if (Array.isArray(d.bank)) state.bank = d.bank.filter(t => t && t.title && t.artist);
     if (typeof d.playlistName === 'string') state.playlistName = d.playlistName;
     if (Array.isArray(d.savedPlaylists)) state.savedPlaylists = d.savedPlaylists;
@@ -75,6 +77,34 @@ function loadState() {
   } catch {
     // Ignore corrupted storage
   }
+}
+
+function recordPlaySession(tracks) {
+  if (!Array.isArray(tracks) || !tracks.length) return;
+  const now = new Date();
+  const timeStr = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+  const dateStr = now.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' });
+  const compactTracks = tracks.map(({ title, artist, lang, trackId, cover }) => ({
+    title, artist, lang, trackId, cover: cover || ''
+  }));
+
+  // Avoid duplicate consecutive session entry if replaying exact same session
+  const sig = compactTracks.map(t => songKey(t)).sort().join(',');
+  const existing = state.savedPlaylists.find(sp =>
+    (sp.tracks || []).map(t => songKey(t)).sort().join(',') === sig
+  );
+  if (existing) return;
+
+  const session = {
+    id: 'ses_' + Date.now(),
+    name: `Sesi ${dateStr} · ${timeStr}`,
+    createdAt: `${dateStr}, ${timeStr}`,
+    tracks: compactTracks
+  };
+  state.savedPlaylists.unshift(session);
+  state.savedPlaylists = state.savedPlaylists.slice(0, 30);
+  saveState();
+  renderSavedPlaylists();
 }
 
 function getExcludedKeySet() {
@@ -221,7 +251,9 @@ function renderCountChips() {
       ? 'bg-light-primary text-light-on-primary'
       : 'bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container');
   });
-  $('custom-count').value = state.targetCount;
+  if (document.activeElement !== $('custom-count')) {
+    $('custom-count').value = state.targetCount;
+  }
   $('duration-select').value = String(state.duration);
   const playCount = state.playlist.length || state.targetCount;
   $('start-cta-label').textContent = `Mulai bermain · ${playCount} lagu`;
@@ -257,43 +289,13 @@ function renderSecretCapsule() {
       </div>
     </div>
     <div class="flex flex-wrap gap-1.5">${pills}</div>
-    <div class="flex items-center gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant/60">
-      <button id="save-pl-btn" type="button" class="flex-1 inline-flex items-center justify-center gap-1.5 px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low text-light-tertiary border border-light-outline-variant hover:bg-light-surface-container font-label text-label-md">
-        <span class="material-symbols-outlined text-title-md" aria-hidden="true">bookmark_add</span>
-        <span>Simpan Playlist</span>
-      </button>
+    <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant/60">
+      <span class="font-body text-label-sm text-light-on-surface-variant">Sesi otomatis tercatat saat bermain</span>
       <button id="clear-pl-btn" type="button" class="inline-flex items-center justify-center gap-1 px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest text-light-error border border-light-outline-variant hover:bg-light-error-container/40 font-label text-label-md">
         <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete_outline</span>
-        <span>Hapus</span>
+        <span>Reset</span>
       </button>
     </div>`;
-
-  $('save-pl-btn').onclick = async () => {
-    const defName = state.playlistName || ('Sesi ' + new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short' }));
-    const name = await appDialog('Simpan playlist', 'Beri nama playlist.', 'input', defName);
-    if (!name || !name.trim()) return;
-    const perCatCount = {};
-    const compactBank = [];
-    for (const t of state.bank) {
-      const c = perCatCount[t.lang] || 0;
-      if (c < 25) {
-        compactBank.push({ title: t.title, artist: t.artist, lang: t.lang, trackId: t.trackId });
-        perCatCount[t.lang] = c + 1;
-      }
-    }
-    const item = {
-      id: 'pl_' + Date.now(),
-      name: name.trim(),
-      createdAt: new Date().toLocaleDateString('id-ID'),
-      tracks: state.playlist,
-      bank: compactBank
-    };
-    state.savedPlaylists.unshift(item);
-    state.playlistName = item.name;
-    saveState();
-    renderSecretCapsule();
-    renderSavedPlaylists();
-  };
 
   $('clear-pl-btn').onclick = () => {
     state.playlist = [];
@@ -314,7 +316,7 @@ function renderSavedPlaylists() {
   $('exclude-badge').textContent = exCount + ' dikecualikan';
 
   if (!state.savedPlaylists.length) {
-    box.innerHTML = '<p class="px-gutter-lg py-gutter-md font-body text-label-md text-light-on-surface-variant">Belum ada playlist tersimpan.</p>';
+    box.innerHTML = '<p class="px-gutter-lg py-gutter-md font-body text-label-md text-light-on-surface-variant">Belum ada riwayat sesi bermain. Sesi akan tercatat otomatis setiap kali kamu mulai main.</p>';
     return;
   }
 
@@ -328,14 +330,14 @@ function renderSavedPlaylists() {
           <p class="font-title text-title-md text-light-on-surface truncate">${esc(sp.name)}</p>
           <p class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">${(sp.tracks || []).length} lagu • ${esc(sp.createdAt || '')}</p>
         </div>
-        <button type="button" class="del-saved inline-flex items-center justify-center w-8 h-8 rounded-full text-light-outline hover:text-light-error hover:bg-light-error-container/40" aria-label="Hapus playlist">
+        <button type="button" class="del-saved inline-flex items-center justify-center w-8 h-8 rounded-full text-light-outline hover:text-light-error hover:bg-light-error-container/40" aria-label="Hapus sesi">
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
         </button>
       </div>
       <div class="flex items-center gap-gutter-sm">
         <button type="button" class="load-saved flex-1 inline-flex items-center justify-center gap-1 px-gutter-md py-1.5 rounded-md bg-light-surface-container text-light-on-surface hover:bg-light-surface-container-high font-label text-label-sm">
           <span class="material-symbols-outlined text-body-lg" aria-hidden="true">play_circle</span>
-          <span>Pakai Main</span>
+          <span>Mainkan Lagi</span>
         </button>
         <button type="button" class="toggle-ex flex-1 inline-flex items-center justify-center gap-1 px-gutter-md py-1.5 rounded-md border font-label text-label-sm ${isEx ? 'bg-warning-container border-warning text-on-warning-container' : 'bg-light-surface-container-lowest border-light-outline-variant text-light-on-surface-variant'}">
           <span class="material-symbols-outlined text-body-lg" aria-hidden="true">${isEx ? 'block' : 'check_box_outline_blank'}</span>
@@ -349,7 +351,7 @@ function renderSavedPlaylists() {
       state.playlistName = sp.name;
       saveState();
       renderSecretCapsule();
-      showStatus('Playlist "' + sp.name + '" dimuat! Link audio akan otomatis disegarkan saat main.');
+      showStatus('Sesi "' + sp.name + '" dimuat! Audio akan otomatis disegarkan saat mulai.');
     };
     row.querySelector('.toggle-ex').onclick = () => {
       if (isEx) state.excludedIds = state.excludedIds.filter(x => x !== sp.id);
@@ -358,7 +360,7 @@ function renderSavedPlaylists() {
       renderSavedPlaylists();
     };
     row.querySelector('.del-saved').onclick = async () => {
-      if (!await appDialog('Hapus playlist?', sp.name)) return;
+      if (!await appDialog('Hapus riwayat sesi?', sp.name)) return;
       state.savedPlaylists.splice(idx, 1);
       state.excludedIds = state.excludedIds.filter(x => x !== sp.id);
       saveState();
@@ -376,7 +378,7 @@ async function generateFromCategories() {
     return;
   }
 
-  const n = Math.max(4, Math.min(150, Number($('custom-count').value) || 20));
+  const n = Math.max(4, Math.min(150, Number($('custom-count').value) || state.targetCount || 20));
   state.targetCount = n;
   busy = true;
   lockSetup();
@@ -459,7 +461,9 @@ async function generateFromCategories() {
         for (const r of res) {
           if (r.status === 'fulfilled') {
             for (const t of r.value) {
-              if (!isExcluded(t, exSet) && !pool.has(songKey(t))) pool.set(songKey(t), t);
+              if (!isExcluded(t, exSet) && !failedKeys.has(songKey(t)) && !pool.has(songKey(t))) {
+                pool.set(songKey(t), t);
+              }
             }
           } else {
             failures++;
@@ -472,10 +476,7 @@ async function generateFromCategories() {
     }
 
     const all = [...pool.values()];
-    const candidates = shuffle(all.filter(t =>
-      new Set(all.filter(x => x.lang === t.lang && x.title.toLowerCase() !== t.title.toLowerCase()).map(x => x.title.toLowerCase())).size >= 3
-    ));
-
+    const candidates = shuffle(all);
     const chosen = [];
     const counts = new Map();
     const used = new Set();
@@ -569,10 +570,21 @@ document.querySelectorAll('.count-chip').forEach(btn => {
   };
 });
 
+$('custom-count').oninput = () => {
+  if (busy) return;
+  const raw = Number($('custom-count').value);
+  if (raw >= 4 && raw <= 150) {
+    state.targetCount = Math.floor(raw);
+    invalidatePlaylist();
+    renderCountChips();
+    saveState();
+  }
+};
+
 $('custom-count').onchange = () => {
   if (busy) return;
-  invalidatePlaylist();
   state.targetCount = Math.max(4, Math.min(150, Number($('custom-count').value) || 20));
+  invalidatePlaylist();
   renderCountChips();
   saveState();
 };
@@ -588,7 +600,11 @@ $('start-btn').onclick = async () => {
     startGame();
     return;
   }
-  if (state.playlist.length < 4) await generateFromCategories();
+  const desired = Math.max(4, Math.min(150, Number($('custom-count').value) || state.targetCount || 20));
+  state.targetCount = desired;
+  if (state.playlist.length < 4 || (!state.playlistName && state.playlist.length !== desired)) {
+    await generateFromCategories();
+  }
   if (state.playlist.length >= 4) startGame();
 };
 
@@ -612,7 +628,11 @@ $('play-toggle').onclick = startPlayback;
 
 $('replace-song-btn').onclick = () => {
   if (game.answered || !game.song) return;
-  failedKeys.add(songKey(game.song));
+  const badKey = songKey(game.song);
+  failedKeys.add(badKey);
+  state.playlist = state.playlist.filter(t => songKey(t) !== badKey);
+  saveState();
+
   const used = new Set(game.queue.map(songKey));
   const cand = shuffle(state.bank.filter(t => t.lang === game.song.lang && t.preview && !used.has(songKey(t)) && !failedKeys.has(songKey(t))));
   if (cand.length) {
@@ -627,7 +647,7 @@ $('replace-song-btn').onclick = () => {
 
 $('next-turn-btn').onclick = () => {
   if (!game.answered) {
-    selectAnswer(null);
+    selectAnswer(null, false);
     return;
   }
   game.idx++;
