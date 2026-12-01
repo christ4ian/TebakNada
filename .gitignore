@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.py[cod]
+*.tmp
+
+# Build / Pages staging
+_site/
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

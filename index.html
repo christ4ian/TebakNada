@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TebakNada — Game Tebak Lagu Pass &amp; Play</title>
+  <meta name="description" content="Game tebak lagu pass-and-play seru dengan katalog Deezer. Klasik Piano, K-Pop 2019+ & hits ikonik, Anime & Game Jepang, Indonesia Populer, dan Pop Barat.">
+  <meta property="og:title" content="TebakNada — Game Tebak Lagu Pass & Play">
+  <meta property="og:description" content="Satu HP untuk semua! Tebak lagu dari berbagai kategori dengan Popularity Meter & Playlist Rahasia.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#FFF8F6">
+
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Rubik:wght@600;700&family=Source+Code+Pro:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased selection:bg-light-primary/20">
+
+  <!-- ==================== SCREEN 1: SETUP PERMAINAN ==================== -->
+  <div id="screen-setup" class="min-h-screen max-w-md mx-auto bg-light-surface flex flex-col justify-between screen-enter">
+    <header class="px-page-margin pt-gutter-xl pb-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-10 h-10 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">music_note</span>
+        </div>
+        <div>
+          <h1 class="font-headline text-headline-md text-light-on-surface">TebakNada</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant">Pass &amp; Play • Mode Solo</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-gutter-xs">
+        <button id="sfx-toggle" type="button" aria-label="Suara efek" title="Efek suara" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container-high transition-colors">
+          <span id="sfx-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">volume_up</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 px-page-margin pb-gutter-xl flex flex-col gap-gutter-xl">
+      <p id="test-status" class="hidden rounded-md bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-label-md text-light-on-surface-variant" role="status"></p>
+
+      <!-- Section 1: Atur Pemain -->
+      <section aria-labelledby="heading-pemain" class="flex flex-col gap-gutter-md">
+        <div class="flex items-baseline justify-between gap-gutter-sm">
+          <h2 id="heading-pemain" class="font-title text-title-lg text-light-on-surface">Atur Pemain</h2>
+          <span id="player-count" class="font-mono text-mono-md text-light-tertiary tabular-nums">0 Pemain</span>
+        </div>
+
+        <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <form id="add-player-form" class="flex items-end gap-gutter-sm">
+            <label class="flex flex-col gap-gutter-xs flex-1 min-w-0">
+              <span class="font-label text-label-md text-light-on-surface">Nama pemain</span>
+              <input id="player-name-input" type="text" maxlength="32" placeholder="Ketik nama pemain..." class="w-full rounded-md bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+            </label>
+            <button type="submit" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-md bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-surface-container-low active:translate-y-0.5 transition-transform shrink-0 h-[42px]">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_add</span>
+              <span class="font-label text-label-lg">Tambah</span>
+            </button>
+          </form>
+
+          <div id="player-chips" class="flex flex-wrap gap-gutter-sm" aria-label="Daftar pemain"></div>
+        </div>
+      </section>
+
+      <!-- Section 2: 5 Kategori Musik & Popularity Meter per Kategori -->
+      <section aria-labelledby="heading-genre" class="flex flex-col gap-gutter-md">
+        <div class="flex items-baseline justify-between gap-gutter-sm">
+          <h2 id="heading-genre" class="font-title text-title-lg text-light-on-surface">Kategori musik</h2>
+          <div class="flex gap-gutter-xs">
+            <button id="btn-all-cat" type="button" class="font-label text-label-sm text-light-primary hover:underline">Semua</button>
+            <span class="text-light-outline-variant">•</span>
+            <button id="btn-none-cat" type="button" class="font-label text-label-sm text-light-on-surface-variant hover:underline">Reset</button>
+          </div>
+        </div>
+
+        <div id="category-list" class="flex flex-col gap-gutter-md"></div>
+      </section>
+
+      <!-- Section 3: Patokan Jumlah Lagu & Durasi Cuplikan -->
+      <section aria-labelledby="heading-jumlah" class="flex flex-col gap-gutter-md">
+        <div class="flex items-baseline justify-between gap-gutter-sm">
+          <h2 id="heading-jumlah" class="font-title text-title-lg text-light-on-surface">Jumlah Lagu</h2>
+          <span id="db-version-label" class="font-mono text-label-sm text-light-on-surface-variant"></span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <button type="button" class="count-chip" data-count="10">10</button>
+          <button type="button" class="count-chip" data-count="20">20</button>
+          <button type="button" class="count-chip" data-count="30">30</button>
+          <button type="button" class="count-chip" data-count="50">50</button>
+          <input id="custom-count" type="number" min="4" max="150" value="20" aria-label="Jumlah lagu kustom" class="w-20 rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-xs font-mono text-mono-md text-center text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+        </div>
+
+        <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-light-tertiary text-title-lg" aria-hidden="true">timer</span>
+            <span class="font-title text-title-md text-light-on-surface">Durasi cuplikan</span>
+          </div>
+          <select id="duration-select" class="rounded-md bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-xs font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:outline-none">
+            <option value="5">5 dtk</option>
+            <option value="10">10 dtk</option>
+            <option value="15" selected>15 dtk</option>
+            <option value="20">20 dtk</option>
+            <option value="30">30 dtk</option>
+          </select>
+        </div>
+
+        <p id="random-status" class="hidden rounded-md bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-label-md text-light-on-surface-variant" role="status"></p>
+      </section>
+
+      <!-- Section 4: Playlist Rahasia -->
+      <section aria-labelledby="heading-rahasia" class="flex flex-col gap-gutter-sm">
+        <article id="secret-capsule" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <!-- Rendered dynamically -->
+        </article>
+      </section>
+
+      <!-- Section 5: Playlist Tersimpan -->
+      <details class="saved-panel"><summary>Playlist tersimpan</summary><section aria-labelledby="heading-saved" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-baseline justify-between gap-gutter-sm">
+          <h2 hidden id="heading-saved" class="font-title text-title-lg text-light-on-surface">Playlist Tersimpan</h2>
+          <span id="exclude-badge" class="hidden font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-warning-container text-on-warning-container">0 dikecualikan</span>
+        </div>
+        <div id="saved-playlists-box" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant divide-y divide-light-outline-variant">
+          <!-- Rendered dynamically -->
+        </div>
+      </section></details>
+
+      <p id="setup-error" class="hidden rounded-md bg-light-error-container text-light-on-error-container px-gutter-md py-gutter-sm font-label text-label-md" role="alert"></p>
+    </main>
+
+    <!-- Bottom CTA -->
+    <footer class="sticky bottom-0 z-10 bg-light-surface border-t border-light-outline-variant px-page-margin py-gutter-lg">
+      <button id="start-btn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-light-primary text-light-on-primary border-b-4 border-light-on-primary-container/20 hover:bg-light-primary-container active:translate-y-0.5 transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">play_arrow</span>
+        <span id="start-cta-label" class="font-label text-label-lg">Mulai bermain · 20 lagu</span>
+      </button>
+    </footer>
+  </div>
+
+  <!-- ==================== SCREEN 2: GILIRAN PEMAIN (HANDOFF) ==================== -->
+  <div id="screen-handoff" class="hidden min-h-screen max-w-md mx-auto bg-light-surface flex flex-col justify-between screen-enter">
+    <header class="px-page-margin pt-gutter-xl pb-gutter-md flex items-center justify-between gap-gutter-md">
+      <button id="handoff-back" type="button" aria-label="Kembali ke setup" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+      </button>
+      <div class="text-center">
+        <p id="handoff-song-progress" class="font-mono text-mono-md text-light-tertiary tabular-nums">Lagu 1 / 20</p>
+        <p id="handoff-cat-label" class="font-body text-label-md text-light-on-surface-variant">Deezer • Siap</p>
+      </div>
+      <button id="handoff-finish" type="button" aria-label="Akhiri permainan" title="Akhiri permainan" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">leaderboard</span>
+      </button>
+    </header>
+
+    <main class="flex-1 px-page-margin py-gutter-lg flex flex-col justify-center gap-gutter-xl">
+      <article class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col items-center text-center gap-gutter-lg">
+        <div class="w-20 h-20 rounded-full bg-light-surface-container flex items-center justify-center text-light-primary">
+          <span class="material-symbols-outlined text-display-lg-mobile" aria-hidden="true">headphones</span>
+        </div>
+
+        <header class="flex flex-col gap-gutter-xs">
+          <span id="handoff-eyebrow" class="font-label text-label-md text-light-tertiary">PASS &amp; PLAY</span>
+          <h1 id="handoff-title" class="font-display text-display-lg-mobile text-light-on-surface text-balance">Oper HP ke ...</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-prose">
+            Pastikan teman lain tidak mengintip layar sebelum lagu diputar.
+          </p>
+        </header>
+
+        <div class="w-full rounded-lg bg-light-surface-container-low p-gutter-md flex items-center justify-around gap-gutter-md">
+          <div class="flex flex-col items-center">
+            <span id="handoff-score-label" class="font-label text-label-md text-light-on-surface-variant">Skor</span>
+            <span id="handoff-score-val" class="font-mono text-mono-lg text-light-primary tabular-nums">0</span>
+          </div>
+          <div class="w-px h-8 bg-light-outline-variant" aria-hidden="true"></div>
+          <div class="flex flex-col items-center">
+            <span class="font-label text-label-md text-light-on-surface-variant">Peringkat</span>
+            <span id="handoff-rank-val" class="font-mono text-mono-lg text-light-on-surface tabular-nums">#1</span>
+          </div>
+        </div>
+      </article>
+
+      <section aria-labelledby="heading-sementara" class="flex flex-col gap-gutter-sm">
+        <h2 id="heading-sementara" class="font-label text-label-md text-light-on-surface-variant">Klasemen Sementara</h2>
+        <div id="handoff-standings" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant divide-y divide-light-outline-variant"></div>
+      </section>
+    </main>
+
+    <footer class="sticky bottom-0 z-10 bg-light-surface border-t border-light-outline-variant px-page-margin py-gutter-lg">
+      <button id="ready-btn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-light-primary text-light-on-primary border-b-4 border-light-on-primary-container/20 hover:bg-light-primary-container active:translate-y-0.5 transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">play_arrow</span>
+        <span class="font-label text-label-lg">Siap, Putar Lagu</span>
+      </button>
+    </footer>
+  </div>
+
+  <!-- ==================== SCREEN 3: TEBAK LAGU (GAMEPLAY) ==================== -->
+  <div id="screen-game" class="hidden min-h-screen max-w-md mx-auto bg-light-surface flex flex-col justify-between screen-enter">
+    <header class="px-page-margin pt-gutter-xl pb-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <span id="game-avatar" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary text-light-on-primary font-headline text-title-md">P</span>
+        <div>
+          <p id="game-turn-name" class="font-title text-title-md text-light-on-surface">Giliran Pemain</p>
+          <p id="game-song-progress" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">Lagu 1 / 20</p>
+        </div>
+      </div>
+
+      <div id="timer-pill" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-warning-container text-on-warning-container">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">timer</span>
+        <span id="timer-value" class="font-mono text-mono-md tabular-nums">15 dtk</span>
+      </div>
+    </header>
+
+    <main class="flex-1 px-page-margin pb-gutter-xl flex flex-col gap-gutter-lg">
+      <!-- Deezer Preview Audio Player Card -->
+      <article class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <div id="disc-box" class="w-16 h-16 rounded-full bg-light-inverse-surface text-light-inverse-on-surface flex items-center justify-center shrink-0 overflow-hidden border-2 border-light-outline-variant">
+            <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">album</span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <span id="game-cat-badge" class="font-label text-label-md text-light-tertiary uppercase">CUPLIKAN LAGU</span>
+            <h1 id="game-status-title" class="font-headline text-headline-md text-light-on-surface text-balance">Tebak judul lagu ini</h1>
+          </div>
+        </div>
+
+        <div class="rounded-lg bg-light-surface-container-low p-gutter-md flex items-center gap-gutter-md">
+          <button id="play-toggle" type="button" aria-label="Jeda atau putar cuplikan lagu" class="w-11 h-11 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0 hover:bg-light-primary-container transition-colors">
+            <span id="play-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">play_arrow</span>
+          </button>
+          <div class="flex-1 flex flex-col gap-gutter-xs">
+            <div class="w-full h-2 rounded-full bg-light-surface-variant overflow-hidden">
+              <div id="audio-progress-bar" class="h-full w-0 rounded-full bg-light-tertiary transition-all duration-150"></div>
+            </div>
+            <div class="flex items-center justify-between">
+              <span id="audio-elapsed" class="font-mono text-label-md text-light-on-surface-variant tabular-nums">0:00</span>
+              <span id="audio-total" class="font-mono text-label-md text-light-on-surface-variant tabular-nums">0:15</span>
+            </div>
+          </div>
+        </div>
+
+        <button id="replace-song-btn" type="button" class="hidden w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-warning-container text-on-warning-container font-label text-label-md">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">sync</span>
+          <span>Audio bermasalah? Ganti lagu lain</span>
+        </button>
+      </article>
+
+      <!-- Multiple Choice Answers (A, B, C, D) -->
+      <section aria-labelledby="heading-pilihan" class="flex flex-col gap-gutter-md">
+        <h2 id="heading-pilihan" class="font-label text-label-md text-light-on-surface-variant">Pilih satu jawaban yang benar</h2>
+        <div id="answer-list" class="grid grid-cols-1 gap-gutter-md"></div>
+      </section>
+
+      <!-- Feedback Banner -->
+      <div id="feedback-banner" class="hidden rounded-lg p-gutter-md flex items-center gap-gutter-sm">
+        <span id="feedback-icon" class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">check_circle</span>
+        <p id="feedback-text" class="font-title text-title-md"></p>
+      </div>
+    </main>
+
+    <footer class="sticky bottom-0 z-10 bg-light-surface border-t border-light-outline-variant px-page-margin py-gutter-lg">
+      <button id="next-turn-btn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low transition-colors">
+        <span id="next-turn-label" class="font-label text-label-lg">Lewati Lagu Ini</span>
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+      </button>
+    </footer>
+  </div>
+
+  <!-- ==================== SCREEN 4: SKOR AKHIR ==================== -->
+  <div id="screen-finish" class="hidden min-h-screen max-w-md mx-auto bg-light-surface flex flex-col justify-between screen-enter">
+    <header class="px-page-margin pt-gutter-xl pb-gutter-md text-center">
+      <span id="finish-meta" class="font-label text-label-md text-light-tertiary uppercase">TEBAKNADA • 20 LAGU</span>
+      <h1 class="font-display text-display-lg-mobile text-light-on-surface mt-gutter-xs">Permainan Selesai!</h1>
+    </header>
+
+    <main class="flex-1 px-page-margin pb-gutter-xl flex flex-col gap-gutter-xl">
+      <article class="rounded-xl bg-light-primary text-light-on-primary p-gutter-xl flex flex-col items-center text-center gap-gutter-md">
+        <div class="w-16 h-16 rounded-full bg-light-primary-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-display-lg-mobile" aria-hidden="true">emoji_events</span>
+        </div>
+        <div>
+          <span id="winner-badge" class="font-label text-label-md opacity-90">JUARA 1</span>
+          <h2 id="winner-name" class="font-headline text-headline-lg">-</h2>
+          <p id="winner-score" class="font-mono text-mono-lg tabular-nums mt-gutter-xs">0 pts</p>
+        </div>
+        <div class="w-full pt-gutter-md border-t border-light-on-primary/20 flex items-center justify-around">
+          <div class="flex flex-col">
+            <span class="font-label text-label-md opacity-85">Benar</span>
+            <span id="winner-correct" class="font-mono text-mono-md tabular-nums">0 Lagu</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-label text-label-md opacity-85">Rata-rata</span>
+            <span id="winner-avg" class="font-mono text-mono-md tabular-nums">0.0 dtk</span>
+          </div>
+        </div>
+      </article>
+
+      <section aria-labelledby="heading-klasemen" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 id="heading-klasemen" class="font-title text-title-lg text-light-on-surface">Klasemen Pemain</h2>
+          <button id="share-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant text-light-tertiary font-label text-label-md hover:bg-light-surface-container-high">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">share</span>
+            <span id="share-label">Salin Skor</span>
+          </button>
+        </div>
+        <div id="final-leaderboard" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant divide-y divide-light-outline-variant"></div>
+      </section>
+    </main>
+
+    <footer class="sticky bottom-0 z-10 bg-light-surface border-t border-light-outline-variant px-page-margin py-gutter-lg flex flex-col gap-gutter-sm">
+      <button id="play-again-btn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-light-primary text-light-on-primary border-b-4 border-light-on-primary-container/20 hover:bg-light-primary-container active:translate-y-0.5 transition-transform">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">replay</span>
+        <span class="font-label text-label-lg">Main Lagi (Playlist Sama)</span>
+      </button>
+      <button id="back-setup-btn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-surface-container-low transition-colors">
+        <span class="font-label text-label-lg">Ubah Kategori &amp; Pemain</span>
+      </button>
+    </footer>
+  </div>
+
+  <dialog id="app-dialog">
+    <form method="dialog">
+      <h2 id="dialog-title"></h2>
+      <p id="dialog-text"></p>
+      <input id="dialog-input" type="text" maxlength="80" hidden>
+      <div id="dialog-actions">
+        <button id="dialog-cancel" value="cancel">Batal</button>
+        <button id="dialog-ok" value="ok">OK</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="./assets/js/database.js"></script>
+  <script src="./assets/js/audio.js"></script>
+  <script src="./assets/js/game.js"></script>
+  <script src="./assets/js/app.js"></script>
+</body>
+</html>

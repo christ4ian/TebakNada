@@ -1,0 +1,156 @@
+name: Update Music Database & Deploy Pages
+
+on:
+  push:
+    branches:
+      - main
+  schedule:
+    # Daily Update: 02:17 WIB = 19:17 UTC
+    - cron: '17 19 * * *'
+    # Weekly Deep Scan: Minggu 03:23 WIB = 20:23 UTC
+    - cron: '23 20 * * 0'
+  workflow_dispatch:
+    inputs:
+      category:
+        description: 'Kategori musik'
+        required: true
+        type: choice
+        default: 'all'
+        options:
+          - all
+          - kpop
+          - indonesia
+          - english
+          - japanese
+          - classical
+      mode:
+        description: 'Mode pencarian'
+        required: true
+        type: choice
+        default: 'daily'
+        options:
+          - daily
+          - deep
+          - validate
+      year_from:
+        description: 'Dari tahun (opsional, contoh: 2026)'
+        required: false
+        type: string
+        default: ''
+      year_to:
+        description: 'Sampai tahun (opsional, contoh: 2026)'
+        required: false
+        type: string
+        default: ''
+      max_new:
+        description: 'Target maksimal lagu baru per kategori'
+        required: true
+        type: string
+        default: '50'
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: tebaknada-db-and-pages
+  cancel-in-progress: false
+
+jobs:
+  update-database:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    outputs:
+      updated: ${{ steps.commit.outputs.updated }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run database updater
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          EVENT_SCHEDULE: ${{ github.event.schedule }}
+          INPUT_CATEGORY: ${{ inputs.category }}
+          INPUT_MODE: ${{ inputs.mode }}
+          INPUT_YEAR_FROM: ${{ inputs.year_from }}
+          INPUT_YEAR_TO: ${{ inputs.year_to }}
+          INPUT_MAX_NEW: ${{ inputs.max_new }}
+        run: |
+          CATEGORY="${INPUT_CATEGORY:-all}"
+          MODE="${INPUT_MODE:-daily}"
+          MAX_NEW="${INPUT_MAX_NEW:-50}"
+
+          if [ "$EVENT_NAME" = "schedule" ] && [ "$EVENT_SCHEDULE" = "23 20 * * 0" ]; then
+            MODE="deep"
+          fi
+
+          ARGS=(--category "$CATEGORY" --mode "$MODE" --max-new "$MAX_NEW")
+          if [ -n "$INPUT_YEAR_FROM" ]; then
+            ARGS+=(--year-from "$INPUT_YEAR_FROM")
+          fi
+          if [ -n "$INPUT_YEAR_TO" ]; then
+            ARGS+=(--year-to "$INPUT_YEAR_TO")
+          fi
+
+          python scripts/run_updater.py "${ARGS[@]}"
+
+      - name: Validate database
+        run: python scripts/validate_database.py
+
+      - name: Commit and push database updates
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -n "$(git status --porcelain database/)" ]; then
+            git add database/
+            git commit -m "chore(db): auto update music database"
+            git push
+            echo "updated=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No database changes to commit."
+            echo "updated=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  deploy-pages:
+    needs: update-database
+    if: |
+      always() &&
+      (
+        github.event_name == 'push' ||
+        needs.update-database.result == 'success'
+      )
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout latest main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Prepare static site artifact
+        run: |
+          mkdir -p _site
+          cp index.html _site/
+          cp -r assets _site/
+          cp -r database _site/
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,74 @@
+{
+  "userAgent": "TebakNadaUpdater/1.0 (https://github.com/christ4ian/TebakNada)",
+  "requestTimeoutSeconds": 15,
+  "maxRetries": 3,
+  "rateLimits": {
+    "musicbrainz": 1.15,
+    "itunes": 0.4,
+    "deezer": 0.35
+  },
+  "categories": {
+    "kpop": {
+      "lang": "ko",
+      "file": "database/kpop.json",
+      "defaultYearFrom": 2019,
+      "musicbrainzQueries": [
+        "tag:k-pop AND status:official",
+        "country:KR AND tag:pop AND status:official",
+        "tag:\"korean pop\" AND status:official"
+      ],
+      "itunesCountries": ["kr"],
+      "itunesSearchTerms": ["k-pop", "korean pop", "ost kpop"],
+      "deezerGenres": [23, 132],
+      "deezerChartCountry": "kr"
+    },
+    "indonesia": {
+      "lang": "id",
+      "file": "database/indonesia.json",
+      "defaultYearFrom": 1990,
+      "musicbrainzQueries": [
+        "country:ID AND status:official",
+        "tag:\"indonesian pop\" AND status:official",
+        "tag:indonesia AND tag:indie AND status:official"
+      ],
+      "itunesCountries": ["id"],
+      "itunesSearchTerms": ["lagu indonesia", "pop indonesia", "indie indonesia"],
+      "deezerChartCountry": "id"
+    },
+    "english": {
+      "lang": "en",
+      "file": "database/english.json",
+      "defaultYearFrom": 1970,
+      "musicbrainzQueries": [
+        "country:US AND tag:pop AND status:official",
+        "country:GB AND tag:pop AND status:official"
+      ],
+      "itunesCountries": ["us", "gb"],
+      "itunesSearchTerms": ["pop hits", "billboard pop"],
+      "deezerChartCountry": "us"
+    },
+    "japanese": {
+      "lang": "ja",
+      "file": "database/japanese.json",
+      "defaultYearFrom": 1980,
+      "musicbrainzQueries": [
+        "tag:j-pop AND status:official",
+        "tag:anime AND country:JP AND status:official",
+        "tag:\"city pop\" AND status:official",
+        "tag:\"video game music\" AND country:JP AND status:official"
+      ],
+      "itunesCountries": ["jp"],
+      "itunesSearchTerms": ["j-pop", "anime opening", "city pop"],
+      "deezerChartCountry": "jp"
+    },
+    "classical": {
+      "lang": "classical",
+      "file": "database/classical.json",
+      "defaultYearFrom": 1750,
+      "preserveOnly": true,
+      "musicbrainzQueries": [],
+      "itunesCountries": [],
+      "itunesSearchTerms": []
+    }
+  }
+}

@@ -1,0 +1,433 @@
+"""Shared utilities for TebakNada database updaters and validators."""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import time
+import unicodedata
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+SOURCES_PATH = Path(__file__).resolve().parent / "sources.json"
+MANIFEST_PATH = ROOT_DIR / "database" / "manifest.json"
+CHECKPOINTS_PATH = ROOT_DIR / "database" / "checkpoints.json"
+
+BAD_VARIANT_RE = re.compile(
+    r"\((?:live|karaoke|acoustic|remix|sped up|slowed|demo|commentary|8-bit|lullaby|tribute)\)",
+    re.IGNORECASE,
+)
+REMASTER_RE = re.compile(
+    r"\s*\((?:remaster(?:ed)?[^)]*|radio edit|album version|single version)\)\s*$",
+    re.IGNORECASE,
+)
+
+_last_request_at: dict[str, float] = {}
+
+
+def load_sources() -> dict[str, Any]:
+    with SOURCES_PATH.open("r", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def now_utc_iso() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def norm_text(value: str | None) -> str:
+    s = unicodedata.normalize("NFKC", str(value or "")).lower().strip()
+    return re.sub(r"[^\w]", "", s, flags=re.UNICODE)
+
+
+def artist_key(artist: str | None) -> str:
+    k = norm_text(artist)
+    return "idle" if k == "gidle" else k
+
+
+def song_key(title: str | None, artist: str | None) -> str:
+    clean_title = REMASTER_RE.sub("", str(title or ""))
+    return f"{norm_text(clean_title)}|{artist_key(artist)}"
+
+
+def is_bad_variant(title: str, category: str) -> bool:
+    if BAD_VARIANT_RE.search(title):
+        return True
+    if category not in ("classical", "japanese") and re.search(r"\(instrumental\)", title, re.IGNORECASE):
+        return True
+    return False
+
+
+def http_get_json(
+    url: str,
+    domain_key: str,
+    sources_cfg: dict[str, Any] | None = None,
+) -> dict[str, Any] | list[Any] | None:
+    cfg = sources_cfg or load_sources()
+    min_interval = float(cfg.get("rateLimits", {}).get(domain_key, 0.5))
+    timeout = int(cfg.get("requestTimeoutSeconds", 15))
+    max_retries = int(cfg.get("maxRetries", 3))
+    user_agent = cfg.get("userAgent", "TebakNadaUpdater/1.0")
+
+    for attempt in range(max_retries):
+        elapsed = time.monotonic() - _last_request_at.get(domain_key, 0.0)
+        if elapsed < min_interval:
+            time.sleep(min_interval - elapsed)
+
+        req = urllib.request.Request(
+            url,
+            headers={
+                "User-Agent": user_agent,
+                "Accept": "application/json",
+            },
+        )
+        _last_request_at[domain_key] = time.monotonic()
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                raw = resp.read().decode("utf-8", errors="replace")
+                return json.loads(raw)
+        except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
+            status = getattr(exc, "code", None)
+            if status in (400, 404):
+                return None
+            if attempt < max_retries - 1:
+                time.sleep(min(12.0, (2 ** attempt) * 1.2))
+                continue
+            return None
+    return None
+
+
+def load_category_db(category: str, sources_cfg: dict[str, Any]) -> tuple[Path, dict[str, Any]]:
+    rel_file = sources_cfg["categories"][category]["file"]
+    path = ROOT_DIR / rel_file
+    with path.open("r", encoding="utf-8") as f:
+        data = json.load(f)
+    return path, data
+
+
+def save_category_db(path: Path, data: dict[str, Any]) -> None:
+    data["updatedAt"] = now_utc_iso()
+    data["total"] = len(data.get("tracks", []))
+    tmp_path = path.with_suffix(".json.tmp")
+    with tmp_path.open("w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+    os.replace(tmp_path, path)
+
+
+def load_checkpoints() -> dict[str, Any]:
+    if not CHECKPOINTS_PATH.exists():
+        return {"version": 1, "lastRun": None, "categories": {}}
+    with CHECKPOINTS_PATH.open("r", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def save_checkpoints(cp: dict[str, Any]) -> None:
+    cp["lastRun"] = now_utc_iso()
+    tmp_path = CHECKPOINTS_PATH.with_suffix(".json.tmp")
+    with tmp_path.open("w", encoding="utf-8") as f:
+        json.dump(cp, f, ensure_ascii=False, indent=2)
+    os.replace(tmp_path, CHECKPOINTS_PATH)
+
+
+def build_existing_indexes(tracks: list[dict[str, Any]]) -> tuple[set[str], set[str], set[str]]:
+    keys: set[str] = set()
+    rec_ids: set[str] = set()
+    audio_ids: set[str] = set()
+    for t in tracks:
+        keys.add(song_key(t.get("title"), t.get("artist")))
+        if t.get("recordingId"):
+            rec_ids.add(str(t["recordingId"]))
+        if t.get("audioProvider") and t.get("audioId"):
+            audio_ids.add(f"{t['audioProvider']}:{t['audioId']}")
+    return keys, rec_ids, audio_ids
+
+
+def parse_year(date_str: str | None) -> int | None:
+    if not date_str:
+        return None
+    m = re.match(r"^(\d{4})", str(date_str).strip())
+    if not m:
+        return None
+    y = int(m.group(1))
+    return y if 1700 <= y <= datetime.now().year + 1 else None
+
+
+def verify_deezer_audio(artist: str, title: str, category: str, sources_cfg: dict[str, Any]) -> dict[str, Any] | None:
+    q = urllib.parse.quote(f'artist:"{artist}" track:"{title}"')
+    url = f"https://api.deezer.com/search?q={q}&limit=5"
+    res = http_get_json(url, "deezer", sources_cfg)
+    if not isinstance(res, dict):
+        return None
+    target_artist = artist_key(artist)
+    target_title = norm_text(REMASTER_RE.sub("", title))
+    for item in res.get("data") or []:
+        t_title = str(item.get("title") or "")
+        t_artist = str((item.get("artist") or {}).get("name") or "")
+        if not item.get("preview") or not item.get("id"):
+            continue
+        if is_bad_variant(t_title, category):
+            continue
+        if artist_key(t_artist) == target_artist and norm_text(REMASTER_RE.sub("", t_title)) == target_title:
+            return {
+                "audioProvider": "deezer",
+                "audioId": int(item["id"]),
+                "rank": int(item.get("rank") or 0),
+            }
+    return None
+
+
+def fetch_itunes_chart_and_search(
+    category: str,
+    year_from: int,
+    year_to: int,
+    max_candidates: int,
+    sources_cfg: dict[str, Any],
+) -> list[dict[str, Any]]:
+    cat_cfg = sources_cfg["categories"][category]
+    candidates: list[dict[str, Any]] = []
+
+    # 1. Apple Music / iTunes RSS Top Songs (discovers new & trending artists automatically)
+    for country in cat_cfg.get("itunesCountries", []):
+        rss_url = f"https://rss.applemarketingtools.com/api/v2/{country}/music/most-played/50/songs.json"
+        data = http_get_json(rss_url, "itunes", sources_cfg)
+        results = ((data or {}).get("feed") or {}).get("results") or [] if isinstance(data, dict) else []
+        for row in results:
+            title = str(row.get("name") or "").strip()
+            artist = str(row.get("artistName") or "").strip()
+            year = parse_year(row.get("releaseDate"))
+            if not title or not artist or is_bad_variant(title, category):
+                continue
+            if year is not None and not (year_from <= year <= year_to):
+                continue
+            candidates.append({
+                "title": title,
+                "artist": artist,
+                "year": year,
+                "popularity": "popular",
+                "source": f"apple-rss:{country}",
+                "recordingId": None,
+            })
+            if len(candidates) >= max_candidates:
+                return candidates
+
+    # 2. iTunes Search API by genre/category terms
+    for term in cat_cfg.get("itunesSearchTerms", []):
+        country = (cat_cfg.get("itunesCountries") or ["us"])[0]
+        q = urllib.parse.quote(term)
+        url = f"https://itunes.apple.com/search?term={q}&country={country}&media=music&entity=song&limit=50"
+        data = http_get_json(url, "itunes", sources_cfg)
+        results = (data or {}).get("results") or [] if isinstance(data, dict) else []
+        for row in results:
+            title = str(row.get("trackName") or "").strip()
+            artist = str(row.get("artistName") or "").strip()
+            year = parse_year(row.get("releaseDate"))
+            if not title or not artist or is_bad_variant(title, category):
+                continue
+            if year is not None and not (year_from <= year <= year_to):
+                continue
+            candidates.append({
+                "title": title,
+                "artist": artist,
+                "year": year,
+                "popularity": "popular",
+                "source": f"itunes-search:{country}",
+                "recordingId": None,
+            })
+            if len(candidates) >= max_candidates:
+                return candidates
+
+    return candidates
+
+
+def fetch_musicbrainz_releases(
+    category: str,
+    year_from: int,
+    year_to: int,
+    offset: int,
+    limit: int,
+    sources_cfg: dict[str, Any],
+) -> tuple[list[dict[str, Any]], int]:
+    cat_cfg = sources_cfg["categories"][category]
+    queries = cat_cfg.get("musicbrainzQueries", [])
+    if not queries:
+        return [], offset
+
+    candidates: list[dict[str, Any]] = []
+    date_filter = f"firstreleasedate:[{year_from}-01-01 TO {year_to}-12-31]"
+    next_offset = offset
+
+    for base_q in queries:
+        full_q = urllib.parse.quote(f"({base_q}) AND {date_filter}")
+        url = (
+            f"https://musicbrainz.org/ws/2/recording/?query={full_q}"
+            f"&limit={min(50, limit)}&offset={offset}&fmt=json"
+        )
+        data = http_get_json(url, "musicbrainz", sources_cfg)
+        if not isinstance(data, dict):
+            continue
+        recordings = data.get("recordings") or []
+        total_count = int(data.get("count") or 0)
+        for rec in recordings:
+            title = str(rec.get("title") or "").strip()
+            credits = rec.get("artist-credit") or []
+            artist = "".join(
+                f"{c.get('name') or (c.get('artist') or {}).get('name', '')}{c.get('joinphrase', '')}"
+                for c in credits
+                if isinstance(c, dict)
+            ).strip()
+            year = parse_year(rec.get("first-release-date"))
+            mbid = rec.get("id")
+            if not title or not artist or is_bad_variant(title, category):
+                continue
+            if year is not None and not (year_from <= year <= year_to):
+                continue
+            candidates.append({
+                "title": title,
+                "artist": artist,
+                "year": year,
+                "popularity": "popular" if (rec.get("score") or 0) >= 85 else "niche",
+                "source": "musicbrainz",
+                "recordingId": mbid,
+            })
+        if recordings:
+            next_offset = offset + len(recordings)
+            if total_count and next_offset >= min(total_count, 1000):
+                next_offset = 0
+        else:
+            next_offset = 0
+
+    return candidates, next_offset
+
+
+def update_category_database(
+    category: str,
+    mode: str = "daily",
+    year_from: int | None = None,
+    year_to: int | None = None,
+    max_new: int = 50,
+    verify_audio_limit: int = 25,
+) -> dict[str, Any]:
+    sources_cfg = load_sources()
+    cat_cfg = sources_cfg["categories"][category]
+    path, db = load_category_db(category, sources_cfg)
+    tracks: list[dict[str, Any]] = db.get("tracks", [])
+
+    cur_year = datetime.now().year
+    if year_from is None:
+        year_from = cur_year - 1 if mode == "daily" else int(cat_cfg.get("defaultYearFrom", 2000))
+    if year_to is None:
+        year_to = cur_year
+
+    stats = {
+        "category": category,
+        "mode": mode,
+        "checked": 0,
+        "added": 0,
+        "duplicates": 0,
+        "invalid": 0,
+        "verifiedAudio": 0,
+        "total": len(tracks),
+    }
+
+    if cat_cfg.get("preserveOnly"):
+        return stats
+
+    checkpoints = load_checkpoints()
+    cat_cp = checkpoints.setdefault("categories", {}).setdefault(
+        category,
+        {"musicbrainzOffset": 0, "itunesOffset": 0, "deezerBackfillIndex": 0, "lastCheckedYear": None},
+    )
+
+    keys, rec_ids, _ = build_existing_indexes(tracks)
+    raw_candidates: list[dict[str, Any]] = []
+
+    if mode in ("daily", "manual"):
+        raw_candidates.extend(
+            fetch_itunes_chart_and_search(category, year_from, year_to, max(50, max_new * 2), sources_cfg)
+        )
+
+    if mode in ("deep", "manual") or len(raw_candidates) < max_new:
+        mb_offset = int(cat_cp.get("musicbrainzOffset") or 0) if mode == "deep" else 0
+        mb_items, next_mb_offset = fetch_musicbrainz_releases(
+            category, year_from, year_to, mb_offset, min(50, max(20, max_new)), sources_cfg
+        )
+        raw_candidates.extend(mb_items)
+        if mode == "deep":
+            cat_cp["musicbrainzOffset"] = next_mb_offset
+
+    # Process candidates with deduplication & optional Deezer audio verification
+    for cand in raw_candidates:
+        if stats["added"] >= max_new:
+            break
+        stats["checked"] += 1
+        title = str(cand.get("title") or "").strip()
+        artist = str(cand.get("artist") or "").strip()
+        if not title or not artist:
+            stats["invalid"] += 1
+            continue
+
+        sk = song_key(title, artist)
+        rid = cand.get("recordingId")
+        if sk in keys or (rid and str(rid) in rec_ids):
+            stats["duplicates"] += 1
+            continue
+
+        audio_info = None
+        if stats["verifiedAudio"] < verify_audio_limit:
+            audio_info = verify_deezer_audio(artist, title, category, sources_cfg)
+            if audio_info:
+                stats["verifiedAudio"] += 1
+
+        new_track = {
+            "id": f"{category}:{artist_key(artist)}|{norm_text(title)}",
+            "title": title,
+            "artist": artist,
+            "query": f"{artist} {title}",
+            "year": cand.get("year"),
+            "category": category,
+            "popularity": cand.get("popularity") if cand.get("popularity") in ("popular", "niche") else "popular",
+            "iconic": True if (cand.get("year") and cand["year"] < 2019 and category == "kpop") else None,
+            "titleTrack": None,
+            "source": cand.get("source") or "auto-updater",
+            "audioProvider": audio_info["audioProvider"] if audio_info else None,
+            "audioId": audio_info["audioId"] if audio_info else None,
+            "recordingId": rid,
+            "status": "verified" if audio_info else "candidate",
+        }
+
+        tracks.append(new_track)
+        keys.add(sk)
+        if rid:
+            rec_ids.add(str(rid))
+        stats["added"] += 1
+
+    # Incremental backfill: verify audio for unverified existing candidates
+    if verify_audio_limit > stats["verifiedAudio"] and tracks:
+        idx = int(cat_cp.get("deezerBackfillIndex") or 0) % len(tracks)
+        checked_backfill = 0
+        budget = min(15, verify_audio_limit - stats["verifiedAudio"])
+        while checked_backfill < len(tracks) and budget > 0:
+            t = tracks[idx]
+            idx = (idx + 1) % len(tracks)
+            checked_backfill += 1
+            if t.get("status") == "candidate" and not t.get("audioId"):
+                audio_info = verify_deezer_audio(t["artist"], t["title"], category, sources_cfg)
+                budget -= 1
+                if audio_info:
+                    t["audioProvider"] = audio_info["audioProvider"]
+                    t["audioId"] = audio_info["audioId"]
+                    t["status"] = "verified"
+                    stats["verifiedAudio"] += 1
+        cat_cp["deezerBackfillIndex"] = idx
+
+    cat_cp["lastCheckedYear"] = year_to
+    save_checkpoints(checkpoints)
+    db["tracks"] = tracks
+    save_category_db(path, db)
+    stats["total"] = len(tracks)
+    return stats

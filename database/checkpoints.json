@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "lastRun": "2026-12-01T12:13:07Z",
+  "categories": {
+    "kpop": {
+      "musicbrainzOffset": 0,
+      "itunesOffset": 0,
+      "deezerBackfillIndex": 15,
+      "lastCheckedYear": 2026
+    },
+    "indonesia": {
+      "musicbrainzOffset": 0,
+      "itunesOffset": 0,
+      "deezerBackfillIndex": 0,
+      "lastCheckedYear": null
+    },
+    "japanese": {
+      "musicbrainzOffset": 0,
+      "itunesOffset": 0,
+      "deezerBackfillIndex": 0,
+      "lastCheckedYear": null
+    },
+    "english": {
+      "musicbrainzOffset": 0,
+      "itunesOffset": 0,
+      "deezerBackfillIndex": 0,
+      "lastCheckedYear": null
+    },
+    "classical": {
+      "musicbrainzOffset": 0,
+      "itunesOffset": 0,
+      "deezerBackfillIndex": 0,
+      "lastCheckedYear": null
+    }
+  }
+}
