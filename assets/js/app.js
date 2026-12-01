@@ -14,6 +14,14 @@ const PRESETS = {
     cats: { classical: { enabled: false, pop: 'popular' }, ko: { enabled: false, pop: 'popular' }, ja: { enabled: true, pop: 'popular' }, id: { enabled: false, pop: 'popular' }, en: { enabled: false, pop: 'popular' } },
     count: 20
   },
+  english: {
+    cats: { classical: { enabled: false, pop: 'popular' }, ko: { enabled: false, pop: 'popular' }, ja: { enabled: false, pop: 'popular' }, id: { enabled: false, pop: 'popular' }, en: { enabled: true, pop: 'popular' } },
+    count: 20
+  },
+  classical: {
+    cats: { classical: { enabled: true, pop: 'popular' }, ko: { enabled: false, pop: 'popular' }, ja: { enabled: false, pop: 'popular' }, id: { enabled: false, pop: 'popular' }, en: { enabled: false, pop: 'popular' } },
+    count: 15
+  },
   campur: {
     cats: { classical: { enabled: true, pop: 'popular' }, ko: { enabled: true, pop: 'popular' }, ja: { enabled: true, pop: 'popular' }, id: { enabled: true, pop: 'popular' }, en: { enabled: true, pop: 'popular' } },
     count: 20
