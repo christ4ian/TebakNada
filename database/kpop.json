@@ -1,7 +1,7 @@
 {
   "category": "kpop",
   "lang": "ko",
-  "updatedAt": "2026-12-01T12:17:43Z",
+  "updatedAt": "2026-12-01T12:22:07Z",
   "total": 3070,
   "tracks": [
     {
@@ -463,10 +463,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 2883618912,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "kpop:enhypen|nodoubt",
@@ -479,10 +479,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 3079071041,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "kpop:rosé|apt",
@@ -511,10 +511,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 3124823291,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "kpop:rosé|toxictilltheend",
@@ -527,10 +527,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 3124823321,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "kpop:jennie|mantra",
@@ -559,10 +559,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 3262816591,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "kpop:lisa|rockstar",
@@ -655,10 +655,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 3100773221,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "kpop:gdragon|toobad",
@@ -671,10 +671,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 3245615741,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "kpop:iu|lovewinsall",
@@ -687,10 +687,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 2633284812,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "kpop:iu|holssi",
