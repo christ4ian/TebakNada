@@ -168,15 +168,19 @@ function prepareRound() {
   nextBtn.className = 'w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low transition-colors';
   $('next-turn-label').textContent = 'Lewati Lagu Ini';
 
-  // Prefer same-artist distractors from full database, then fill from same category
+  // Friendly: prefer different artists; Hard: prefer same artist from full database
   const allAlts = alternatives(game.song);
   const targetArtist = artistKey(game.song.artist);
   const sameArtist = shuffle(allAlts.filter(t => artistKey(t.artist) === targetArtist));
   const diffArtist = shuffle(allAlts.filter(t => artistKey(t.artist) !== targetArtist));
 
-  const picked = [...sameArtist.slice(0, 3)];
+  const picked = [];
+  if (state.difficulty === 'hard') {
+    picked.push(...sameArtist.slice(0, 3));
+  }
+
   if (picked.length < 3) {
-    const seenArtists = new Set(picked.map(x => artistKey(x.artist)));
+    const seenArtists = new Set([targetArtist, ...picked.map(x => artistKey(x.artist))]);
     for (const t of diffArtist) {
       const a = artistKey(t.artist);
       if (!seenArtists.has(a)) {
@@ -185,7 +189,7 @@ function prepareRound() {
       }
       if (picked.length === 3) break;
     }
-    for (const t of diffArtist) {
+    for (const t of [...diffArtist, ...sameArtist]) {
       if (picked.length === 3) break;
       if (!picked.includes(t)) picked.push(t);
     }

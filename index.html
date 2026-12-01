@@ -104,6 +104,17 @@
           </select>
         </div>
 
+        <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-light-tertiary text-title-lg" aria-hidden="true">psychology</span>
+            <span class="font-title text-title-md text-light-on-surface">Mode pilihan</span>
+          </div>
+          <div id="difficulty-toggle" class="inline-flex rounded-full bg-light-surface-container p-0.5 border border-light-outline-variant">
+            <button type="button" class="diff-chip px-gutter-md py-1 rounded-full font-label text-label-sm transition-colors" data-diff="friendly">Friendly</button>
+            <button type="button" class="diff-chip px-gutter-md py-1 rounded-full font-label text-label-sm transition-colors" data-diff="hard">Hard</button>
+          </div>
+        </div>
+
         <p id="random-status" class="hidden rounded-md bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-label-md text-light-on-surface-variant" role="status"></p>
       </section>
 
@@ -309,10 +320,7 @@
     <footer class="sticky bottom-0 z-10 bg-light-surface border-t border-light-outline-variant px-page-margin py-gutter-lg flex flex-col gap-gutter-sm">
       <button id="play-again-btn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-light-primary text-light-on-primary border-b-4 border-light-on-primary-container/20 hover:bg-light-primary-container active:translate-y-0.5 transition-transform">
         <span class="material-symbols-outlined text-title-lg" aria-hidden="true">replay</span>
-        <span class="font-label text-label-lg">Main Lagi (Lagu Baru)</span>
-      </button>
-      <button id="back-setup-btn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-surface-container-low transition-colors">
-        <span class="font-label text-label-lg">Ubah Kategori &amp; Pemain</span>
+        <span class="font-label text-label-lg">Main Lagi (Atur Sesi Baru)</span>
       </button>
     </footer>
   </div>

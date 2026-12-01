@@ -12,6 +12,7 @@ const state = {
   },
   targetCount: 20,
   duration: 15,
+  difficulty: 'friendly',
   playlist: [],
   bank: [],
   playlistName: '',
@@ -45,6 +46,7 @@ function saveState() {
       catConfig: state.catConfig,
       targetCount: state.targetCount,
       duration: state.duration,
+      difficulty: state.difficulty,
       playlist: compactPlaylist,
       bank: state.bank.slice(0, 150).map(({ title, artist, lang, trackId }) => ({ title, artist, lang, trackId })),
       playlistName: state.playlistName,
@@ -69,6 +71,7 @@ function loadState() {
     }
     if (Number.isInteger(d.targetCount)) state.targetCount = d.targetCount;
     if (Number.isInteger(d.duration)) state.duration = d.duration;
+    if (d.difficulty === 'friendly' || d.difficulty === 'hard') state.difficulty = d.difficulty;
     if (Array.isArray(d.playlist)) state.playlist = d.playlist.filter(t => t && t.title && t.artist && (t.preview || t.trackId));
     if (Array.isArray(d.bank)) state.bank = d.bank.filter(t => t && t.title && t.artist);
     if (typeof d.playlistName === 'string') state.playlistName = d.playlistName;
@@ -140,7 +143,7 @@ function lockSetup() {
   for (const id of ['start-btn', 'custom-count', 'btn-all-cat', 'btn-none-cat', 'duration-select']) {
     $(id).disabled = busy;
   }
-  document.querySelectorAll('#category-list button, .count-chip, #secret-capsule button, #saved-playlists-box button')
+  document.querySelectorAll('#category-list button, .count-chip, .diff-chip, #secret-capsule button, #saved-playlists-box button')
     .forEach(b => { b.disabled = busy; });
 }
 
@@ -254,6 +257,12 @@ function renderCountChips() {
     $('custom-count').value = state.targetCount;
   }
   $('duration-select').value = String(state.duration);
+  document.querySelectorAll('.diff-chip').forEach(btn => {
+    const active = btn.dataset.diff === state.difficulty;
+    btn.className = 'diff-chip px-gutter-md py-1 rounded-full font-label text-label-sm transition-colors ' + (active
+      ? 'bg-light-primary text-light-on-primary'
+      : 'text-light-on-surface-variant hover:text-light-on-surface');
+  });
   const playCount = state.playlist.length || state.targetCount;
   $('start-cta-label').textContent = `Mulai bermain · ${playCount} lagu`;
 }
@@ -593,6 +602,15 @@ $('duration-select').onchange = () => {
   saveState();
 };
 
+document.querySelectorAll('.diff-chip').forEach(btn => {
+  btn.onclick = () => {
+    if (busy) return;
+    state.difficulty = btn.dataset.diff === 'hard' ? 'hard' : 'friendly';
+    renderCountChips();
+    saveState();
+  };
+});
+
 $('start-btn').onclick = async () => {
   if (busy) return;
   if (!state.players.length) {
@@ -655,27 +673,7 @@ $('next-turn-btn').onclick = () => {
   showHandoff();
 };
 
-$('play-again-btn').onclick = async () => {
-  if (busy) return;
-  const btn = $('play-again-btn');
-  const prevHtml = btn.innerHTML;
-  btn.disabled = true;
-  btn.innerHTML = '<span class="font-label text-label-lg">Menyiapkan lagu baru…</span>';
-  try {
-    state.playlist = [];
-    state.playlistName = '';
-    await generateFromCategories();
-    if (state.playlist.length >= 4) {
-      await startGame();
-    } else {
-      await appDialog('Gagal menyiapkan lagu baru', $('random-status').textContent || 'Coba lagi dari menu setup.', 'info');
-    }
-  } finally {
-    btn.disabled = false;
-    btn.innerHTML = prevHtml;
-  }
-};
-$('back-setup-btn').onclick = () => {
+$('play-again-btn').onclick = () => {
   stopAudio();
   clearPool();
   showScreen('screen-setup');
