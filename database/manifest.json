@@ -1,14 +1,14 @@
 {
   "version": "1.0.0",
-  "updatedAt": "2026-12-03T20:16:46Z",
-  "totalTracks": 10483,
+  "updatedAt": "2026-12-04T14:07:11Z",
+  "totalTracks": 10454,
   "categories": {
     "kpop": {
       "file": "database/kpop.json",
       "lang": "ko",
-      "total": 3481,
+      "total": 3452,
       "verified": 85,
-      "candidate": 3396
+      "candidate": 3367
     },
     "indonesia": {
       "file": "database/indonesia.json",

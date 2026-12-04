@@ -14,11 +14,40 @@ const shuffle = a => {
   return arr;
 };
 
-const artistKey = a => String(a || '')
-  .toLowerCase()
-  .normalize('NFKC')
-  .replace(/[^\p{L}\p{N}]/gu, '')
-  .replace(/^gidle$/, 'idle');
+const ARTIST_ALIASES = {
+  gidle: 'idle', 여자아이들: 'idle', 아이들: 'idle',
+  아이브: 'ive', 아일릿: 'illit', 리센느: 'rescene', 키키: 'kiiikiii',
+  코르티스: 'cortis', 투모로우바이투게더: 'tomorrowxtogether', txt: 'tomorrowxtogether',
+  튜이드: 'tuide', 에이티즈: 'ateez', 태연: 'taeyeon', 에스파: 'aespa',
+  뉴진스: 'newjeans', 르세라핌: 'lesserafim', 블랙핑크: 'blackpink',
+  방탄소년단: 'bts', 세븐틴: 'seventeen', 스트레이키즈: 'straykids',
+  트와이스: 'twice', 엔믹스: 'nmixx', 있지: 'itzy', 엔하이픈: 'enhypen',
+  보이넥스트도어: 'boynextdoor', 라이즈: 'riize', 베이비몬스터: 'babymonster',
+  하츠투하츠: 'hearts2hearts', 투어스: 'tws', 제로베이스원: 'zerobaseone',
+  키스오브라이프: 'kissoflife', 미야오: 'meovv', 아이유: 'iu',
+  빅뱅: 'bigbang', 지드래곤: 'gdragon', 엑소: 'exo', 레드벨벳: 'redvelvet',
+  스테이씨: 'stayc', 트리플에스: 'triples', 프로미스나인: 'fromis9',
+  데이식스: 'day6', 악뮤: 'akmu', 플레이브: 'plave', 캣츠아이: 'katseye',
+  제니: 'jennie', 로제: 'rose', 리사: 'lisa', 지수: 'jisoo',
+  샤이니: 'shinee', 소녀시대: 'girlsgeneration', 슈퍼주니어: 'superjunior',
+  트레저: 'treasure', 피원하모니: 'p1harmony', 피프티피프티: 'fiftyfifty',
+  엔시티드림: 'nctdream', 엔시티127: 'nct127', 엔시티위시: 'nctwish',
+  이즈나: 'izna', 비비: 'bibi', 청하: 'chungha', 선미: 'sunmi',
+  화사: 'hwasa', 전소미: 'jeonsomi', 지코: 'zico', 싸이: 'psy',
+  정국: 'jungkook', 지민: 'jimin', 뷔: 'v', 진: 'jin',
+  제이홉: 'jhope', 슈가: 'suga', 태양: 'taeyang', 나연: 'nayeon',
+  슬기: 'seulgi', 아이린: 'irene', 크래비티: 'cravity', 원어스: 'oneus',
+  드림캐쳐: 'dreamcatcher', 루시: 'lucy', 엔플라잉: 'nflying',
+  올데이프로젝트: 'alldayproject', 롱샷: 'lngshot'
+};
+
+const artistKey = a => {
+  const k = String(a || '')
+    .toLowerCase()
+    .normalize('NFKC')
+    .replace(/[^\p{L}\p{N}]/gu, '');
+  return ARTIST_ALIASES[k] || k;
+};
 
 const songKey = t => String(t.title || '')
   .normalize('NFKC')
