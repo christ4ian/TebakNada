@@ -1,7 +1,7 @@
 {
   "category": "kpop",
   "lang": "ko",
-  "updatedAt": "2026-12-04T14:11:47Z",
+  "updatedAt": "2026-12-04T14:21:23Z",
   "total": 3452,
   "tracks": [
     {
@@ -2223,10 +2223,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1642053412,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "kpop:straykids|backdoor",
@@ -2239,10 +2239,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1642053342,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "kpop:straykids|thunderous",
@@ -2255,10 +2255,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1642054092,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "kpop:straykids|maniac",
@@ -2271,10 +2271,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1688660007,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "kpop:straykids|sclass",
@@ -2287,10 +2287,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 2303246835,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "kpop:straykids|lalalala",
@@ -2303,10 +2303,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 2533705261,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "kpop:enhypen|giventaken",
@@ -2383,10 +2383,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 2289924375,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "kpop:enhypen|sweetvenom",
@@ -2399,10 +2399,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 2543049201,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "kpop:txt|crown",
@@ -2447,10 +2447,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1114414982,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "kpop:txt|0x1lovesong",
@@ -2495,10 +2495,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 2112303097,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "kpop:txt|chasingthatfeeling",
@@ -2511,10 +2511,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 2493031361,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "kpop:txt|dejavu",
@@ -2527,10 +2527,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 2726775541,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "kpop:ateez|wonderland",
@@ -2623,10 +2623,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 2545005721,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "kpop:ateez|work",
@@ -2655,10 +2655,10 @@
       "iconic": true,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1892629517,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "kpop:seventeen|dontwannacry",
@@ -2671,10 +2671,10 @@
       "iconic": true,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1899786097,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "kpop:seventeen|hot",
@@ -2719,10 +2719,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 2505512231,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "kpop:mamamoo|hip",
@@ -2957,12 +2957,12 @@
       "category": "kpop",
       "popularity": "popular",
       "iconic": null,
-      "titleTrack": null,
+      "titleTrack": true,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 2148742347,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "kpop:nctdream|boom",
@@ -2975,10 +2975,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 727831632,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "kpop:nctdream|hotsauce",
@@ -3007,10 +3007,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1410411132,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "kpop:nctdream|glitchmode",
@@ -3039,10 +3039,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 2055966127,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "kpop:nctdream|istj",
@@ -3193,16 +3193,16 @@
       "title": "Cupid",
       "artist": "FIFTY FIFTY",
       "query": "FIFTY FIFTY Cupid",
-      "year": null,
+      "year": 2023,
       "category": "kpop",
       "popularity": "popular",
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 2943563431,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "kpop:fiftyfifty|sos",
@@ -3215,10 +3215,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 2977852971,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "kpop:riize|getaguitar",
@@ -3295,10 +3295,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 2523324931,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "kpop:taeyeon|invu",
@@ -3417,16 +3417,16 @@
       "title": "Gotta Go",
       "artist": "CHUNG HA",
       "query": "CHUNG HA Gotta Go",
-      "year": null,
+      "year": 2019,
       "category": "kpop",
       "popularity": "popular",
       "iconic": null,
-      "titleTrack": null,
+      "titleTrack": true,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1760363287,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "kpop:chungha|snapping",
@@ -3439,10 +3439,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1760359797,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "kpop:chungha|rollercoaster",
@@ -3455,10 +3455,10 @@
       "iconic": true,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1764909737,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "kpop:nmixx|dash",
@@ -3487,10 +3487,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 2948436721,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "kpop:nmixx|knowaboutme",
@@ -3503,10 +3503,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 3276717851,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "kpop:stayc|cheekyicythang",
@@ -3599,10 +3599,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 2789230942,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "kpop:fromis_9|supersonic",
@@ -3725,12 +3725,12 @@
       "category": "kpop",
       "popularity": "popular",
       "iconic": null,
-      "titleTrack": null,
+      "titleTrack": true,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 3226704981,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "kpop:boynextdoor|earthwindfire",
@@ -3743,10 +3743,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 2746913911,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "kpop:boynextdoor|niceguy",
@@ -3759,10 +3759,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 2980736011,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "kpop:boynextdoor|ifisayiloveyou",
@@ -3773,12 +3773,12 @@
       "category": "kpop",
       "popularity": "popular",
       "iconic": null,
-      "titleTrack": null,
+      "titleTrack": true,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 3167020171,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "kpop:zerobaseone|feelthepop",

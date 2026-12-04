@@ -215,14 +215,14 @@ def verify_deezer_audio(artist: str, title: str, category: str, sources_cfg: dic
     return None
 
 
-def lookup_itunes_release_year(artist: str, title: str, category: str, sources_cfg: dict[str, Any]) -> int | None:
+def lookup_itunes_metadata(artist: str, title: str, category: str, sources_cfg: dict[str, Any]) -> tuple[int | None, bool | None]:
     # Use 'us' for kpop/english so Romanized artist names match iTunes metadata
     country = "us" if category in ("kpop", "english") else (sources_cfg["categories"].get(category, {}).get("itunesCountries") or ["us"])[0]
     q = urllib.parse.quote(f"{artist} {title}")
     url = f"https://itunes.apple.com/search?term={q}&country={country}&media=music&entity=song&limit=5"
     res = http_get_json(url, "itunes", sources_cfg)
     if not isinstance(res, dict):
-        return None
+        return None, None
     target_artist = artist_key(artist)
     feat_re = re.compile(r"\s*[\(\[]\s*(?:feat\.?|ft\.?|with)\s+[^\)\]]+[\)\]]", re.IGNORECASE)
     target_title = norm_text(feat_re.sub("", REMASTER_RE.sub("", title)))
@@ -233,9 +233,17 @@ def lookup_itunes_release_year(artist: str, title: str, category: str, sources_c
         title_ok = (r_title == target_title) or (len(target_title) >= 5 and target_title in r_title)
         if artist_ok and title_ok:
             y = parse_year(item.get("releaseDate"))
-            if y is not None:
-                return y
-    return None
+            col = str(item.get("collectionName") or "")
+            t_cnt = int(item.get("trackCount") or 0)
+            t_num = int(item.get("trackNumber") or 0)
+            is_single = ("- single" in col.lower()) or (t_cnt == 1) or (t_num == 1 and norm_text(col) == target_title)
+            return y, (True if is_single else None)
+    return None, None
+
+
+def lookup_itunes_release_year(artist: str, title: str, category: str, sources_cfg: dict[str, Any]) -> int | None:
+    y, _ = lookup_itunes_metadata(artist, title, category, sources_cfg)
+    return y
 
 
 def fetch_itunes_chart_and_search(
@@ -499,12 +507,14 @@ def update_category_database(
             y_idx = (y_idx + 1) % len(tracks)
             y_checked += 1
             if t.get("year") is None:
-                found_year = lookup_itunes_release_year(t["artist"], t["title"], category, sources_cfg)
+                found_year, is_tt = lookup_itunes_metadata(t["artist"], t["title"], category, sources_cfg)
                 y_budget -= 1
                 if found_year is not None:
                     t["year"] = found_year
                     if found_year < 2019 and category == "kpop" and t.get("iconic") is None:
                         t["iconic"] = True
+                if is_tt is not None and t.get("titleTrack") is None:
+                    t["titleTrack"] = is_tt
         cat_cp["yearBackfillIndex"] = y_idx
 
     cat_cp["lastCheckedYear"] = year_to
