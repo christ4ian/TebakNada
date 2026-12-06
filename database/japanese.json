@@ -1,7 +1,7 @@
 {
   "category": "japanese",
   "lang": "ja",
-  "updatedAt": "2026-12-05T02:02:00Z",
+  "updatedAt": "2026-12-06T01:05:02Z",
   "total": 1115,
   "tracks": [
     {
@@ -1935,10 +1935,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 2157451337,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:yui|again",
@@ -1967,10 +1967,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 975971522,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:yui|cherry",
@@ -2031,10 +2031,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1100592272,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:aquatimez|alones",
@@ -2047,10 +2047,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 976764012,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:aquatimez|velonica",
@@ -2063,10 +2063,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 975940552,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:aquatimez|niji",
@@ -2095,10 +2095,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 975900332,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:orangerange|hana",
@@ -2191,10 +2191,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 975978962,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:nicotouchesthewalls|sign",
@@ -2223,10 +2223,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 975961602,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:kenshiyonezu|m87",
@@ -2255,10 +2255,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 3512803491,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:bumpofchicken|karma",
@@ -2303,10 +2303,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1909084497,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:manwithamission|database",
@@ -2319,10 +2319,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 976039772,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:manwithamission|raiseyourflag",
@@ -2351,10 +2351,10 @@
       "iconic": null,
       "titleTrack": true,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1417259802,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:manwithamissionmilet|kizunanokiseki",
@@ -2383,10 +2383,10 @@
       "iconic": null,
       "titleTrack": true,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 2464165695,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:milet|insideyou",
@@ -2447,10 +2447,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 976001772,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:eiraoi|innocence",
@@ -2463,10 +2463,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 975935712,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:eiraoi|sirius",
@@ -3081,7 +3081,7 @@
       "title": "HAPPY BIRTHDAY",
       "artist": "back number",
       "query": "back number HAPPY BIRTHDAY",
-      "year": null,
+      "year": 2019,
       "category": "japanese",
       "popularity": "popular",
       "iconic": null,
@@ -3305,11 +3305,11 @@
       "title": "NIGHT DANCER",
       "artist": "imase",
       "query": "imase NIGHT DANCER",
-      "year": null,
+      "year": 2022,
       "category": "japanese",
       "popularity": "popular",
       "iconic": null,
-      "titleTrack": null,
+      "titleTrack": true,
       "source": "expanded curation",
       "audioProvider": null,
       "audioId": null,
@@ -3321,11 +3321,11 @@
       "title": "NAGISA",
       "artist": "imase",
       "query": "imase NAGISA",
-      "year": null,
+      "year": 2023,
       "category": "japanese",
       "popularity": "popular",
       "iconic": null,
-      "titleTrack": null,
+      "titleTrack": true,
       "source": "expanded curation",
       "audioProvider": null,
       "audioId": null,
@@ -3657,7 +3657,7 @@
       "title": "Freely Tomorrow",
       "artist": "Mitchie M",
       "query": "Mitchie M Freely Tomorrow",
-      "year": null,
+      "year": 2011,
       "category": "japanese",
       "popularity": "popular",
       "iconic": null,
@@ -4153,7 +4153,7 @@
       "title": "Merry Christmas Mr. Lawrence",
       "artist": "Ryuichi Sakamoto",
       "query": "Ryuichi Sakamoto Merry Christmas Mr. Lawrence",
-      "year": null,
+      "year": 2004,
       "category": "japanese",
       "popularity": "popular",
       "iconic": null,
