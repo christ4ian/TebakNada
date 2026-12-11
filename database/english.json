@@ -1,8 +1,8 @@
 {
   "category": "english",
   "lang": "en",
-  "updatedAt": "2026-12-10T08:29:03Z",
-  "total": 2629,
+  "updatedAt": "2026-12-11T10:02:00Z",
+  "total": 2631,
   "tracks": [
     {
       "id": "english:brunomars|ijustmight",
@@ -5775,10 +5775,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 90248141,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:onedirection|dragmedown",
@@ -5791,10 +5791,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 112667890,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:onedirection|perfect",
@@ -5807,10 +5807,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 112667892,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:onedirection|history",
@@ -5823,10 +5823,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 112667912,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:maroon5|thislove",
@@ -5839,10 +5839,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1165301,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:maroon5|shewillbeloved",
@@ -5855,10 +5855,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1165303,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:maroon5|sundaymorning",
@@ -5871,10 +5871,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1165307,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:maroon5|makesmewonder",
@@ -5951,10 +5951,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 84124185,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:maroon5|onemorenight",
@@ -5967,10 +5967,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 84124183,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:maroon5|daylight",
@@ -5999,10 +5999,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 100052792,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:maroon5|animals",
@@ -6015,10 +6015,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 83124206,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:maroon5|sugar",
@@ -6031,10 +6031,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 100052800,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:maroon5|dontwannaknow",
@@ -6047,10 +6047,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 435821762,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:maroon5|girlslikeyou",
@@ -6063,10 +6063,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 511045842,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:maroon5|memories",
@@ -6079,10 +6079,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1400843202,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:coldplay|yellow",
@@ -6159,10 +6159,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 3106505,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:coldplay|speedofsound",
@@ -6175,10 +6175,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 3106508,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:coldplay|vivalavida",
@@ -6191,10 +6191,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 3157972,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:coldplay|paradise",
@@ -6223,10 +6223,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 14299593,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:coldplay|princessofchina",
@@ -6239,10 +6239,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 14299596,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:coldplay|magic",
@@ -6271,10 +6271,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 80134624,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:coldplay|adventureofalifetime",
@@ -6287,10 +6287,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 111482314,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:coldplay|hymnfortheweekend",
@@ -6303,10 +6303,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 114811546,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:coldplay|somethingjustlikethis",
@@ -6319,10 +6319,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 142706538,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:coldplay|myuniverse",
@@ -6335,10 +6335,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1498546032,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:coldplay|feelslikeimfallinginlove",
@@ -6367,10 +6367,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1516379692,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:imaginedragons|radioactive",
@@ -6383,10 +6383,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 74506420,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:imaginedragons|demons",
@@ -6399,10 +6399,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 58071451,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:imaginedragons|ontopoftheworld",
@@ -42066,6 +42066,38 @@
       "audioProvider": null,
       "audioId": null,
       "recordingId": "98b415f0-0c3e-4f06-be15-766064f592f8",
+      "status": "candidate"
+    },
+    {
+      "id": "english:jennyhval|huffingmyarm",
+      "title": "Huffing My Arm",
+      "artist": "Jenny Hval",
+      "query": "Jenny Hval Huffing My Arm",
+      "year": 2025,
+      "category": "english",
+      "popularity": "popular",
+      "iconic": null,
+      "titleTrack": null,
+      "source": "musicbrainz",
+      "audioProvider": null,
+      "audioId": null,
+      "recordingId": "e20a60c3-b571-449e-bc70-e59fa8c4ddfd",
+      "status": "candidate"
+    },
+    {
+      "id": "english:jennyhval|idontknowwhatfreeis",
+      "title": "I Don’t Know What Free Is",
+      "artist": "Jenny Hval",
+      "query": "Jenny Hval I Don’t Know What Free Is",
+      "year": 2025,
+      "category": "english",
+      "popularity": "popular",
+      "iconic": null,
+      "titleTrack": null,
+      "source": "musicbrainz",
+      "audioProvider": null,
+      "audioId": null,
+      "recordingId": "4f10fd78-f242-473b-bdaf-31a2960c4f06",
       "status": "candidate"
     }
   ]
