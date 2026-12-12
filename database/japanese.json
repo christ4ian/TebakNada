@@ -1,8 +1,8 @@
 {
   "category": "japanese",
   "lang": "ja",
-  "updatedAt": "2026-12-11T10:08:49Z",
-  "total": 1309,
+  "updatedAt": "2026-12-12T10:21:27Z",
+  "total": 1313,
   "tracks": [
     {
       "id": "japanese:lisa|gurenge",
@@ -6447,10 +6447,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "additional manual iconic OST curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1084649592,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:bumpofchicken|sleepwalkingorchestra",
@@ -6463,10 +6463,10 @@
       "iconic": null,
       "titleTrack": true,
       "source": "additional manual iconic OST curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 2566053082,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:galileogalilei|circlegame",
@@ -6495,10 +6495,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "additional manual iconic OST curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 976459482,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:aimer|haruwayuku",
@@ -6655,10 +6655,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "additional manual iconic OST curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1355425922,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:lisa|unlasting",
@@ -6719,10 +6719,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "additional manual iconic OST curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 975968432,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:lisa|realize",
@@ -6847,10 +6847,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "additional manual iconic OST curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 2358578455,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:konomisuzuki|blowout",
@@ -6927,10 +6927,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "additional manual iconic OST curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 2157451947,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:mythroid|voracity",
@@ -6943,10 +6943,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "additional manual iconic OST curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 2157451977,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:mythroid|lll",
@@ -6959,10 +6959,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "additional manual iconic OST curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 2157451877,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:mythroid|hydra",
@@ -6975,10 +6975,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "additional manual iconic OST curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 2157451967,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:mythroid|shadowgraph",
@@ -7023,10 +7023,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "additional manual iconic OST curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 2403082715,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:oxt|hollowhunger",
@@ -7039,10 +7039,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "additional manual iconic OST curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 2403083695,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:oxt|union",
@@ -13577,7 +13577,7 @@
       "title": "The Beginning",
       "artist": "ONE OK ROCK",
       "query": "ONE OK ROCK The Beginning",
-      "year": null,
+      "year": 2012,
       "category": "japanese",
       "popularity": "popular",
       "iconic": null,
@@ -13609,7 +13609,7 @@
       "title": "SHAMROCK",
       "artist": "UVERworld",
       "query": "UVERworld SHAMROCK",
-      "year": null,
+      "year": 2006,
       "category": "japanese",
       "popularity": "popular",
       "iconic": null,
@@ -13625,7 +13625,7 @@
       "title": "Some Like It Hot!!",
       "artist": "SPYAIR",
       "query": "SPYAIR Some Like It Hot!!",
-      "year": null,
+      "year": 2011,
       "category": "japanese",
       "popularity": "popular",
       "iconic": null,
@@ -13673,11 +13673,11 @@
       "title": "winter fall",
       "artist": "L'Arc-en-Ciel",
       "query": "L'Arc-en-Ciel winter fall",
-      "year": null,
+      "year": 1998,
       "category": "japanese",
       "popularity": "popular",
       "iconic": null,
-      "titleTrack": null,
+      "titleTrack": true,
       "source": "Tahap 4 – kurasi judul; metadata belum diperiksa API",
       "audioProvider": null,
       "audioId": null,
@@ -13705,7 +13705,7 @@
       "title": "Black Cherry",
       "artist": "Acid Black Cherry",
       "query": "Acid Black Cherry Black Cherry",
-      "year": null,
+      "year": 2019,
       "category": "japanese",
       "popularity": "popular",
       "iconic": null,
@@ -13721,7 +13721,7 @@
       "title": "INNOCENT SORROW",
       "artist": "abingdon boys school",
       "query": "abingdon boys school INNOCENT SORROW",
-      "year": null,
+      "year": 2007,
       "category": "japanese",
       "popularity": "popular",
       "iconic": null,
@@ -13737,7 +13737,7 @@
       "title": "the WORLD",
       "artist": "NIGHTMARE",
       "query": "NIGHTMARE the WORLD",
-      "year": null,
+      "year": 2007,
       "category": "japanese",
       "popularity": "popular",
       "iconic": null,
@@ -13785,7 +13785,7 @@
       "title": "K",
       "artist": "BUMP OF CHICKEN",
       "query": "BUMP OF CHICKEN K",
-      "year": null,
+      "year": 2000,
       "category": "japanese",
       "popularity": "popular",
       "iconic": null,
@@ -13865,7 +13865,7 @@
       "title": "StaRt",
       "artist": "Mrs. GREEN APPLE",
       "query": "Mrs. GREEN APPLE StaRt",
-      "year": null,
+      "year": 2015,
       "category": "japanese",
       "popularity": "popular",
       "iconic": null,
@@ -14009,11 +14009,11 @@
       "title": "祝福",
       "artist": "YOASOBI",
       "query": "YOASOBI 祝福",
-      "year": null,
+      "year": 2022,
       "category": "japanese",
       "popularity": "popular",
       "iconic": null,
-      "titleTrack": null,
+      "titleTrack": true,
       "source": "Tahap 4 – kurasi judul; metadata belum diperiksa API",
       "audioProvider": null,
       "audioId": null,
@@ -14073,7 +14073,7 @@
       "title": "六等星の夜",
       "artist": "Aimer",
       "query": "Aimer 六等星の夜",
-      "year": null,
+      "year": 2011,
       "category": "japanese",
       "popularity": "popular",
       "iconic": null,
@@ -14105,7 +14105,7 @@
       "title": "feel my soul",
       "artist": "YUI",
       "query": "YUI feel my soul",
-      "year": null,
+      "year": 2005,
       "category": "japanese",
       "popularity": "popular",
       "iconic": null,
@@ -14137,7 +14137,7 @@
       "title": "oblivious",
       "artist": "Kalafina",
       "query": "Kalafina oblivious",
-      "year": null,
+      "year": 2008,
       "category": "japanese",
       "popularity": "popular",
       "iconic": null,
@@ -14233,7 +14233,7 @@
       "title": "ANGER/ANGER",
       "artist": "MYTH & ROID",
       "query": "MYTH & ROID ANGER/ANGER",
-      "year": null,
+      "year": 2016,
       "category": "japanese",
       "popularity": "popular",
       "iconic": null,
@@ -20946,6 +20946,70 @@
       "audioProvider": null,
       "audioId": null,
       "recordingId": "110b2869-7c23-4c34-b227-7d8c36865792",
+      "status": "candidate"
+    },
+    {
+      "id": "japanese:ilovebgmlab|マリーゴールドilovebgmlabmusicboxcover",
+      "title": "マリーゴールド (I Love BGM Lab Music Box Cover)",
+      "artist": "I LOVE BGM LAB",
+      "query": "I LOVE BGM LAB マリーゴールド (I Love BGM Lab Music Box Cover)",
+      "year": 2026,
+      "category": "japanese",
+      "popularity": "popular",
+      "iconic": null,
+      "titleTrack": null,
+      "source": "itunes-search:jp",
+      "audioProvider": null,
+      "audioId": null,
+      "recordingId": null,
+      "status": "candidate"
+    },
+    {
+      "id": "japanese:leshyp重音テト|москвакассиопея",
+      "title": "МОСКВА-КАССИОПЕЯ",
+      "artist": "Leshy-P & 重音テト",
+      "query": "Leshy-P & 重音テト МОСКВА-КАССИОПЕЯ",
+      "year": 2026,
+      "category": "japanese",
+      "popularity": "popular",
+      "iconic": null,
+      "titleTrack": null,
+      "source": "itunes-search:jp",
+      "audioProvider": null,
+      "audioId": null,
+      "recordingId": null,
+      "status": "candidate"
+    },
+    {
+      "id": "japanese:leshyp重音テト|улетайнакрыльяхветра",
+      "title": "УЛЕТАЙ НА КРЫЛЬЯХ ВЕТРА",
+      "artist": "Leshy-P & 重音テト",
+      "query": "Leshy-P & 重音テト УЛЕТАЙ НА КРЫЛЬЯХ ВЕТРА",
+      "year": 2026,
+      "category": "japanese",
+      "popularity": "popular",
+      "iconic": null,
+      "titleTrack": null,
+      "source": "itunes-search:jp",
+      "audioProvider": null,
+      "audioId": null,
+      "recordingId": null,
+      "status": "candidate"
+    },
+    {
+      "id": "japanese:ridgeracerseriesbandainamcogamemusic|opening",
+      "title": "OPENING",
+      "artist": "RIDGE RACER Series & Bandai Namco Game Music",
+      "query": "RIDGE RACER Series & Bandai Namco Game Music OPENING",
+      "year": 2026,
+      "category": "japanese",
+      "popularity": "popular",
+      "iconic": null,
+      "titleTrack": null,
+      "source": "itunes-search:jp",
+      "audioProvider": null,
+      "audioId": null,
+      "recordingId": null,
       "status": "candidate"
     }
   ]
