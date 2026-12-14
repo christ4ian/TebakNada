@@ -1,7 +1,7 @@
 {
   "category": "english",
   "lang": "en",
-  "updatedAt": "2026-12-13T08:14:32Z",
+  "updatedAt": "2026-12-14T08:47:13Z",
   "total": 2634,
   "tracks": [
     {
@@ -7695,10 +7695,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 79363293,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:lanadelrey|brooklynbaby",
@@ -7711,10 +7711,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 79363291,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:lanadelrey|cinnamongirl",
@@ -7727,10 +7727,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 739421502,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:lanadelrey|sayyestoheaven",
@@ -7743,10 +7743,10 @@
       "iconic": null,
       "titleTrack": true,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 2287764037,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:lanadelrey|dointime",
@@ -7759,10 +7759,10 @@
       "iconic": null,
       "titleTrack": true,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 739421482,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:lorde|royals",
@@ -7807,10 +7807,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 70403435,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:lorde|greenlight",
@@ -7823,10 +7823,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 371625771,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:lorde|liability",
@@ -7855,10 +7855,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 371625871,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:lorde|solarpower",
@@ -7871,10 +7871,10 @@
       "iconic": null,
       "titleTrack": true,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1400169412,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:lorde|whatwasthat",
@@ -7887,10 +7887,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 3428522581,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:conangray|heather",
@@ -7903,10 +7903,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 903771442,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:conangray|maniac",
@@ -7919,10 +7919,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 903771372,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:conangray|peoplewatching",
@@ -7935,10 +7935,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1794267977,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:conangray|memories",
@@ -7951,10 +7951,10 @@
       "iconic": null,
       "titleTrack": true,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1713183877,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:conangray|astronomy",
@@ -7967,10 +7967,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1359301152,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:conangray|neverendingsong",
@@ -7983,10 +7983,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 2281206657,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:conangray|wishyouweresober",
@@ -7999,10 +7999,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 903772172,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:lauv|ilikemebetter",
@@ -8015,10 +8015,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 3025895871,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:lauv|parisintherain",
@@ -8031,10 +8031,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 3025895901,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:lauv|imsotired",
@@ -8047,10 +8047,10 @@
       "iconic": null,
       "titleTrack": true,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1951168607,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:lauv|modernloneliness",
@@ -8063,10 +8063,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1951168677,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:lauv|feelings",
@@ -8111,10 +8111,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 3834476031,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:troyesivan|mymymy",
@@ -8127,10 +8127,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 546233492,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:troyesivan|dancetothis",
@@ -8143,10 +8143,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 546233532,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:troyesivan|angelbaby",
@@ -8159,10 +8159,10 @@
       "iconic": null,
       "titleTrack": true,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1490258042,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:troyesivan|rush",
@@ -8175,10 +8175,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 2347250765,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:troyesivan|oneofyourgirls",
@@ -8191,10 +8191,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 2347250785,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:troyesivan|gotmestarted",
@@ -8207,10 +8207,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 2347250825,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:pinkpantheress|justforme",
@@ -8223,10 +8223,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1456219232,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:pinkpantheress|pain",
@@ -8255,10 +8255,10 @@
       "iconic": null,
       "titleTrack": true,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 2040482547,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:pinkpantheress|mosquito",
@@ -8303,10 +8303,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1899060227,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:djo|basicbeingbasic",
@@ -8319,10 +8319,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 3141980681,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:raye|escapism",
@@ -14777,7 +14777,7 @@
       "title": "Champagne Supernova",
       "artist": "Oasis",
       "query": "Oasis Champagne Supernova",
-      "year": null,
+      "year": 1995,
       "category": "english",
       "popularity": "popular",
       "iconic": null,
@@ -14841,7 +14841,7 @@
       "title": "High And Dry",
       "artist": "Radiohead",
       "query": "Radiohead High And Dry",
-      "year": null,
+      "year": 1995,
       "category": "english",
       "popularity": "popular",
       "iconic": null,
@@ -14873,7 +14873,7 @@
       "title": "November Rain",
       "artist": "Guns N' Roses",
       "query": "Guns N' Roses November Rain",
-      "year": null,
+      "year": 1991,
       "category": "english",
       "popularity": "popular",
       "iconic": null,
@@ -14889,7 +14889,7 @@
       "title": "Welcome To The Jungle",
       "artist": "Guns N' Roses",
       "query": "Guns N' Roses Welcome To The Jungle",
-      "year": null,
+      "year": 1987,
       "category": "english",
       "popularity": "popular",
       "iconic": null,
@@ -14937,7 +14937,7 @@
       "title": "It's My Life",
       "artist": "Bon Jovi",
       "query": "Bon Jovi It's My Life",
-      "year": null,
+      "year": 2000,
       "category": "english",
       "popularity": "popular",
       "iconic": null,
@@ -14953,7 +14953,7 @@
       "title": "Always",
       "artist": "Bon Jovi",
       "query": "Bon Jovi Always",
-      "year": null,
+      "year": 1994,
       "category": "english",
       "popularity": "popular",
       "iconic": null,
@@ -14985,7 +14985,7 @@
       "title": "I Don't Want To Miss A Thing",
       "artist": "Aerosmith",
       "query": "Aerosmith I Don't Want To Miss A Thing",
-      "year": null,
+      "year": 1998,
       "category": "english",
       "popularity": "popular",
       "iconic": null,
@@ -15001,7 +15001,7 @@
       "title": "Dream On",
       "artist": "Aerosmith",
       "query": "Aerosmith Dream On",
-      "year": null,
+      "year": 1973,
       "category": "english",
       "popularity": "popular",
       "iconic": null,
@@ -15033,7 +15033,7 @@
       "title": "Zombie",
       "artist": "The Cranberries",
       "query": "The Cranberries Zombie",
-      "year": null,
+      "year": 1994,
       "category": "english",
       "popularity": "popular",
       "iconic": null,
@@ -15049,7 +15049,7 @@
       "title": "Linger",
       "artist": "The Cranberries",
       "query": "The Cranberries Linger",
-      "year": null,
+      "year": 1993,
       "category": "english",
       "popularity": "popular",
       "iconic": null,
@@ -15065,7 +15065,7 @@
       "title": "Dreams",
       "artist": "The Cranberries",
       "query": "The Cranberries Dreams",
-      "year": null,
+      "year": 1992,
       "category": "english",
       "popularity": "popular",
       "iconic": null,
@@ -15113,7 +15113,7 @@
       "title": "Message In A Bottle",
       "artist": "The Police",
       "query": "The Police Message In A Bottle",
-      "year": null,
+      "year": 1979,
       "category": "english",
       "popularity": "popular",
       "iconic": null,
@@ -15145,7 +15145,7 @@
       "title": "Rosanna",
       "artist": "Toto",
       "query": "Toto Rosanna",
-      "year": null,
+      "year": 1982,
       "category": "english",
       "popularity": "popular",
       "iconic": null,
@@ -15161,7 +15161,7 @@
       "title": "Hold The Line",
       "artist": "Toto",
       "query": "Toto Hold The Line",
-      "year": null,
+      "year": 1978,
       "category": "english",
       "popularity": "popular",
       "iconic": null,
@@ -15177,7 +15177,7 @@
       "title": "Take On Me",
       "artist": "a-ha",
       "query": "a-ha Take On Me",
-      "year": null,
+      "year": 1985,
       "category": "english",
       "popularity": "popular",
       "iconic": null,
@@ -15337,7 +15337,7 @@
       "title": "Can You Feel The Love Tonight",
       "artist": "Elton John",
       "query": "Elton John Can You Feel The Love Tonight",
-      "year": null,
+      "year": 1994,
       "category": "english",
       "popularity": "popular",
       "iconic": null,
@@ -15353,7 +15353,7 @@
       "title": "Piano Man",
       "artist": "Billy Joel",
       "query": "Billy Joel Piano Man",
-      "year": null,
+      "year": 1973,
       "category": "english",
       "popularity": "popular",
       "iconic": null,
@@ -15417,7 +15417,7 @@
       "title": "Stayin' Alive",
       "artist": "Bee Gees",
       "query": "Bee Gees Stayin' Alive",
-      "year": null,
+      "year": 1983,
       "category": "english",
       "popularity": "popular",
       "iconic": null,
@@ -15433,7 +15433,7 @@
       "title": "How Deep Is Your Love",
       "artist": "Bee Gees",
       "query": "Bee Gees How Deep Is Your Love",
-      "year": null,
+      "year": 1977,
       "category": "english",
       "popularity": "popular",
       "iconic": null,
@@ -15449,7 +15449,7 @@
       "title": "Night Fever",
       "artist": "Bee Gees",
       "query": "Bee Gees Night Fever",
-      "year": null,
+      "year": 1977,
       "category": "english",
       "popularity": "popular",
       "iconic": null,
@@ -15465,7 +15465,7 @@
       "title": "More Than A Woman",
       "artist": "Bee Gees",
       "query": "Bee Gees More Than A Woman",
-      "year": null,
+      "year": 1977,
       "category": "english",
       "popularity": "popular",
       "iconic": null,
@@ -15497,7 +15497,7 @@
       "title": "Boogie Wonderland",
       "artist": "Earth, Wind & Fire",
       "query": "Earth, Wind & Fire Boogie Wonderland",
-      "year": null,
+      "year": 1979,
       "category": "english",
       "popularity": "popular",
       "iconic": null,
@@ -15545,7 +15545,7 @@
       "title": "Superstition",
       "artist": "Stevie Wonder",
       "query": "Stevie Wonder Superstition",
-      "year": null,
+      "year": 1972,
       "category": "english",
       "popularity": "popular",
       "iconic": null,
@@ -15561,7 +15561,7 @@
       "title": "I Just Called To Say I Love You",
       "artist": "Stevie Wonder",
       "query": "Stevie Wonder I Just Called To Say I Love You",
-      "year": null,
+      "year": 2002,
       "category": "english",
       "popularity": "popular",
       "iconic": null,
@@ -15577,7 +15577,7 @@
       "title": "Fly Me To The Moon",
       "artist": "Frank Sinatra",
       "query": "Frank Sinatra Fly Me To The Moon",
-      "year": null,
+      "year": 2008,
       "category": "english",
       "popularity": "popular",
       "iconic": null,
@@ -15593,7 +15593,7 @@
       "title": "My Way",
       "artist": "Frank Sinatra",
       "query": "Frank Sinatra My Way",
-      "year": null,
+      "year": 1969,
       "category": "english",
       "popularity": "popular",
       "iconic": null,
@@ -15609,7 +15609,7 @@
       "title": "New York, New York",
       "artist": "Frank Sinatra",
       "query": "Frank Sinatra New York, New York",
-      "year": null,
+      "year": 2008,
       "category": "english",
       "popularity": "popular",
       "iconic": null,
@@ -15625,7 +15625,7 @@
       "title": "Can't Help Falling In Love",
       "artist": "Elvis Presley",
       "query": "Elvis Presley Can't Help Falling In Love",
-      "year": null,
+      "year": 1961,
       "category": "english",
       "popularity": "popular",
       "iconic": null,
@@ -15657,7 +15657,7 @@
       "title": "Suspicious Minds",
       "artist": "Elvis Presley",
       "query": "Elvis Presley Suspicious Minds",
-      "year": null,
+      "year": 1969,
       "category": "english",
       "popularity": "popular",
       "iconic": null,
@@ -15689,7 +15689,7 @@
       "title": "All Of Me",
       "artist": "John Legend",
       "query": "John Legend All Of Me",
-      "year": null,
+      "year": 2013,
       "category": "english",
       "popularity": "popular",
       "iconic": null,
@@ -15705,7 +15705,7 @@
       "title": "Ordinary People",
       "artist": "John Legend",
       "query": "John Legend Ordinary People",
-      "year": null,
+      "year": 2004,
       "category": "english",
       "popularity": "popular",
       "iconic": null,
@@ -15737,7 +15737,7 @@
       "title": "Best Part",
       "artist": "Daniel Caesar",
       "query": "Daniel Caesar Best Part",
-      "year": null,
+      "year": 2019,
       "category": "english",
       "popularity": "popular",
       "iconic": null,
@@ -15785,7 +15785,7 @@
       "title": "Always",
       "artist": "Daniel Caesar",
       "query": "Daniel Caesar Always",
-      "year": null,
+      "year": 2023,
       "category": "english",
       "popularity": "popular",
       "iconic": null,
@@ -15801,7 +15801,7 @@
       "title": "Best Friend",
       "artist": "Rex Orange County",
       "query": "Rex Orange County Best Friend",
-      "year": null,
+      "year": 2020,
       "category": "english",
       "popularity": "popular",
       "iconic": null,
@@ -15849,7 +15849,7 @@
       "title": "Pluto Projector",
       "artist": "Rex Orange County",
       "query": "Rex Orange County Pluto Projector",
-      "year": null,
+      "year": 2019,
       "category": "english",
       "popularity": "popular",
       "iconic": null,
@@ -15897,7 +15897,7 @@
       "title": "UNDERSTAND",
       "artist": "Keshi",
       "query": "Keshi UNDERSTAND",
-      "year": null,
+      "year": 2022,
       "category": "english",
       "popularity": "popular",
       "iconic": null,
@@ -15929,7 +15929,7 @@
       "title": "Soft Spot",
       "artist": "Keshi",
       "query": "Keshi Soft Spot",
-      "year": null,
+      "year": 2024,
       "category": "english",
       "popularity": "popular",
       "iconic": null,
@@ -15945,11 +15945,11 @@
       "title": "SLOW DANCING IN THE DARK",
       "artist": "Joji",
       "query": "Joji SLOW DANCING IN THE DARK",
-      "year": null,
+      "year": 2018,
       "category": "english",
       "popularity": "popular",
       "iconic": null,
-      "titleTrack": null,
+      "titleTrack": true,
       "source": "expanded curation",
       "audioProvider": null,
       "audioId": null,
@@ -15961,7 +15961,7 @@
       "title": "Glimpse Of Us",
       "artist": "Joji",
       "query": "Joji Glimpse Of Us",
-      "year": null,
+      "year": 2022,
       "category": "english",
       "popularity": "popular",
       "iconic": null,
@@ -15993,7 +15993,7 @@
       "title": "Run",
       "artist": "Joji",
       "query": "Joji Run",
-      "year": null,
+      "year": 2020,
       "category": "english",
       "popularity": "popular",
       "iconic": null,
@@ -16009,7 +16009,7 @@
       "title": "Die For You",
       "artist": "Joji",
       "query": "Joji Die For You",
-      "year": null,
+      "year": 2022,
       "category": "english",
       "popularity": "popular",
       "iconic": null,
@@ -16025,7 +16025,7 @@
       "title": "Every Summertime",
       "artist": "NIKI",
       "query": "NIKI Every Summertime",
-      "year": null,
+      "year": 2023,
       "category": "english",
       "popularity": "popular",
       "iconic": null,
