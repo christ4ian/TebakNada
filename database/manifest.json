@@ -1,35 +1,35 @@
 {
   "version": "1.0.0",
-  "updatedAt": "2026-12-14T08:50:14Z",
-  "totalTracks": 11074,
+  "updatedAt": "2026-12-14T09:21:53Z",
+  "totalTracks": 11266,
   "categories": {
     "kpop": {
       "file": "database/kpop.json",
       "lang": "ko",
-      "total": 3516,
-      "verified": 285,
-      "candidate": 3231
+      "total": 3558,
+      "verified": 313,
+      "candidate": 3245
     },
     "indonesia": {
       "file": "database/indonesia.json",
       "lang": "id",
-      "total": 3252,
-      "verified": 32,
-      "candidate": 3220
+      "total": 3302,
+      "verified": 37,
+      "candidate": 3265
     },
     "english": {
       "file": "database/english.json",
       "lang": "en",
-      "total": 2634,
-      "verified": 491,
-      "candidate": 2143
+      "total": 2684,
+      "verified": 529,
+      "candidate": 2155
     },
     "japanese": {
       "file": "database/japanese.json",
       "lang": "ja",
-      "total": 1368,
-      "verified": 139,
-      "candidate": 1229
+      "total": 1418,
+      "verified": 145,
+      "candidate": 1273
     },
     "classical": {
       "file": "database/classical.json",
