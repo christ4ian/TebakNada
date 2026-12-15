@@ -1,8 +1,8 @@
 {
   "category": "japanese",
   "lang": "ja",
-  "updatedAt": "2026-12-14T09:21:53Z",
-  "total": 1418,
+  "updatedAt": "2026-12-15T15:02:59Z",
+  "total": 1430,
   "tracks": [
     {
       "id": "japanese:lisa|gurenge",
@@ -9039,10 +9039,10 @@
       "iconic": null,
       "titleTrack": true,
       "source": "additional manual iconic OST curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 3359506431,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:fujiikaze|nannan",
@@ -9071,10 +9071,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "additional manual iconic OST curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 961800622,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:fujiikaze|michiteyuku",
@@ -9103,10 +9103,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "additional manual iconic OST curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 2416856305,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:fujiikaze|feelingood",
@@ -9215,10 +9215,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "additional manual iconic OST curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 435815962,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:hikaruutada|hikari",
@@ -9263,10 +9263,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "additional manual iconic OST curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 2192597317,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:yokoshimomura|apocalypsisnoctis",
@@ -9279,10 +9279,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "additional manual iconic OST curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 2192596807,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:yokoshimomura|rageawakened",
@@ -9311,10 +9311,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "additional manual iconic OST curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 2131884837,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:nobuouematsu|eyesonme",
@@ -9343,10 +9343,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "additional manual iconic OST curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 2192586707,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:nobuouematsu|melodiesoflife",
@@ -9423,10 +9423,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "additional manual iconic OST curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 2192151447,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:yasunorimitsuda|chronotrigger",
@@ -22690,6 +22690,198 @@
       "audioProvider": null,
       "audioId": null,
       "recordingId": "2e778038-3667-430e-aa95-a1046280ba50",
+      "status": "candidate"
+    },
+    {
+      "id": "japanese:babykingdom|花鳥風月",
+      "title": "花鳥風月",
+      "artist": "BabyKingdom",
+      "query": "BabyKingdom 花鳥風月",
+      "year": 2025,
+      "category": "japanese",
+      "popularity": "popular",
+      "iconic": null,
+      "titleTrack": null,
+      "source": "musicbrainz",
+      "audioProvider": null,
+      "audioId": null,
+      "recordingId": "a6df5acb-21eb-45dd-8f80-0bc646a11194",
+      "status": "candidate"
+    },
+    {
+      "id": "japanese:babykingdom|ネバーランド",
+      "title": "ネバーランド",
+      "artist": "BabyKingdom",
+      "query": "BabyKingdom ネバーランド",
+      "year": 2026,
+      "category": "japanese",
+      "popularity": "popular",
+      "iconic": null,
+      "titleTrack": null,
+      "source": "musicbrainz",
+      "audioProvider": null,
+      "audioId": null,
+      "recordingId": "3737f546-c670-4772-a53f-1d9d8134ef2e",
+      "status": "candidate"
+    },
+    {
+      "id": "japanese:royz|afterlifererecording",
+      "title": "AFTER LIFE (Re-recording)",
+      "artist": "Royz",
+      "query": "Royz AFTER LIFE (Re-recording)",
+      "year": 2025,
+      "category": "japanese",
+      "popularity": "popular",
+      "iconic": null,
+      "titleTrack": null,
+      "source": "musicbrainz",
+      "audioProvider": null,
+      "audioId": null,
+      "recordingId": "4fafe6c2-d286-42f2-8c91-0df93d95debc",
+      "status": "candidate"
+    },
+    {
+      "id": "japanese:themicrohead4ns|calling",
+      "title": "Calling",
+      "artist": "THE MICRO HEAD 4N'S",
+      "query": "THE MICRO HEAD 4N'S Calling",
+      "year": 2025,
+      "category": "japanese",
+      "popularity": "popular",
+      "iconic": null,
+      "titleTrack": null,
+      "source": "musicbrainz",
+      "audioProvider": null,
+      "audioId": null,
+      "recordingId": "549bc6c9-d75c-46f2-879d-afa0b7364069",
+      "status": "candidate"
+    },
+    {
+      "id": "japanese:themicrohead4ns|infinitefuture",
+      "title": "INFINITE∞FUTURE",
+      "artist": "THE MICRO HEAD 4N'S",
+      "query": "THE MICRO HEAD 4N'S INFINITE∞FUTURE",
+      "year": 2025,
+      "category": "japanese",
+      "popularity": "popular",
+      "iconic": null,
+      "titleTrack": null,
+      "source": "musicbrainz",
+      "audioProvider": null,
+      "audioId": null,
+      "recordingId": "26a0b5ae-ce29-474b-87d5-4166a9d34fa5",
+      "status": "candidate"
+    },
+    {
+      "id": "japanese:themicrohead4ns|上弦の月のオーケストラstellanotemagic",
+      "title": "上弦の月のオーケストラ ～Stella Note Magic～",
+      "artist": "THE MICRO HEAD 4N'S",
+      "query": "THE MICRO HEAD 4N'S 上弦の月のオーケストラ ～Stella Note Magic～",
+      "year": 2025,
+      "category": "japanese",
+      "popularity": "popular",
+      "iconic": null,
+      "titleTrack": null,
+      "source": "musicbrainz",
+      "audioProvider": null,
+      "audioId": null,
+      "recordingId": "1958f245-1705-4132-ac0f-b36a9ea9ad14",
+      "status": "candidate"
+    },
+    {
+      "id": "japanese:黒曜日|祇園ハイカラ",
+      "title": "祇園ハイカラ",
+      "artist": "黒曜日",
+      "query": "黒曜日 祇園ハイカラ",
+      "year": 2025,
+      "category": "japanese",
+      "popularity": "popular",
+      "iconic": null,
+      "titleTrack": null,
+      "source": "musicbrainz",
+      "audioProvider": null,
+      "audioId": null,
+      "recordingId": "ea5a042f-2111-4be9-9467-ace2f1016850",
+      "status": "candidate"
+    },
+    {
+      "id": "japanese:我が為|欠陥品だけの世界ver20",
+      "title": "欠陥品だけの世界Ver2.0",
+      "artist": "我が為",
+      "query": "我が為 欠陥品だけの世界Ver2.0",
+      "year": 2025,
+      "category": "japanese",
+      "popularity": "popular",
+      "iconic": null,
+      "titleTrack": null,
+      "source": "musicbrainz",
+      "audioProvider": null,
+      "audioId": null,
+      "recordingId": "8eb5f77c-3c53-4ae1-836a-5256e9dc795b",
+      "status": "candidate"
+    },
+    {
+      "id": "japanese:superknova|kamikazeantithese",
+      "title": "KAMIKAZE×ANTITHESE",
+      "artist": "SUPERKNOVA",
+      "query": "SUPERKNOVA KAMIKAZE×ANTITHESE",
+      "year": 2025,
+      "category": "japanese",
+      "popularity": "popular",
+      "iconic": null,
+      "titleTrack": null,
+      "source": "musicbrainz",
+      "audioProvider": null,
+      "audioId": null,
+      "recordingId": "0f774978-4fee-41bd-8c86-8b1dc1ba7d24",
+      "status": "candidate"
+    },
+    {
+      "id": "japanese:splendidgodgiraffe|caffeine",
+      "title": "Caffeine",
+      "artist": "SPLENDID GOD GIRAFFE",
+      "query": "SPLENDID GOD GIRAFFE Caffeine",
+      "year": 2025,
+      "category": "japanese",
+      "popularity": "popular",
+      "iconic": null,
+      "titleTrack": null,
+      "source": "musicbrainz",
+      "audioProvider": null,
+      "audioId": null,
+      "recordingId": "46483d44-0c02-44f9-8871-491cf8b2d0c3",
+      "status": "candidate"
+    },
+    {
+      "id": "japanese:caligari|黒い球体",
+      "title": "黒い球体",
+      "artist": "cali≠gari",
+      "query": "cali≠gari 黒い球体",
+      "year": 2025,
+      "category": "japanese",
+      "popularity": "popular",
+      "iconic": null,
+      "titleTrack": null,
+      "source": "musicbrainz",
+      "audioProvider": null,
+      "audioId": null,
+      "recordingId": "2a837421-e8e9-4fe4-9d10-4869e48bbfa9",
+      "status": "candidate"
+    },
+    {
+      "id": "japanese:愛美|aimstar",
+      "title": "AIM STAR",
+      "artist": "愛美",
+      "query": "愛美 AIM STAR",
+      "year": 2026,
+      "category": "japanese",
+      "popularity": "popular",
+      "iconic": null,
+      "titleTrack": null,
+      "source": "musicbrainz",
+      "audioProvider": null,
+      "audioId": null,
+      "recordingId": "e156a398-3c68-4ba2-8497-66b618af0649",
       "status": "candidate"
     }
   ]

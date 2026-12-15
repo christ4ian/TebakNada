@@ -1,8 +1,8 @@
 {
   "category": "english",
   "lang": "en",
-  "updatedAt": "2026-12-14T09:15:39Z",
-  "total": 2684,
+  "updatedAt": "2026-12-15T14:55:57Z",
+  "total": 2687,
   "tracks": [
     {
       "id": "english:brunomars|ijustmight",
@@ -8975,10 +8975,10 @@
       "iconic": null,
       "titleTrack": true,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 15391916,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:kellyclarkson|strongerwhatdoesntkillyou",
@@ -8991,10 +8991,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 14241633,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:kellyclarkson|alreadygone",
@@ -9023,10 +9023,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 540175,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:britneyspears|oopsididitagain",
@@ -9039,10 +9039,10 @@
       "iconic": null,
       "titleTrack": true,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 13142617,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:britneyspears|toxic",
@@ -9055,10 +9055,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 15391618,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:britneyspears|everytime",
@@ -9071,10 +9071,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 15391621,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:britneyspears|womanizer",
@@ -9087,10 +9087,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 82199332,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:britneyspears|circus",
@@ -9103,10 +9103,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 82199334,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:britneyspears|gimmemore",
@@ -9119,10 +9119,10 @@
       "iconic": null,
       "titleTrack": true,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 15589893,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:britneyspears|tilltheworldends",
@@ -9135,10 +9135,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 10287259,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:christinaaguilera|genieinabottle",
@@ -9151,10 +9151,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 15627386,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:christinaaguilera|beautiful",
@@ -9167,10 +9167,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 967334,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:christinaaguilera|fighter",
@@ -9183,10 +9183,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 967329,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:christinaaguilera|hurt",
@@ -9199,10 +9199,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 62417695,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:christinaaguilera|candyman",
@@ -9215,10 +9215,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 62417689,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:backstreetboys|iwantitthatway",
@@ -9231,10 +9231,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 13141170,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:backstreetboys|everybodybackstreetsback",
@@ -9247,10 +9247,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 15608663,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:backstreetboys|aslongasyouloveme",
@@ -9263,10 +9263,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 15396986,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:backstreetboys|quitplayinggameswithmyheart",
@@ -9279,10 +9279,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 4274199,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:backstreetboys|shapeofmyheart",
@@ -9295,10 +9295,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 71179778,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:westlife|mylove",
@@ -9311,10 +9311,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 993615,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:westlife|flyingwithoutwings",
@@ -9327,10 +9327,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1170251862,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:westlife|swearitagain",
@@ -9343,10 +9343,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1170251842,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:westlife|ifiletyougo",
@@ -9359,10 +9359,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1170251852,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:westlife|uptowngirl",
@@ -9375,10 +9375,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 391575892,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:westlife|worldofourown",
@@ -9391,10 +9391,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 391575942,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:westlife|youraisemeup",
@@ -9407,10 +9407,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1170251942,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:abba|dancingqueen",
@@ -9423,10 +9423,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 884025,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:abba|mammamia",
@@ -9439,10 +9439,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 884030,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:abba|gimmegimmegimmeamanaftermidnight",
@@ -9455,10 +9455,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 884041,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:abba|thewinnertakesitall",
@@ -9471,10 +9471,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 884035,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:abba|waterloo",
@@ -9551,10 +9551,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 884033,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:queen|bohemianrhapsody",
@@ -9567,10 +9567,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 4091937401,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:queen|dontstopmenow",
@@ -9583,10 +9583,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 4092329741,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:queen|wewillrockyou",
@@ -9599,10 +9599,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 4092312801,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:queen|wearethechampions",
@@ -18201,7 +18201,7 @@
       "title": "How To Save A Life",
       "artist": "The Fray",
       "query": "The Fray How To Save A Life",
-      "year": null,
+      "year": 2005,
       "category": "english",
       "popularity": "popular",
       "iconic": null,
@@ -42946,6 +42946,54 @@
       "audioProvider": null,
       "audioId": null,
       "recordingId": "aa576127-7cf4-4363-8cd6-0525fb127b7a",
+      "status": "candidate"
+    },
+    {
+      "id": "english:finnaskew|musicalloverherbody",
+      "title": "Music All Over Her Body",
+      "artist": "Finn Askew",
+      "query": "Finn Askew Music All Over Her Body",
+      "year": 2026,
+      "category": "english",
+      "popularity": "popular",
+      "iconic": null,
+      "titleTrack": null,
+      "source": "apple-rss:gb",
+      "audioProvider": "deezer",
+      "audioId": 4395598611,
+      "recordingId": null,
+      "status": "verified"
+    },
+    {
+      "id": "english:joejonas|onlylove",
+      "title": "Only Love",
+      "artist": "Joe Jonas",
+      "query": "Joe Jonas Only Love",
+      "year": 2025,
+      "category": "english",
+      "popularity": "popular",
+      "iconic": null,
+      "titleTrack": null,
+      "source": "musicbrainz",
+      "audioProvider": null,
+      "audioId": null,
+      "recordingId": "35c4d523-f39f-4646-9a05-8a71745dc6c4",
+      "status": "candidate"
+    },
+    {
+      "id": "english:tennis|weightofdesire",
+      "title": "Weight of Desire",
+      "artist": "Tennis",
+      "query": "Tennis Weight of Desire",
+      "year": 2025,
+      "category": "english",
+      "popularity": "popular",
+      "iconic": null,
+      "titleTrack": null,
+      "source": "musicbrainz",
+      "audioProvider": null,
+      "audioId": null,
+      "recordingId": "8b8e3a87-7d93-4004-9994-d99f5205f3ea",
       "status": "candidate"
     }
   ]
