@@ -1,8 +1,8 @@
 {
   "category": "english",
   "lang": "en",
-  "updatedAt": "2026-12-17T01:12:17Z",
-  "total": 2696,
+  "updatedAt": "2026-12-17T23:02:09Z",
+  "total": 2701,
   "tracks": [
     {
       "id": "english:brunomars|ijustmight",
@@ -10911,10 +10911,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 447098062,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:camilacabello|señorita",
@@ -10943,10 +10943,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 744266592,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:camilacabello|bambam",
@@ -10975,10 +10975,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 389180781,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:fifthharmony|workfromhome",
@@ -11007,10 +11007,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 125513412,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:fifthharmony|bo",
@@ -11023,10 +11023,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 94195480,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:littlemix|wings",
@@ -11039,10 +11039,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1540130992,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:littlemix|blackmagic",
@@ -11055,10 +11055,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1540130952,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:littlemix|shoutouttomyex",
@@ -11071,10 +11071,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1057394932,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:littlemix|touch",
@@ -11087,10 +11087,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1540130972,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:littlemix|power",
@@ -11103,10 +11103,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1057395102,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:littlemix|secretlovesong",
@@ -11135,10 +11135,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1117483882,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:cleanbandit|ratherbe",
@@ -11247,10 +11247,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 119302924,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:thechainsmokers|closer",
@@ -11327,10 +11327,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 70266756,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:avicii|heybrother",
@@ -11343,10 +11343,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 70266758,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:avicii|thenights",
@@ -11375,10 +11375,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 107346368,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:avicii|withoutyou",
@@ -11391,10 +11391,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 393460732,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:alanwalker|faded",
@@ -11407,10 +11407,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 140295501,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:alanwalker|singmetosleep",
@@ -11423,10 +11423,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 140295915,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:alanwalker|alone",
@@ -11439,10 +11439,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 141822951,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:alanwalker|thespectre",
@@ -11455,10 +11455,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 401358872,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:alanwalker|darkside",
@@ -11471,10 +11471,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 530231361,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:marshmello|alone",
@@ -43139,6 +43139,86 @@
       "audioId": null,
       "recordingId": "04167bf6-5bd3-417b-b2a6-ca4091b05f4a",
       "status": "candidate"
+    },
+    {
+      "id": "english:malcolmtodd|makemeabetterman",
+      "title": "Make Me a Better Man",
+      "artist": "Malcolm Todd",
+      "query": "Malcolm Todd Make Me a Better Man",
+      "year": 2025,
+      "category": "english",
+      "popularity": "popular",
+      "iconic": null,
+      "titleTrack": null,
+      "source": "musicbrainz",
+      "audioProvider": "deezer",
+      "audioId": 3302767961,
+      "recordingId": "ce62d5c5-9542-4ad6-8564-434e52004641",
+      "status": "verified"
+    },
+    {
+      "id": "english:malcolmtodd|harrystyles",
+      "title": "Harry Styles",
+      "artist": "Malcolm Todd",
+      "query": "Malcolm Todd Harry Styles",
+      "year": 2025,
+      "category": "english",
+      "popularity": "popular",
+      "iconic": null,
+      "titleTrack": null,
+      "source": "musicbrainz",
+      "audioProvider": null,
+      "audioId": null,
+      "recordingId": "1dcb0921-13e2-4a10-8568-f475aa8e2f94",
+      "status": "candidate"
+    },
+    {
+      "id": "english:malcolmtodd|chestpainilove",
+      "title": "Chest Pain (I Love)",
+      "artist": "Malcolm Todd",
+      "query": "Malcolm Todd Chest Pain (I Love)",
+      "year": 2025,
+      "category": "english",
+      "popularity": "popular",
+      "iconic": null,
+      "titleTrack": null,
+      "source": "musicbrainz",
+      "audioProvider": "deezer",
+      "audioId": 3122902751,
+      "recordingId": "75526a0a-6618-46af-b603-5af153ddc3ee",
+      "status": "verified"
+    },
+    {
+      "id": "english:malcolmtodd|concrete",
+      "title": "Concrete",
+      "artist": "Malcolm Todd",
+      "query": "Malcolm Todd Concrete",
+      "year": 2025,
+      "category": "english",
+      "popularity": "popular",
+      "iconic": null,
+      "titleTrack": null,
+      "source": "musicbrainz",
+      "audioProvider": "deezer",
+      "audioId": 3302768061,
+      "recordingId": "e23ad685-bf6d-44a9-9923-c6cdac34f9fb",
+      "status": "verified"
+    },
+    {
+      "id": "english:jonasbrothers|notimetotalk",
+      "title": "No Time to Talk",
+      "artist": "Jonas Brothers",
+      "query": "Jonas Brothers No Time to Talk",
+      "year": 2025,
+      "category": "english",
+      "popularity": "popular",
+      "iconic": null,
+      "titleTrack": null,
+      "source": "musicbrainz",
+      "audioProvider": "deezer",
+      "audioId": 3412533041,
+      "recordingId": "bb420f07-3818-4297-9053-ed8ef89a74a4",
+      "status": "verified"
     }
   ]
 }

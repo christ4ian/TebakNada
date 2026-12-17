@@ -1,8 +1,8 @@
 {
   "category": "japanese",
   "lang": "ja",
-  "updatedAt": "2026-12-17T01:19:05Z",
-  "total": 1488,
+  "updatedAt": "2026-12-17T23:08:55Z",
+  "total": 1505,
   "tracks": [
     {
       "id": "japanese:lisa|gurenge",
@@ -10911,10 +10911,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "additional manual iconic OST curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1995625857,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:creepynuts|doppelganger",
@@ -10943,10 +10943,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "additional manual iconic OST curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 2692719242,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:officialhigedandism|115millionkilometerfilm",
@@ -11023,10 +11023,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "additional manual iconic OST curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 2992910741,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:mrsgreenapple|soranji",
@@ -11183,10 +11183,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "additional manual iconic OST curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1509640142,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:kinggnu|chameleon",
@@ -11215,10 +11215,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "additional manual iconic OST curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 975887152,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:kinggnu|vinyl",
@@ -11263,10 +11263,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "additional manual iconic OST curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1204298422,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:eve|aonowaltz",
@@ -11279,10 +11279,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "additional manual iconic OST curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1163792672,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:eve|fightsong",
@@ -11295,10 +11295,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "additional manual iconic OST curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 2036814007,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:eve|bokurano",
@@ -11343,10 +11343,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "additional manual iconic OST curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1546873672,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:tatsuyakitani|scar",
@@ -11359,10 +11359,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "additional manual iconic OST curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1946620477,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:tatsuyakitani|previewofme",
@@ -11391,10 +11391,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "additional manual iconic OST curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 3024074861,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:zutomayo|hazehaseruhaterumade",
@@ -11423,10 +11423,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "additional manual iconic OST curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1959352047,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:zutomayo|milabo",
@@ -11455,10 +11455,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "additional manual iconic OST curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 2059867227,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:yorushika|sayit",
@@ -23810,6 +23810,278 @@
       "audioProvider": null,
       "audioId": null,
       "recordingId": "84d7775f-cc5f-49ce-8d5c-12f9d0a0b89f",
+      "status": "candidate"
+    },
+    {
+      "id": "japanese:太田あすか|リズムボクシング初級上級",
+      "title": "リズムボクシング（初級・上級）",
+      "artist": "太田あすか",
+      "query": "太田あすか リズムボクシング（初級・上級）",
+      "year": 2025,
+      "category": "japanese",
+      "popularity": "popular",
+      "iconic": null,
+      "titleTrack": null,
+      "source": "musicbrainz",
+      "audioProvider": null,
+      "audioId": null,
+      "recordingId": "0a210b6b-279e-4184-8ca4-c4457b11b445",
+      "status": "candidate"
+    },
+    {
+      "id": "japanese:太田あすか|ペンギンシーソー",
+      "title": "ペンギンシーソー",
+      "artist": "太田あすか",
+      "query": "太田あすか ペンギンシーソー",
+      "year": 2025,
+      "category": "japanese",
+      "popularity": "popular",
+      "iconic": null,
+      "titleTrack": null,
+      "source": "musicbrainz",
+      "audioProvider": null,
+      "audioId": null,
+      "recordingId": "39e2de16-66f9-4455-99a6-73c924aaa632",
+      "status": "candidate"
+    },
+    {
+      "id": "japanese:太田あすか若井淑|バルーンレーシング",
+      "title": "バルーン・レーシング",
+      "artist": "太田あすか & 若井淑",
+      "query": "太田あすか & 若井淑 バルーン・レーシング",
+      "year": 2025,
+      "category": "japanese",
+      "popularity": "popular",
+      "iconic": null,
+      "titleTrack": null,
+      "source": "musicbrainz",
+      "audioProvider": null,
+      "audioId": null,
+      "recordingId": "467e4593-9f88-48d1-b8fd-ddf8c21ef380",
+      "status": "candidate"
+    },
+    {
+      "id": "japanese:太田あすか|スタッフロールwiifit",
+      "title": "スタッフロール（Wii Fit）",
+      "artist": "太田あすか",
+      "query": "太田あすか スタッフロール（Wii Fit）",
+      "year": 2025,
+      "category": "japanese",
+      "popularity": "popular",
+      "iconic": null,
+      "titleTrack": null,
+      "source": "musicbrainz",
+      "audioProvider": null,
+      "audioId": null,
+      "recordingId": "ea8be83c-b7fa-44b1-9528-9520a4836886",
+      "status": "candidate"
+    },
+    {
+      "id": "japanese:太田あすか若井淑|キノピオの家のミニゲーム",
+      "title": "キノピオの家のミニゲーム",
+      "artist": "太田あすか & 若井淑",
+      "query": "太田あすか & 若井淑 キノピオの家のミニゲーム",
+      "year": 2025,
+      "category": "japanese",
+      "popularity": "popular",
+      "iconic": null,
+      "titleTrack": null,
+      "source": "musicbrainz",
+      "audioProvider": null,
+      "audioId": null,
+      "recordingId": "5341948c-d44e-426c-87a5-56d5ac54e25a",
+      "status": "candidate"
+    },
+    {
+      "id": "japanese:太田あすか若井淑|ミニゲームゲーム選択",
+      "title": "ミニゲーム：ゲーム選択",
+      "artist": "太田あすか & 若井淑",
+      "query": "太田あすか & 若井淑 ミニゲーム：ゲーム選択",
+      "year": 2025,
+      "category": "japanese",
+      "popularity": "popular",
+      "iconic": null,
+      "titleTrack": null,
+      "source": "musicbrainz",
+      "audioProvider": null,
+      "audioId": null,
+      "recordingId": "ce6dc870-e4cb-4936-b5c1-676ff44f4bf2",
+      "status": "candidate"
+    },
+    {
+      "id": "japanese:太田あすか若井淑|トランポリンマリオ",
+      "title": "トランポリンマリオ",
+      "artist": "太田あすか & 若井淑",
+      "query": "太田あすか & 若井淑 トランポリンマリオ",
+      "year": 2025,
+      "category": "japanese",
+      "popularity": "popular",
+      "iconic": null,
+      "titleTrack": null,
+      "source": "musicbrainz",
+      "audioProvider": null,
+      "audioId": null,
+      "recordingId": "96725782-2270-4191-9496-bb601060cda0",
+      "status": "candidate"
+    },
+    {
+      "id": "japanese:太田あすか|ユーザー決定",
+      "title": "ユーザー決定",
+      "artist": "太田あすか",
+      "query": "太田あすか ユーザー決定",
+      "year": 2025,
+      "category": "japanese",
+      "popularity": "popular",
+      "iconic": null,
+      "titleTrack": null,
+      "source": "musicbrainz",
+      "audioProvider": null,
+      "audioId": null,
+      "recordingId": "7ea2bdf1-65c3-41e3-89a3-ebe54a7a48b6",
+      "status": "candidate"
+    },
+    {
+      "id": "japanese:太田あすか若井淑|あやうしボムへい",
+      "title": "あやうし！ボムへい",
+      "artist": "太田あすか & 若井淑",
+      "query": "太田あすか & 若井淑 あやうし！ボムへい",
+      "year": 2025,
+      "category": "japanese",
+      "popularity": "popular",
+      "iconic": null,
+      "titleTrack": null,
+      "source": "musicbrainz",
+      "audioProvider": null,
+      "audioId": null,
+      "recordingId": "9f0b42e3-611d-4e41-b35a-5e2a8c34eb62",
+      "status": "candidate"
+    },
+    {
+      "id": "japanese:太田あすか|リズムボクシング超上級",
+      "title": "リズムボクシング（超上級）",
+      "artist": "太田あすか",
+      "query": "太田あすか リズムボクシング（超上級）",
+      "year": 2025,
+      "category": "japanese",
+      "popularity": "popular",
+      "iconic": null,
+      "titleTrack": null,
+      "source": "musicbrainz",
+      "audioProvider": null,
+      "audioId": null,
+      "recordingId": "e75282d1-f517-4b30-9686-13541452b9a9",
+      "status": "candidate"
+    },
+    {
+      "id": "japanese:太田あすか|目標達成",
+      "title": "目標達成",
+      "artist": "太田あすか",
+      "query": "太田あすか 目標達成",
+      "year": 2025,
+      "category": "japanese",
+      "popularity": "popular",
+      "iconic": null,
+      "titleTrack": null,
+      "source": "musicbrainz",
+      "audioProvider": null,
+      "audioId": null,
+      "recordingId": "b5c7b17d-dea5-47bb-bb50-b7fd283c0344",
+      "status": "candidate"
+    },
+    {
+      "id": "japanese:久保直人横田真人|エピソード1オープニング",
+      "title": "エピソード 1 オープニング",
+      "artist": "久保直人 & 横田真人",
+      "query": "久保直人 & 横田真人 エピソード 1 オープニング",
+      "year": 2025,
+      "category": "japanese",
+      "popularity": "popular",
+      "iconic": null,
+      "titleTrack": null,
+      "source": "musicbrainz",
+      "audioProvider": null,
+      "audioId": null,
+      "recordingId": "7dac3b9e-61f6-4c1d-a4d9-60866654a90d",
+      "status": "candidate"
+    },
+    {
+      "id": "japanese:藤井志帆横田真人|けっせんピーチ城ハリーアップ",
+      "title": "けっせん！ピーチ城（ハリーアップ）",
+      "artist": "藤井志帆 & 横田真人",
+      "query": "藤井志帆 & 横田真人 けっせん！ピーチ城（ハリーアップ）",
+      "year": 2025,
+      "category": "japanese",
+      "popularity": "popular",
+      "iconic": null,
+      "titleTrack": null,
+      "source": "musicbrainz",
+      "audioProvider": null,
+      "audioId": null,
+      "recordingId": "f1b805f1-304f-4af6-b8c9-c585753c265e",
+      "status": "candidate"
+    },
+    {
+      "id": "japanese:久保直人横田真人|火ふき山の主",
+      "title": "火ふき山の主",
+      "artist": "久保直人 & 横田真人",
+      "query": "久保直人 & 横田真人 火ふき山の主",
+      "year": 2025,
+      "category": "japanese",
+      "popularity": "popular",
+      "iconic": null,
+      "titleTrack": null,
+      "source": "musicbrainz",
+      "audioProvider": null,
+      "audioId": null,
+      "recordingId": "0606dea3-3208-4d0b-90f5-621c0d08a602",
+      "status": "candidate"
+    },
+    {
+      "id": "japanese:藤井志帆横田真人|ボーナスエリア",
+      "title": "ボーナスエリア",
+      "artist": "藤井志帆 & 横田真人",
+      "query": "藤井志帆 & 横田真人 ボーナスエリア",
+      "year": 2025,
+      "category": "japanese",
+      "popularity": "popular",
+      "iconic": null,
+      "titleTrack": null,
+      "source": "musicbrainz",
+      "audioProvider": null,
+      "audioId": null,
+      "recordingId": "11565417-0dce-4aac-b3c4-206004ad758a",
+      "status": "candidate"
+    },
+    {
+      "id": "japanese:藤井志帆横田真人|ワールドデザートさばく",
+      "title": "ワールド：デザートさばく",
+      "artist": "藤井志帆 & 横田真人",
+      "query": "藤井志帆 & 横田真人 ワールド：デザートさばく",
+      "year": 2025,
+      "category": "japanese",
+      "popularity": "popular",
+      "iconic": null,
+      "titleTrack": null,
+      "source": "musicbrainz",
+      "audioProvider": null,
+      "audioId": null,
+      "recordingId": "5fa3ff7c-72c5-4010-bc8e-5f7977683580",
+      "status": "candidate"
+    },
+    {
+      "id": "japanese:太田あすか若井淑|ボコボコもぐらたたき",
+      "title": "ボコボコもぐらたたき",
+      "artist": "太田あすか & 若井淑",
+      "query": "太田あすか & 若井淑 ボコボコもぐらたたき",
+      "year": 2025,
+      "category": "japanese",
+      "popularity": "popular",
+      "iconic": null,
+      "titleTrack": null,
+      "source": "musicbrainz",
+      "audioProvider": null,
+      "audioId": null,
+      "recordingId": "f34a1b6f-0fcc-4bfd-bf7b-f6634c60fa39",
       "status": "candidate"
     }
   ]
