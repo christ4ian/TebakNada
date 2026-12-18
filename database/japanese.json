@@ -1,8 +1,8 @@
 {
   "category": "japanese",
   "lang": "ja",
-  "updatedAt": "2026-12-17T23:08:55Z",
-  "total": 1505,
+  "updatedAt": "2026-12-18T23:01:49Z",
+  "total": 1506,
   "tracks": [
     {
       "id": "japanese:lisa|gurenge",
@@ -9001,11 +9001,11 @@
       "title": "Biri-Biri",
       "artist": "YOASOBI",
       "query": "YOASOBI Biri-Biri",
-      "year": null,
+      "year": 2023,
       "category": "japanese",
       "popularity": "popular",
       "iconic": null,
-      "titleTrack": null,
+      "titleTrack": true,
       "source": "additional manual iconic OST curation",
       "audioProvider": null,
       "audioId": null,
@@ -9017,11 +9017,11 @@
       "title": "UNDEAD",
       "artist": "YOASOBI",
       "query": "YOASOBI UNDEAD",
-      "year": null,
+      "year": 2024,
       "category": "japanese",
       "popularity": "popular",
       "iconic": null,
-      "titleTrack": null,
+      "titleTrack": true,
       "source": "additional manual iconic OST curation",
       "audioProvider": null,
       "audioId": null,
@@ -11775,10 +11775,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "additional manual iconic OST curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 951927392,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:anri|icantstoptheloneliness",
@@ -11855,10 +11855,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "additional manual iconic OST curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 3579950821,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:taekoonuki|summerconnection",
@@ -11887,10 +11887,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "additional manual iconic OST curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1567106402,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:junkoohashi|sweetlove",
@@ -11919,10 +11919,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "additional manual iconic OST curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 6642148,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:tomokoaran|iminlove",
@@ -11935,10 +11935,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "additional manual iconic OST curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 6642146,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:mikimatsubara|thewinner",
@@ -24082,6 +24082,22 @@
       "audioProvider": null,
       "audioId": null,
       "recordingId": "f34a1b6f-0fcc-4bfd-bf7b-f6634c60fa39",
+      "status": "candidate"
+    },
+    {
+      "id": "japanese:ilovebgmlab|君が僕の心臓じゃないせいでilovebgmlabpianocover",
+      "title": "君が僕の心臓じゃないせいで (I Love BGM Lab Piano Cover)",
+      "artist": "I LOVE BGM LAB",
+      "query": "I LOVE BGM LAB 君が僕の心臓じゃないせいで (I Love BGM Lab Piano Cover)",
+      "year": null,
+      "category": "japanese",
+      "popularity": "popular",
+      "iconic": null,
+      "titleTrack": null,
+      "source": "itunes-search:jp",
+      "audioProvider": null,
+      "audioId": null,
+      "recordingId": null,
       "status": "candidate"
     }
   ]
