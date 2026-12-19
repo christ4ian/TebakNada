@@ -1,8 +1,8 @@
 {
   "category": "japanese",
   "lang": "ja",
-  "updatedAt": "2026-12-18T23:01:49Z",
-  "total": 1506,
+  "updatedAt": "2026-12-19T22:23:50Z",
+  "total": 1507,
   "tracks": [
     {
       "id": "japanese:lisa|gurenge",
@@ -10761,7 +10761,7 @@
       "title": "Hanezeve Caradhina",
       "artist": "Kevin Penkin",
       "query": "Kevin Penkin Hanezeve Caradhina",
-      "year": null,
+      "year": 2026,
       "category": "japanese",
       "popularity": "popular",
       "iconic": null,
@@ -10793,7 +10793,7 @@
       "title": "Underground River",
       "artist": "Kevin Penkin",
       "query": "Kevin Penkin Underground River",
-      "year": null,
+      "year": 2017,
       "category": "japanese",
       "popularity": "popular",
       "iconic": null,
@@ -10809,7 +10809,7 @@
       "title": "The First Layer",
       "artist": "Kevin Penkin",
       "query": "Kevin Penkin The First Layer",
-      "year": null,
+      "year": 2017,
       "category": "japanese",
       "popularity": "popular",
       "iconic": null,
@@ -10825,7 +10825,7 @@
       "title": "Made in Abyss",
       "artist": "Kevin Penkin",
       "query": "Kevin Penkin Made in Abyss",
-      "year": null,
+      "year": 2020,
       "category": "japanese",
       "popularity": "popular",
       "iconic": null,
@@ -10889,7 +10889,7 @@
       "title": "ShibuyaK",
       "artist": "DAOKO",
       "query": "DAOKO ShibuyaK",
-      "year": null,
+      "year": 2017,
       "category": "japanese",
       "popularity": "popular",
       "iconic": null,
@@ -11049,7 +11049,7 @@
       "title": "Dear",
       "artist": "Mrs. GREEN APPLE",
       "query": "Mrs. GREEN APPLE Dear",
-      "year": null,
+      "year": 2024,
       "category": "japanese",
       "popularity": "popular",
       "iconic": null,
@@ -11065,7 +11065,7 @@
       "title": "Magic",
       "artist": "Mrs. GREEN APPLE",
       "query": "Mrs. GREEN APPLE Magic",
-      "year": null,
+      "year": 2023,
       "category": "japanese",
       "popularity": "popular",
       "iconic": null,
@@ -11081,7 +11081,7 @@
       "title": "WanteD! WanteD!",
       "artist": "Mrs. GREEN APPLE",
       "query": "Mrs. GREEN APPLE WanteD! WanteD!",
-      "year": null,
+      "year": 2017,
       "category": "japanese",
       "popularity": "popular",
       "iconic": null,
@@ -11161,7 +11161,7 @@
       "title": "Teenager Forever",
       "artist": "King Gnu",
       "query": "King Gnu Teenager Forever",
-      "year": null,
+      "year": 2019,
       "category": "japanese",
       "popularity": "popular",
       "iconic": null,
@@ -11209,11 +11209,11 @@
       "title": "Prayer X",
       "artist": "King Gnu",
       "query": "King Gnu Prayer X",
-      "year": null,
+      "year": 2018,
       "category": "japanese",
       "popularity": "popular",
       "iconic": null,
-      "titleTrack": null,
+      "titleTrack": true,
       "source": "additional manual iconic OST curation",
       "audioProvider": "deezer",
       "audioId": 975887152,
@@ -11225,7 +11225,7 @@
       "title": "Vinyl",
       "artist": "King Gnu",
       "query": "King Gnu Vinyl",
-      "year": null,
+      "year": 2017,
       "category": "japanese",
       "popularity": "popular",
       "iconic": null,
@@ -12223,10 +12223,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "additional manual iconic OST curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 688445922,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:kiyotakasugiyamaomegatribe|summersuspicion",
@@ -12287,10 +12287,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "https://animecorner.me/top-anime-opening-and-ending-songs-of-the-year-2025/",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 3588145211,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:tooboe|youaremymonster",
@@ -12303,10 +12303,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "https://animecorner.me/top-anime-opening-and-ending-songs-of-the-year-2025/",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 3442856541,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:omoinotake|hitorigoto",
@@ -12383,10 +12383,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "https://animecorner.me/top-anime-opening-and-ending-songs-of-the-year-2025/",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 3128496881,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:piki|kawaiikaiwai",
@@ -12399,10 +12399,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "https://animecorner.me/top-anime-opening-and-ending-songs-of-the-year-2025/",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 3416112701,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:daihirai|shiawasenorecipe",
@@ -12431,10 +12431,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "https://animecorner.me/top-anime-opening-and-ending-songs-of-the-year-2025/",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 3553060011,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:lilasikuta|hyakkaryoran",
@@ -12495,10 +12495,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "https://animecorner.me/top-anime-opening-and-ending-songs-of-the-year-2025/",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 3138924591,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:shytaupe|itsmyself",
@@ -12607,10 +12607,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "https://animecorner.me/top-anime-opening-and-ending-songs-of-the-year-2025/",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 3140688441,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:ainatheend|kakumeidouchuu",
@@ -12639,10 +12639,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "https://animecorner.me/top-anime-opening-and-ending-songs-of-the-year-2025/",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 3563284011,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:mrsgreenapple|kusushiki",
@@ -12655,10 +12655,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "https://animecorner.me/top-anime-opening-and-ending-songs-of-the-year-2025/",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 3299380931,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:lisa|reawaker",
@@ -12703,10 +12703,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "https://animecorner.me/top-anime-opening-and-ending-songs-of-the-year-2025/",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 3440829701,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:kocchinokento|kekkaoorai",
@@ -12735,10 +12735,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "https://animecorner.me/top-anime-opening-and-ending-songs-of-the-year-2025/",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 3621768152,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:spiraspica|aotokirameki",
@@ -12751,10 +12751,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "https://animecorner.me/top-anime-opening-and-ending-songs-of-the-year-2025/",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 3423410251,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:kenshiyonezu|bowandarrow",
@@ -12767,10 +12767,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "https://animecorner.me/top-anime-opening-and-ending-songs-of-the-year-2025/",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 3185620161,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:10feet|spurtsyndromer",
@@ -24090,6 +24090,22 @@
       "artist": "I LOVE BGM LAB",
       "query": "I LOVE BGM LAB 君が僕の心臓じゃないせいで (I Love BGM Lab Piano Cover)",
       "year": null,
+      "category": "japanese",
+      "popularity": "popular",
+      "iconic": null,
+      "titleTrack": null,
+      "source": "itunes-search:jp",
+      "audioProvider": null,
+      "audioId": null,
+      "recordingId": null,
+      "status": "candidate"
+    },
+    {
+      "id": "japanese:ilovebgmlab|fiveilovebgmlabmusicboxcover",
+      "title": "Five (I Love BGM Lab Music Box Cover)",
+      "artist": "I LOVE BGM LAB",
+      "query": "I LOVE BGM LAB Five (I Love BGM Lab Music Box Cover)",
+      "year": 2026,
       "category": "japanese",
       "popularity": "popular",
       "iconic": null,
