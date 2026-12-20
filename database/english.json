@@ -1,7 +1,7 @@
 {
   "category": "english",
   "lang": "en",
-  "updatedAt": "2026-12-19T22:20:28Z",
+  "updatedAt": "2026-12-20T22:42:23Z",
   "total": 2701,
   "tracks": [
     {
@@ -12847,10 +12847,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 13129396,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:thescript|breakeven",
@@ -12975,10 +12975,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 3498057771,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:onerepublic|countingstars",
@@ -12991,10 +12991,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 65759979,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:onerepublic|loverunsout",
@@ -13007,10 +13007,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1758904697,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:onerepublic|iaintworried",
@@ -13023,10 +13023,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1764283667,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:postmalone|congratulations",
@@ -13039,10 +13039,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 137726987,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:postmalone|rockstar",
@@ -13055,10 +13055,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 491446942,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:postmalone|psycho",
@@ -13071,10 +13071,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 491446962,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:postmalone|betternow",
@@ -13087,10 +13087,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 491446972,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:postmalone|sunflower",
@@ -13119,10 +13119,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 747399352,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:postmalone|chemical",
@@ -13135,10 +13135,10 @@
       "iconic": null,
       "titleTrack": true,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 2235565007,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:postmalone|ihadsomehelp",
@@ -13151,10 +13151,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 2780753191,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:lilnasx|oldtownroad",
@@ -13167,10 +13167,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 699056262,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:lilnasx|monterocallmebyyourname",
@@ -13183,10 +13183,10 @@
       "iconic": null,
       "titleTrack": true,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1283264142,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:lilnasx|industrybaby",
@@ -13199,10 +13199,10 @@
       "iconic": null,
       "titleTrack": true,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1439691952,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:lilnasx|thatswhatiwant",
@@ -13215,10 +13215,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1493915892,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:dojacat|sayso",
@@ -13231,10 +13231,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 797228462,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:dojacat|kissmemore",
@@ -13263,10 +13263,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1410738082,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:dojacat|woman",
@@ -13279,10 +13279,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1410738042,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:dojacat|paintthetownred",
@@ -13295,10 +13295,10 @@
       "iconic": null,
       "titleTrack": true,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 2387373015,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:dojacat|agorahills",
@@ -13311,10 +13311,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 2459517745,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:cardib|bodakyellow",
@@ -13327,10 +13327,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 373063001,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:cardib|ilikeit",
@@ -13343,10 +13343,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 482986842,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:cardib|wap",
@@ -13375,10 +13375,10 @@
       "iconic": null,
       "titleTrack": true,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1233406072,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:nickiminaj|superbass",
@@ -13391,10 +13391,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 412843352,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:nickiminaj|starships",
@@ -13407,10 +13407,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 28852751,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:nickiminaj|poundthealarm",
@@ -13423,10 +13423,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 28852761,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:nickiminaj|anaconda",
@@ -13439,10 +13439,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "expanded curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 91543346,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:nickiminaj|superfreakygirl",
@@ -25193,7 +25193,7 @@
       "title": "Welcome to My Life",
       "artist": "Simple Plan",
       "query": "Simple Plan Welcome to My Life",
-      "year": null,
+      "year": 2004,
       "category": "english",
       "popularity": "popular",
       "iconic": null,
@@ -25641,7 +25641,7 @@
       "title": "I'm Not Okay (I Promise)",
       "artist": "My Chemical Romance",
       "query": "My Chemical Romance I'm Not Okay (I Promise)",
-      "year": null,
+      "year": 2014,
       "category": "english",
       "popularity": "popular",
       "iconic": null,
@@ -26025,7 +26025,7 @@
       "title": "Rockstar",
       "artist": "Nickelback",
       "query": "Nickelback Rockstar",
-      "year": null,
+      "year": 2005,
       "category": "english",
       "popularity": "popular",
       "iconic": null,
