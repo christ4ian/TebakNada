@@ -1,8 +1,8 @@
 {
   "category": "japanese",
   "lang": "ja",
-  "updatedAt": "2026-12-21T00:04:26Z",
-  "total": 1586,
+  "updatedAt": "2026-12-22T01:37:09Z",
+  "total": 1587,
   "tracks": [
     {
       "id": "japanese:lisa|gurenge",
@@ -14159,10 +14159,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "Tahap 4 – kurasi judul; metadata belum diperiksa API",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 976068582,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:konomisuzuki|choirjail",
@@ -14271,10 +14271,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "Tahap 4 – kurasi judul; metadata belum diperiksa API",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1120336152,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:kojikondo|undergroundtheme",
@@ -14303,10 +14303,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "Tahap 4 – kurasi judul; metadata belum diperiksa API",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 2192151477,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:yasunorimitsuda|windscene",
@@ -14607,10 +14607,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "Tahap 4 – kurasi judul; metadata belum diperiksa API",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1548137942,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:hiroshisato|saygoodbye",
@@ -14623,10 +14623,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "Tahap 4 – kurasi judul; metadata belum diperiksa API",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 925863022,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:kirinji|エイリアンズ",
@@ -14655,10 +14655,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "Tahap 4 – kurasi judul; metadata belum diperiksa API",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 797359142,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:fishmans|いかれたbaby",
@@ -15753,7 +15753,7 @@
       "title": "Super Chance",
       "artist": "1986 Omega Tribe",
       "query": "1986 Omega Tribe Super Chance",
-      "year": null,
+      "year": 1987,
       "category": "japanese",
       "popularity": "popular",
       "iconic": null,
@@ -16889,7 +16889,7 @@
       "title": "桜が降る夜は (I Love BGM Lab Piano Cover)",
       "artist": "I LOVE BGM LAB",
       "query": "I LOVE BGM LAB 桜が降る夜は (I Love BGM Lab Piano Cover)",
-      "year": null,
+      "year": 2026,
       "category": "japanese",
       "popularity": "popular",
       "iconic": null,
@@ -16937,7 +16937,7 @@
       "title": "世界が終わりました (I Love BGM Lab Piano Cover)",
       "artist": "I LOVE BGM LAB",
       "query": "I LOVE BGM LAB 世界が終わりました (I Love BGM Lab Piano Cover)",
-      "year": null,
+      "year": 2026,
       "category": "japanese",
       "popularity": "popular",
       "iconic": null,
@@ -17033,7 +17033,7 @@
       "title": "桜、ひらり (I Love BGM Lab Piano Cover)",
       "artist": "I LOVE BGM LAB",
       "query": "I LOVE BGM LAB 桜、ひらり (I Love BGM Lab Piano Cover)",
-      "year": null,
+      "year": 2026,
       "category": "japanese",
       "popularity": "popular",
       "iconic": null,
@@ -17161,7 +17161,7 @@
       "title": "sign (I Love BGM Lab Music Box Cover)",
       "artist": "I LOVE BGM LAB",
       "query": "I LOVE BGM LAB sign (I Love BGM Lab Music Box Cover)",
-      "year": null,
+      "year": 2026,
       "category": "japanese",
       "popularity": "popular",
       "iconic": null,
@@ -17177,7 +17177,7 @@
       "title": "会いに行くのに (I Love BGM Lab Music Box Cover)",
       "artist": "I LOVE BGM LAB",
       "query": "I LOVE BGM LAB 会いに行くのに (I Love BGM Lab Music Box Cover)",
-      "year": null,
+      "year": 2025,
       "category": "japanese",
       "popularity": "popular",
       "iconic": null,
@@ -22953,7 +22953,7 @@
       "title": "逆恍",
       "artist": "中島健人",
       "query": "中島健人 逆恍",
-      "year": null,
+      "year": 2026,
       "category": "japanese",
       "popularity": "popular",
       "iconic": null,
@@ -22969,7 +22969,7 @@
       "title": "Sugar Syrup",
       "artist": "中島健人",
       "query": "中島健人 Sugar Syrup",
-      "year": null,
+      "year": 2026,
       "category": "japanese",
       "popularity": "popular",
       "iconic": null,
@@ -24089,7 +24089,7 @@
       "title": "君が僕の心臓じゃないせいで (I Love BGM Lab Piano Cover)",
       "artist": "I LOVE BGM LAB",
       "query": "I LOVE BGM LAB 君が僕の心臓じゃないせいで (I Love BGM Lab Piano Cover)",
-      "year": null,
+      "year": 2026,
       "category": "japanese",
       "popularity": "popular",
       "iconic": null,
@@ -25378,6 +25378,22 @@
       "audioProvider": null,
       "audioId": null,
       "recordingId": "b2fb51f6-9704-4140-b511-bbba5c2535d0",
+      "status": "candidate"
+    },
+    {
+      "id": "japanese:ilovebgmlab|ずっと1番にしてねilovebgmlabpianocover",
+      "title": "ずっと1番にしてね (I Love BGM Lab Piano Cover)",
+      "artist": "I LOVE BGM LAB",
+      "query": "I LOVE BGM LAB ずっと1番にしてね (I Love BGM Lab Piano Cover)",
+      "year": 2026,
+      "category": "japanese",
+      "popularity": "popular",
+      "iconic": null,
+      "titleTrack": null,
+      "source": "itunes-search:jp",
+      "audioProvider": null,
+      "audioId": null,
+      "recordingId": null,
       "status": "candidate"
     }
   ]
