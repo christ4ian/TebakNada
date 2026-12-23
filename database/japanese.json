@@ -1,7 +1,7 @@
 {
   "category": "japanese",
   "lang": "ja",
-  "updatedAt": "2026-12-22T01:37:09Z",
+  "updatedAt": "2026-12-23T00:03:29Z",
   "total": 1587,
   "tracks": [
     {
@@ -14767,10 +14767,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "Tahap 4 – kurasi judul; metadata belum diperiksa API",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 107470110,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:aquatimez|mask",
@@ -15215,10 +15215,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "Tahap 4 – kurasi judul; metadata belum diperiksa API",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 2491186731,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:kenshiyonezu|メトロノーム",
