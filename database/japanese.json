@@ -1,8 +1,8 @@
 {
   "category": "japanese",
   "lang": "ja",
-  "updatedAt": "2026-12-23T00:03:29Z",
-  "total": 1587,
+  "updatedAt": "2026-12-23T23:57:45Z",
+  "total": 1589,
   "tracks": [
     {
       "id": "japanese:lisa|gurenge",
@@ -2537,7 +2537,7 @@
       "title": "irony",
       "artist": "ClariS",
       "query": "ClariS irony",
-      "year": null,
+      "year": 2010,
       "category": "japanese",
       "popularity": "popular",
       "iconic": null,
@@ -2665,7 +2665,7 @@
       "title": "Departures",
       "artist": "EGOIST",
       "query": "EGOIST Departures",
-      "year": null,
+      "year": 2011,
       "category": "japanese",
       "popularity": "popular",
       "iconic": null,
@@ -3209,11 +3209,11 @@
       "title": "Tokimeki",
       "artist": "Vaundy",
       "query": "Vaundy Tokimeki",
-      "year": null,
+      "year": 2021,
       "category": "japanese",
       "popularity": "popular",
       "iconic": null,
-      "titleTrack": null,
+      "titleTrack": true,
       "source": "expanded curation",
       "audioProvider": null,
       "audioId": null,
@@ -15455,10 +15455,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "Tahap 4 – kurasi judul; metadata belum diperiksa API",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1120345732,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:kojikondo|underwatertheme",
@@ -15791,10 +15791,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "Tahap 4 – kurasi judul; metadata belum diperiksa API",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 3419860001,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:hiroshisato|youremybaby",
@@ -15839,10 +15839,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "Tahap 4 – kurasi judul; metadata belum diperiksa API",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 797359162,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:fishmans|ナイトクルージング",
@@ -15935,10 +15935,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "Tahap 4 – kurasi judul; metadata belum diperiksa API",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 3620224302,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:aquatimez|ketsuinoasani",
@@ -15999,10 +15999,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "Tahap 4 – kurasi judul; metadata belum diperiksa API",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 976143272,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "japanese:ebidan恵比寿学園男子部超特急mlk原因は自分にある|yes東京featsuperdragonsakurashimejionenonlybuddiisicexlienel",
@@ -25385,6 +25385,38 @@
       "title": "ずっと1番にしてね (I Love BGM Lab Piano Cover)",
       "artist": "I LOVE BGM LAB",
       "query": "I LOVE BGM LAB ずっと1番にしてね (I Love BGM Lab Piano Cover)",
+      "year": 2026,
+      "category": "japanese",
+      "popularity": "popular",
+      "iconic": null,
+      "titleTrack": null,
+      "source": "itunes-search:jp",
+      "audioProvider": null,
+      "audioId": null,
+      "recordingId": null,
+      "status": "candidate"
+    },
+    {
+      "id": "japanese:ilovebgmlab|ベテルギウスilovebgmlabpianocover",
+      "title": "ベテルギウス (I Love BGM Lab Piano Cover)",
+      "artist": "I LOVE BGM LAB",
+      "query": "I LOVE BGM LAB ベテルギウス (I Love BGM Lab Piano Cover)",
+      "year": 2025,
+      "category": "japanese",
+      "popularity": "popular",
+      "iconic": null,
+      "titleTrack": null,
+      "source": "itunes-search:jp",
+      "audioProvider": null,
+      "audioId": null,
+      "recordingId": null,
+      "status": "candidate"
+    },
+    {
+      "id": "japanese:菅野祐悟|糸口",
+      "title": "糸口",
+      "artist": "菅野祐悟",
+      "query": "菅野祐悟 糸口",
       "year": 2026,
       "category": "japanese",
       "popularity": "popular",
