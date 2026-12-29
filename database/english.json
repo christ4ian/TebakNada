@@ -1,8 +1,8 @@
 {
   "category": "english",
   "lang": "en",
-  "updatedAt": "2026-12-28T00:20:27Z",
-  "total": 2740,
+  "updatedAt": "2026-12-29T02:40:01Z",
+  "total": 2745,
   "tracks": [
     {
       "id": "english:brunomars|ijustmight",
@@ -633,7 +633,7 @@
       "title": "Espresso",
       "artist": "Sabrina Carpenter",
       "query": "Sabrina Carpenter Espresso",
-      "year": null,
+      "year": 2024,
       "category": "english",
       "popularity": "popular",
       "iconic": null,
@@ -19215,10 +19215,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "additional manual curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 2761352341,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:rachelchinouriri|itiswhatitis",
@@ -19231,10 +19231,10 @@
       "iconic": null,
       "titleTrack": true,
       "source": "additional manual curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 2678767582,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:maisiepeters|psycho",
@@ -19247,10 +19247,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "additional manual curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1467563442,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:maisiepeters|notanotherrockstar",
@@ -19263,10 +19263,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "additional manual curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1916924597,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:maisiepeters|lostthebreakup",
@@ -19279,10 +19279,10 @@
       "iconic": null,
       "titleTrack": true,
       "source": "additional manual curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 2175717267,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:maisiepeters|worstofyou",
@@ -19295,10 +19295,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "additional manual curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 494866062,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:maisiepeters|blonde",
@@ -19311,10 +19311,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "additional manual curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1818564827,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:maisiepeters|historyofman",
@@ -19327,10 +19327,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "additional manual curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 2327840905,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:maisiepeters|thereitgoes",
@@ -19343,10 +19343,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "additional manual curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 2327840895,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:maisiepeters|johnhughesmovie",
@@ -19375,10 +19375,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "additional manual curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1747247357,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:sukiwaterhouse|moves",
@@ -19391,10 +19391,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "additional manual curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1599555272,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:sukiwaterhouse|tolove",
@@ -19407,10 +19407,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "additional manual curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 2136139947,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:sukiwaterhouse|supersad",
@@ -19423,10 +19423,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "additional manual curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 2816202762,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:sukiwaterhouse|omg",
@@ -19439,10 +19439,10 @@
       "iconic": null,
       "titleTrack": true,
       "source": "additional manual curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 2566956472,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:lizzymcalpine|ceilings",
@@ -19455,10 +19455,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "additional manual curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1875447247,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:lizzymcalpine|eraseme",
@@ -19471,10 +19471,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "additional manual curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1875447197,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:lizzymcalpine|doomsday",
@@ -19487,10 +19487,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "additional manual curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1875447177,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:lizzymcalpine|older",
@@ -19503,10 +19503,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "additional manual curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 2645349612,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:lizzymcalpine|fivesecondsflat",
@@ -19535,10 +19535,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "additional manual curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1875447217,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:muna|silkchiffon",
@@ -19551,10 +19551,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "additional manual curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1666584722,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:muna|whatiwant",
@@ -19583,10 +19583,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "additional manual curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 740233782,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:muna|anythingbutme",
@@ -19615,10 +19615,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "additional manual curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 137199748,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:thejapanesehouse|sawyouinadream",
@@ -19647,10 +19647,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "additional manual curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1035183302,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:thejapanesehouse|sunshinebaby",
@@ -19663,10 +19663,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "additional manual curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 2064816277,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:thejapanesehouse|touchingyourself",
@@ -19679,10 +19679,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "additional manual curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 2064816207,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:thejapanesehouse|maybeyourethereason",
@@ -19727,10 +19727,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "additional manual curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 729581622,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:fletcher|bitter",
@@ -19759,10 +19759,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "additional manual curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1829432757,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:fletcher|herbodyisbible",
@@ -19791,10 +19791,10 @@
       "iconic": null,
       "titleTrack": true,
       "source": "additional manual curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 2565731112,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:reneérapp|toowell",
@@ -19807,10 +19807,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "additional manual curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 1999474527,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:reneérapp|snowangel",
@@ -19823,10 +19823,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "additional manual curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 2407557465,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:reneérapp|talktoomuch",
@@ -19839,10 +19839,10 @@
       "iconic": null,
       "titleTrack": null,
       "source": "additional manual curation",
-      "audioProvider": null,
-      "audioId": null,
+      "audioProvider": "deezer",
+      "audioId": 2407557425,
       "recordingId": null,
-      "status": "candidate"
+      "status": "verified"
     },
     {
       "id": "english:reneérapp|prettygirls",
@@ -43842,6 +43842,86 @@
       "audioProvider": null,
       "audioId": null,
       "recordingId": "c281aae1-44a5-4f1a-bd91-3c74af76f90c",
+      "status": "candidate"
+    },
+    {
+      "id": "english:oliviadean|acoupleminutes",
+      "title": "A Couple Minutes",
+      "artist": "Olivia Dean",
+      "query": "Olivia Dean A Couple Minutes",
+      "year": 2025,
+      "category": "english",
+      "popularity": "popular",
+      "iconic": null,
+      "titleTrack": null,
+      "source": "apple-rss:us",
+      "audioProvider": "deezer",
+      "audioId": 3562948141,
+      "recordingId": null,
+      "status": "verified"
+    },
+    {
+      "id": "english:morganwallen|dontwe",
+      "title": "Don't We",
+      "artist": "Morgan Wallen",
+      "query": "Morgan Wallen Don't We",
+      "year": 2025,
+      "category": "english",
+      "popularity": "popular",
+      "iconic": null,
+      "titleTrack": null,
+      "source": "apple-rss:us",
+      "audioProvider": "deezer",
+      "audioId": 3366677031,
+      "recordingId": null,
+      "status": "verified"
+    },
+    {
+      "id": "english:sza|30for30withkendricklamar",
+      "title": "30 For 30 (with Kendrick Lamar)",
+      "artist": "SZA",
+      "query": "SZA 30 For 30 (with Kendrick Lamar)",
+      "year": 2025,
+      "category": "english",
+      "popularity": "popular",
+      "iconic": null,
+      "titleTrack": null,
+      "source": "apple-rss:us",
+      "audioProvider": "deezer",
+      "audioId": 3152680431,
+      "recordingId": null,
+      "status": "verified"
+    },
+    {
+      "id": "english:morganwallen|justincase",
+      "title": "Just In Case",
+      "artist": "Morgan Wallen",
+      "query": "Morgan Wallen Just In Case",
+      "year": 2025,
+      "category": "english",
+      "popularity": "popular",
+      "iconic": null,
+      "titleTrack": null,
+      "source": "apple-rss:us",
+      "audioProvider": "deezer",
+      "audioId": 3278152451,
+      "recordingId": null,
+      "status": "verified"
+    },
+    {
+      "id": "english:sombr|homewrecker",
+      "title": "Homewrecker",
+      "artist": "sombr",
+      "query": "sombr Homewrecker",
+      "year": 2026,
+      "category": "english",
+      "popularity": "popular",
+      "iconic": null,
+      "titleTrack": null,
+      "source": "apple-rss:gb",
+      "audioProvider": null,
+      "audioId": null,
+      "recordingId": null,
       "status": "candidate"
     }
   ]
