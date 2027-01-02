@@ -1,7 +1,7 @@
 {
   "category": "japanese",
   "lang": "ja",
-  "updatedAt": "2027-01-01T00:59:25Z",
+  "updatedAt": "2027-01-02T00:53:11Z",
   "total": 1700,
   "tracks": [
     {
@@ -3193,11 +3193,11 @@
       "title": "Chainsaw Blood",
       "artist": "Vaundy",
       "query": "Vaundy Chainsaw Blood",
-      "year": null,
+      "year": 2022,
       "category": "japanese",
       "popularity": "popular",
       "iconic": null,
-      "titleTrack": null,
+      "titleTrack": true,
       "source": "expanded curation",
       "audioProvider": "deezer",
       "audioId": 1934138227,
